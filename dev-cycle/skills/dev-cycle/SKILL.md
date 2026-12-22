@@ -320,7 +320,9 @@ Launch the integration agent of `integrate-the-units` for a unit on `Verdict: PA
 
 Write the outcome — integrated, or implementer continued — to the status file in the same turn; never carry it in the conversation alone.
 
-Launch a caller once its callee's spec verdict reads `Verdict: PASS`, with the callee's reviewed head in its prompt file; never hold a caller for its callee's quality review or merge.
+Launch a caller once its callee's spec verdict reads `Verdict: PASS`, with the callee's reviewed head in its prompt file; never hold a caller for its callee's merge.
+
+Hold a caller for its callee's quality review where one workflow runs both of the callee's reviews, until that run returns; never hold it for that review elsewhere.
 
 Continue the caller's implementer, once its callee is integrated, with the caller rebase — replaying its branch onto the integration branch, compiling each replayed commit, and gating the rebased head; never leave a caller built on a callee head the integration branch has moved past.
 
