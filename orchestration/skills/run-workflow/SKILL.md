@@ -6,7 +6,7 @@ description: >
 ---
 
 <read-the-parent-first>
-Read the `agentic-delegation` skill whole before any step below, and launch a workflow — one script that starts agents with `agent()` and returns one value — where its gate allows one; never launch one without that skill or outside that gate.
+Read the `agentic-delegation` and `orchestration-economics` skills whole before any step below, and launch a workflow — one script that starts agents with `agent()` and returns one value — where the first's gate allows one; never launch one without both skills or outside that gate.
 
 Follow `agentic-delegation` and `orchestration-economics` except where a sentence below replaces one of their rules; never carve an exception this skill does not name.
 </read-the-parent-first>
