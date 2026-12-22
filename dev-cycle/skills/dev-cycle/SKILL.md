@@ -46,7 +46,7 @@ Set each spec verdict's path to `reviews/spec-${unit}-${timestamp}.md`; never an
 
 Set each quality report's path to `reviews/quality-${unit}-${timestamp}.md`; never another.
 
-Set the report path of every other agent — all but the spec-capturer and the implementer, who report in their final messages, and the two reviewers, who report in their verdict and report files — to `reports/${agent}-${unit}.md`; never another.
+Set the report path of every other agent — all but the spec-capturer and the implementer, who report in their final messages, the two reviewers, who report in their verdict and report files, and the agent that looks up the SHAs in a workflow, which returns them by `schema` — to `reports/${agent}-${unit}.md`; never another.
 
 Have each report at that path end, after its `Left behind` section, with `Result: PASS` where every step is done and every check holds, or `Result: FAIL` where one does not, and the units it names, or its scope's slug where it names none; never another last line.
 
@@ -58,7 +58,7 @@ Set the status file's path to `dev-status.md`; never another.
 
 Set the delegation log's path to `delegation-log.md`; never another.
 
-Launch every agent other than the four defined ones through the `Agent` tool with no agent definition, or as `general-purpose` in a workflow, on the variant — a model at one effort — chosen for that launch, from a prompt file stating its task, its inputs, and its report path; never launch one from the conversation alone.
+Launch every agent other than the four defined ones through the `Agent` tool with no agent definition, or as `general-purpose` in a workflow, on the variant — a model at one effort — chosen for that launch, from a prompt file stating its task, its inputs, and its report path where it has one; never launch one from the conversation alone.
 
 Write each launch's `description` as `<verb> <slug>` — `Implement parse-amount`, `Review spec parse-amount`, `Review quality parse-amount`, `Integrate parse-amount`, `Sweep checkout-flow`; never put a number, a wave, or a batch label in it.
 
