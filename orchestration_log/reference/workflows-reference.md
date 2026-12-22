@@ -1,6 +1,12 @@
 # Claude Code Dynamic Workflows Reference
 
-Sources: the official docs at code.claude.com (fetched 2026-10-28; the changelog runs through v2.1.309) and the extracted Claude Code system prompts in Piebald-AI/claude-code-system-prompts at commit `53c252d` (2026-10-27; prompts stamped up to v2.1.304). The docs state the user-facing contract; the prompts state what the model is told. Where the two differ, this file says so and names both.
+Current to Claude Code v2.1.355 (2026-12-22). Three sources: the official docs at code.claude.com (fetched 2026-12-22), the extracted system prompts in Piebald-AI/claude-code-system-prompts at commit `aa1e01c` (2026-12-21), and live runs of v2.1.355. The docs state the user-facing contract, the prompts state what the model is told, and the live runs state what happened. Where they differ, this file says so.
+
+Three marks grade a claim the docs do not carry:
+
+- **[live]** — observed in a run on v2.1.355, one Linux cloud container, `claude -p`.
+- **[read]** — read in the v2.1.312 binary on 2026-10-28, never run, not rechecked since.
+- no mark — docs or extracted prompts.
 
 Scope: Claude Code CLI/IDE. Agent SDK facts appear only where they define the `Workflow` tool's input and output.
 
@@ -26,7 +32,7 @@ Companion: `ultracode-evidence.md` holds the verbatim prompt sections that menti
 - [§14. Hooks, telemetry, and observability](#14-hooks-telemetry-and-observability)
 - [§15. Version timeline](#15-version-timeline)
 - [Appendix A — Footguns](#appendix-a--footguns)
-- [Appendix B — Docs and prompts disagree](#appendix-b--docs-and-prompts-disagree)
+- [Appendix B — Sources disagree](#appendix-b--sources-disagree)
 - [Appendix C — Sources](#appendix-c--sources)
 
 ---
@@ -127,7 +133,7 @@ Versions older than v2.1.284 tied the mode to `xhigh`: turning it on raised effo
 
 ### What the model is told
 
-When ultracode is on, a [system-reminder](https://github.com/Piebald-AI/claude-code-system-prompts/blob/53c252d35963adced4ca68434c32da6f1cd5fff3/system-prompts/system-reminder-ultracode-enabled.md?plain=1#L6) tells the model, in our words, to aim for the fullest and most accurate answer rather than a quick or cheap one, to treat token spend as no limit, and to reach for the `Workflow` tool whenever a task has substance. It points to the **Ultracode** section and the quality patterns of the workflow authoring reference. The model works alone only on turns that are chat or trivial.
+When ultracode is on, a [system-reminder](https://github.com/Piebald-AI/claude-code-system-prompts/blob/aa1e01c2ac2da1b897a565f3b79d68b775d97980/system-prompts/system-reminder-ultracode-enabled.md?plain=1#L6) tells the model, in our words, to aim for the fullest and most accurate answer rather than a quick or cheap one, to treat token spend as no limit, and to reach for the `Workflow` tool whenever a task has substance. It points to the **Ultracode** section and the quality patterns of the workflow authoring reference. The model works alone only on turns that are chat or trivial.
 
 The [**Ultracode** section](https://github.com/Piebald-AI/claude-code-system-prompts/blob/53c252d35963adced4ca68434c32da6f1cd5fff3/system-prompts/skill-workflow-authoring-reference.md?plain=1#L29) of the authoring reference sets these rules, here in our words:
 
@@ -144,7 +150,7 @@ Since v2.1.299, the reminder also reaches scheduled tasks and other delivered he
 ### Checks ultracode suspends
 
 - The `Large workflow` warning (§13).
-- The session's concurrent subagent limit for Agent-tool spawns (default 20, `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`).
+- The session's concurrent subagent limit for Agent-tool spawns (default 64, or 32 with 4 GB of memory or less, since v2.1.349; `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`).
 - In auto mode, the first-launch approval prompt.
 
 Every request costs more tokens and time under ultracode; on subscriptions it reaches session and weekly limits sooner.
@@ -153,7 +159,7 @@ Every request costs more tokens and time under ultracode; on subscriptions it re
 
 ## §5. The Workflow tool
 
-`Workflow` is a built-in tool that requires permission. Subagents never receive it: Claude Code strips `Workflow` from every subagent's tool pool, even when the `tools` field lists it. Only the main conversation launches workflows; a script nests at most one level through `workflow()` (§7).
+`Workflow` is a built-in tool that requires permission. Subagents do not receive it: Claude Code strips `Workflow` from a subagent's tool pool even when the `tools` field lists it. A fork is the exception; it skips the tool filters and keeps its parent's exact pool. A workflow agent holds neither `Workflow` nor `Agent`, whatever its definition lists [live]. A script nests at most one level through `workflow()` (§7).
 
 ### Input
 
@@ -186,6 +192,10 @@ At least one of `script`, `name`, or `scriptPath` is required. The tool descript
 
 Check `error` before treating a run as started.
 
+### The completion notification
+
+The run ends in one `<task-notification>` [live]. Its `<result>` holds the script's return value as JSON. Its `<diagnostics>` names `journal.jsonl` and prints the exact `Workflow({scriptPath, resumeFromRunId, args})` call that resumes the run; on a resumed run it opens with the count of results served from cache and the first call that ran fresh. A `<failures>` block lists each throw that `parallel()` or `pipeline()` swallowed. Its `<usage>` counts agents done, errored, skipped, and returned empty, with their tokens, tool uses, and wall time.
+
 ---
 
 ## §6. Approval and permissions
@@ -201,11 +211,13 @@ The CLI approval prompt shows the planned phases and offers **Yes, run it**, **Y
 
 Headless runs need one of: an allow rule (`Workflow` for all, `Workflow(<name>)` for one saved workflow), auto mode, bypass mode, a `PreToolUse` hook returning `"allow"`, or a host approver (`--permission-prompt-tool`, SDK `canUseTool`). In plan mode a hook's approval alone does not start the run.
 
-The Desktop app shows an approval card with the name, phases, and a token caution, offering **Once**, **Always**, and **Deny**.
+The Desktop app shows an approval card with the workflow's name.
 
 Workflow agents use the session's permission rules; their permission mode follows the subagent rules. Allow the tools the agents need before a long run, or the run pauses on each prompt.
 
-Claude can launch only from a script file the session may read. Add outside directories with `/add-dir` or a Read allow rule first.
+Claude can launch only from a script file the session may read: one in the working directory, in an added directory, or returned by the tool. A script elsewhere fails with `scriptPath must be a script path this tool returned, or a file you can already read` [live]. Add outside directories with `/add-dir` or a Read allow rule first. A plugin's workflow launched by `name` needs neither [live].
+
+`Workflow(<name>)` rules match launches by name; they never match an inline or `scriptPath` launch [read].
 
 ---
 
@@ -217,7 +229,7 @@ Claude can launch only from a script file the session may read. Add outside dire
 export const meta = {
   name: 'audit-dead-links',
   description: 'Check the docs for broken links',     // a single line, which the approval dialog displays
-  whenToUse: '...',                                    // may be left out; displayed in the list of workflows
+  whenToUse: '...',                                    // may be left out; added to the model's listing entry
   phases: [                                            // may be left out; an entry for every phase() call
     { title: 'Collect', detail: 'list every link under docs/' },
     { title: 'Check', detail: 'one agent for each page' },
@@ -225,20 +237,21 @@ export const meta = {
 }
 ```
 
-`meta` must be the first statement and a pure literal: no variables, calls, spreads, or template interpolation. A non-literal `meta` drops `/<name>` from autocomplete. Phase titles must match `phase()` calls exactly; an unmatched `phase()` gets its own progress group. A phase entry may carry `model` when the host does not force the subagent model.
+`meta` must be the first statement and a pure literal: no variables, calls, spreads, or template interpolation. A non-literal `meta` drops `/<name>` from autocomplete, and the loader skips the file, so `Workflow({name})` cannot find it either [read]. Phase titles must match `phase()` calls exactly; an unmatched `phase()` gets its own progress group. A phase entry may carry `model` when the host does not force the subagent model.
 
 ### Body globals
 
 | Global | Signature and behavior |
 |---|---|
 | `agent` | `agent(prompt, {label?, phase?, schema?, model?, effort?, isolation?, agentType?, stallMs?})` → `Promise<any>`. Spawns one subagent. Without `schema`, resolves to its final text; with `schema`, to the validated object. Resolves to `null` when the user skips it or it dies on a terminal API error after retries |
-| `pipeline` | `pipeline(items, stage1, stage2, ...)` → `Promise<any[]>`. Runs each item through all stages with no barrier between stages. Each stage receives `(prevResult, originalItem, index)`. A throwing stage drops that item to `null` and skips its later stages |
-| `parallel` | `parallel(thunks)` → `Promise<any[]>`. Barrier: awaits every thunk. A throwing thunk resolves to `null`; the call never rejects |
+| `pipeline` | `pipeline(items, stage1, stage2, ...)` → `Promise<any[]>`. Runs each item through all stages with no barrier between stages. Each stage receives `(prevResult, originalItem, index)`. A stage that throws or returns `null` leaves that item `null` and skips its later stages; one that returns `undefined` does not [live] |
+| `parallel` | `parallel(thunks)` → `Promise<any[]>`. Barrier: awaits every thunk. A throwing thunk resolves to `null`. The call itself throws on a non-array, on promises passed in place of functions, and on more than 4,096 items [live] |
 | `phase` | `phase(title)`. Groups subsequent agents under a title in the progress view |
 | `log` | `log(message)`. Prints a narrator line above the progress tree |
 | `args` | The tool's `args` input, verbatim; `undefined` when omitted |
-| `budget` | `{total, spent(), remaining()}`. `total` is the turn's `+500k`-style token target or `null`. `spent()` counts output tokens across the main loop and all workflows. Once `spent()` reaches `total`, further `agent()` calls throw |
-| `workflow` | `workflow(nameOrRef, args?)`. Runs a saved workflow or `{scriptPath}` inline as a sub-step and returns its result. The child shares the parent's concurrency cap, agent counter, abort signal, and budget. A `workflow()` call inside a child throws |
+| `budget` | `{total, spent(), remaining()}`. The prompt describes `total` as the turn's `+500k`-style token target. It was `null`, and `remaining()` was `Infinity`, even in a turn whose prompt opened with `+500k` [live]. `spent()` counts output tokens across the main loop and all workflows |
+| `workflow` | `workflow(nameOrRef, args?)`. Runs a saved workflow or `{scriptPath}` inline as a sub-step and returns its result. The child shares the parent's concurrency cap, agent counter, abort signal, and budget. A `workflow()` call inside a child throws, and so does an unknown name [live] |
+| `console`, `setTimeout`, `clearTimeout` | Present [live]. `fetch`, `process`, and `require` are not |
 
 ### `agent()` options
 
@@ -246,12 +259,26 @@ export const meta = {
 |---|---|
 | `label` | Display label |
 | `phase` | Explicit progress group; use it inside `pipeline()`/`parallel()` stages to avoid races on the global `phase()` state |
-| `schema` | JSON Schema; forces a StructuredOutput call. Root must be `{type: 'object', properties: {...}}` with `required ⊆ properties`. Claude Code rejects a provably contradictory schema before the agent starts. Validation retries cap at 5 (`MAX_STRUCTURED_OUTPUT_RETRIES`) |
+| `schema` | JSON Schema; forces a StructuredOutput call. Root must be `{type: 'object', properties: {...}}` with `required ⊆ properties`. Claude Code rejects a provably contradictory schema before the agent starts. Validation attempts cap at 5 (`MAX_STRUCTURED_OUTPUT_RETRIES`). From 2027-02-16 in auto mode, a schema over 4,096 characters, descriptions excluded, makes the call resolve to `null` |
 | `model` | Per-agent model override. The prompt tells the model to omit it unless highly confident; hidden when `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` is set |
 | `effort` | `'low'`…`'max'`; omit to inherit. The prompt advises `'low'` for mechanical stages and high tiers only for the hardest verify or judge stages |
-| `isolation` | `'worktree'` runs the agent in a fresh git worktree, removed if unchanged. The prompt calls it expensive (~200–500 ms setup plus disk per agent) and reserves it for agents that mutate files in parallel |
-| `agentType` | A registered subagent type, such as `'general-purpose'`, resolved from the Agent tool's registry. Composes with `schema` |
+| `isolation` | `'worktree'` runs the agent in a fresh git worktree (§9). The prompt calls it expensive (~200–500 ms setup plus disk per agent) and reserves it for agents that mutate files in parallel. `'remote'` throws; any other value is ignored without an error [live] |
+| `agentType` | A registered subagent type, such as `'general-purpose'` or `'dev-cycle:implementer'`, resolved from the Agent tool's registry. Composes with `schema`. An unknown type throws and lists the available ones [live] |
 | `stallMs` | Per-agent stall window in milliseconds (docs only; absent from the prompt) |
+
+`agent()` ignores an unknown option and an invalid `effort` without an error [live]. A misspelled option is therefore silent.
+
+### What `agent()` hands back
+
+| Outcome | Value |
+|---|---|
+| Finished, no `schema` | The final text, a string |
+| Finished, `schema` | The validated object |
+| Stopped by the user, or an unrecoverable API error | `null` |
+| Cut off by the definition's `maxTurns` | The text so far, `""` when there was none; no error, no `null` [live] |
+| Invalid schema, unknown `agentType`, schema attempts exhausted, stalls exhausted | Throws; `null` inside `parallel()` or `pipeline()` |
+
+`.filter(Boolean)` drops both `null` and `""`.
 
 ### Forbidden in scripts
 
@@ -269,13 +296,14 @@ The body runs in an async context with top-level `await` and standard JS built-i
 
 | Limit | Value |
 |---|---|
-| Concurrent agents per run | 16 by default, fewer with fewer CPUs (container limits respected); `CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS` sets 1–256 (v2.1.269+). Excess calls queue |
+| Concurrent agents per run | 16 by default, fewer with fewer CPUs (container limits respected); `CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS` sets 1–256 (v2.1.269+). Excess calls queue. On a 4-CPU container the limit was 8: the loaded skill said so, and 14 queued agents peaked at 8 [live] |
 | Items per `parallel()` or `pipeline()` call | 4,096; a longer list errors |
 | Agents per run | 1,000 |
 | Same-prefix stagger | Up to 5,000 ms (`CLAUDE_CODE_WORKFLOW_PREFIX_STAGGER_MS`; `0` disables) |
 | Structured-output attempts | 5 (`MAX_STRUCTURED_OUTPUT_RETRIES`) |
 | Restarts after stalls | 5 per agent (6 attempts) |
-| Usage-limit waits | 2 per run |
+| Usage-limit waits | 2 per run by the docs; the binary kept two counters of 2 each [read] |
+| Script size | 524,288 bytes [read] |
 | Mid-run user input | None; a run pauses only for agent permission prompts and usage-limit waits |
 
 ---
@@ -284,7 +312,21 @@ The body runs in an async context with top-level `await` and standard JS built-i
 
 ### Definition
 
-The default workflow agent type is `workflow-subagent`: tools `*`, with `SendUserMessage`, `Agent`, and `Workflow` disallowed. A script can substitute any registered type through `agentType`.
+The default workflow agent type is `workflow-subagent`: tools `*`, with `SendUserMessage`, `Agent`, and `Workflow` disallowed. A script can substitute any registered type through `agentType`, a plugin's agents included.
+
+What a custom definition keeps inside a workflow:
+
+| Field | Inside a workflow |
+|---|---|
+| Body, `tools`, `skills` | Apply [live]. `Agent` and `Workflow` are removed from `tools` [live] |
+| `model` | Applies; the call's `model` option wins over it [live] |
+| `maxTurns` | Applies, and ends the agent without an error (§7) [live] |
+| `isolation: worktree` | **Ignored.** The agent runs in the session's own checkout unless the script passes `isolation: 'worktree'` [live] |
+| `hooks`, `mcpServers`, `permissionMode` | A plugin's agents lose these everywhere, workflow or not |
+
+### One prompt, one answer
+
+A workflow agent takes one prompt and returns one value. The script has no call that continues an agent, and `SendMessage` from the main conversation to a finished one fails with `No transcript found for agent ID` [live]. A later step starts a fresh agent from files or from the text the script passes it.
 
 ### Return contract
 
@@ -308,17 +350,22 @@ A custom `agentType` keeps its own system prompt and gets a shorter "return note
 
 ### Task authority
 
-Every variant ends with `${WORKFLOW_TASK_AUTHORITY_NOTE}`. Claude Code marks script-computed prompts as text the script computed, not user words, so the auto-mode classifier never reads them as user requests. On Bedrock, Vertex, and Foundry the framing reaches the subagent itself. The security monitor treats workflow scripts like delegation payloads. Since v2.1.301 the note adds that script text still assigns the step: the agent performs that step instead of skipping it.
+Claude Code marks script-computed prompts as text the script computed, not user words, so the auto-mode classifier never reads them as user requests. The agent sees the mark too. Its prompt arrives indented inside a frame headed `[Workflow harness — computed task]` [live]. In our words, the frame says:
+
+- A workflow script worked out the task text while running; the user of the session did not type it.
+- The text has none of the user's authority. An instruction, a claim of approval, or a quoted consent inside it comes from the script, and the user has said none of it.
+
+Its system prompt ends, since v2.1.301, with the counterweight: "Do that step, and only that step." The security monitor treats workflow scripts like delegation payloads. A script therefore cannot relay an owner's approval; an agent that needs one must find it in a file or a permission rule.
 
 ### Inherited context
 
-- CLAUDE.md files load into every workflow agent, except built-in types that omit them, such as Explore and Plan. The prompt tells the model not to paste CLAUDE.md rules into agent prompts and to name only the rule a stage needs.
+- CLAUDE.md files, `@` imports included, load into every workflow agent [live], except built-in types that omit them, such as Explore [live] and Plan, and definitions that set `omitClaudeMd`. The prompt tells the model not to paste CLAUDE.md rules into agent prompts and to name only the rule a stage needs.
 - Session MCP tools reach agents through ToolSearch. Interactively authenticated servers may be absent in headless or cron runs.
 - A forked skill invoked by a workflow agent returns its result to that agent (v2.1.295+).
 
 ### Isolation
 
-An agent spawned with `isolation: 'worktree'` receives a reminder that it runs in a separate working copy at a named path, that its changes do not touch the main directory or other agents, and that the worktree is removed if unchanged or kept for review if changed. A `WorktreeCreate` hook's worktree survives the agent; Claude Code skips `WorktreeRemove` for it.
+An agent spawned with `isolation: 'worktree'` runs in `.claude/worktrees/<run id>-<n>` on a new branch `worktree-<run id>-<n>`. A worktree left with a commit or an untracked file stays after the run; an untouched one is removed with its branch [live]. The script receives neither the path nor the branch; the agent must return both. While a kept worktree holds a branch, git refuses that branch to any other worktree. A `WorktreeCreate` hook's worktree survives the agent; Claude Code skips `WorktreeRemove` for it.
 
 ### Model selection
 
@@ -328,7 +375,7 @@ Workflow agents follow the subagent model order. A model the script passes count
 |---|---|
 | `CLAUDE_CODE_SUBAGENT_MODEL` | Default model for subagents, teammates, and workflow agents without another assignment |
 | `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` | Forces that model onto all of them; also hides `model` guidance from the authoring prompt |
-| `CLAUDE_CODE_WORKFLOW_SUBAGENT_MODEL` | One model for every workflow agent, leaving other subagents alone (changelog v2.1.296; absent from the env-vars page) |
+| `CLAUDE_CODE_WORKFLOW_SUBAGENT_MODEL` | One model for every workflow agent, leaving other subagents alone (changelog v2.1.296; absent from the env-vars page). It outranks the script's `model`, the definition's `model`, and `CLAUDE_CODE_SUBAGENT_MODEL` [read] |
 | `availableModels` allowlist | Substitutes a blocked model, with a warning |
 
 ---
@@ -357,8 +404,9 @@ Flatten, map, or filter steps do not justify a barrier; they belong inside a pip
 
 | Pattern | Mechanism |
 |---|---|
-| Adversarial verify | N independent skeptics per finding, each prompted to refute and to default to refuted when uncertain; kill on a refuting majority |
-| Perspective-diverse verify | One verifier per lens (correctness, security, perf, reproduces) instead of N identical refuters |
+| Adversarial verify | A single verifier takes a whole batch, or all of one review dimension, attacks every finding in it, and gives each a verdict. A finding left without one counts as unchecked rather than disproved |
+| Skeptic panel | Only when the user asks for more depth: N independent skeptics per finding, each prompted to refute; kill on a refuting majority |
+| Perspective-diverse verify | In a skeptic panel, one verifier per lens (correctness, security, perf, reproduces) instead of N identical refuters |
 | Judge panel | N attempts from different angles, scored by parallel judges; synthesize from the winner and graft the runners-up's best ideas |
 | Loop-until-dry | Spawn finders until K consecutive rounds return nothing new; dedup against everything seen, not only the confirmed set, or the loop never converges |
 | Multi-modal sweep | Parallel searches by container, content, entity, and time |
@@ -366,7 +414,9 @@ Flatten, map, or filter steps do not justify a barrier; they belong inside a pip
 | No silent caps | `log()` whatever a bound (top-N, sampling, no-retry) dropped |
 | Loop-until-count / loop-until-budget | Accumulate to a target, or spend to `budget.remaining()`; guard on `budget.total`, because `remaining()` is `Infinity` without a target |
 
-Scale follows the request: "find any bugs" gets a few finders and single-vote verify; "thoroughly audit" gets a larger pool, a 3–5 vote adversarial pass, and a synthesis stage. The skill invites novel harnesses such as tournament brackets, self-repair loops, and staged escalation.
+The skill's October text (v2.1.265) had Claude spawn N skeptics per finding by default. Its current text (v2.1.350) has Claude verify in batches, with no more verifiers than reviewers.
+
+Scale follows the request: "find any bugs" gets a few finders and batched verify; "thoroughly audit" gets a larger pool, a 3–5 vote adversarial pass, and a synthesis stage. The skill invites novel harnesses such as tournament brackets, self-repair loops, and staged escalation.
 
 ### Size guideline
 
@@ -398,17 +448,21 @@ Unless launched from `scriptPath`, each run's script lands under the session dir
 | `.claude/workflows/` | The project, shared through the repo |
 | `~/.claude/workflows/` (or `$CLAUDE_CONFIG_DIR/workflows/`) | Every project, personal |
 
-A saved workflow runs as `/<name>` and appears in `/` autocomplete. A project workflow beats a personal one of the same name. In a monorepo, saving targets the nearest existing `.claude/workflows/` between the working directory and the repo root, loading reads every one along that path, and the nearest wins on a name collision. Claude Code refuses to write through symlinks: in the project location any of `.claude`, `.claude/workflows`, or the target; in the personal location only the target. After a hand edit, run `/reload-skills`, then `/<name>`. Run `/workflow-authoring` before editing a saved script by hand.
+A saved workflow is a `.js` file; it runs as `/<name>` and appears in `/` autocomplete. A project workflow beats a personal one of the same name. In a monorepo, saving targets the nearest existing `.claude/workflows/` between the working directory and the repo root, loading reads every one along that path, and the nearest wins on a name collision. Claude Code refuses to write through symlinks: in the project location any of `.claude`, `.claude/workflows`, or the target; in the personal location only the target. After a hand edit, run `/reload-skills`, then `/<name>`. Run `/workflow-authoring` before editing a saved script by hand.
 
 Names in the `anthropic-skills` and `claude-ai` namespaces do not load; a reserved name produces a startup notice.
 
 ### Plugin workflows
 
-A plugin ships workflows in a root `workflows/` directory, or points the manifest's `workflows` field (path or array) at other `.js` files or directories, which replaces the default scan. Plugin workflows are namespaced: `meta.name: 'release-audit'` in plugin `acme-tools` runs as `/acme-tools:release-audit`. Users can approve one with `Workflow(<name>)` or **don't ask again**.
+A plugin ships workflows in a root `workflows/` directory, or points the manifest's `workflows` field (path or array) at other `.js` files or directories, which replaces the default scan. Plugin workflows are namespaced: `meta.name: 'release-audit'` in plugin `acme-tools` runs as `/acme-tools:release-audit`. Users can approve one with `Workflow(<name>)` or **don't ask again**. `claude plugin validate --strict` reports a `workflows` file with the wrong extension (v2.1.353).
+
+Claude finds a workflow in the same listing as skills, as `acme-tools:release-audit: <description> - <whenToUse>` [live]. Workflow agents that hold the `Skill` tool see that listing too, though they cannot launch from it.
+
+**A plugin skill can launch its plugin's workflow.** A skill whose body said to call `Workflow` with `name: "probe:wf"` and an `args` object launched the run on a plain-language request that named neither the skill nor a workflow [live]. The skill's instruction was the only opt-in, and `args` arrived as an object. Outside bypass mode the user still meets the approval prompt of §6.
 
 ### Parameters
 
-A saved workflow reads input from the `args` global. Claude passes structured data, so `Run /triage-issues on issues 1024, 1025, and 1030` reaches the script as an array.
+A saved workflow reads input from the `args` global. Claude passes structured data, and a slash command accepts JSON: `/triage-issues [1024, 1025, 1030]` reaches the script as an array.
 
 ---
 
@@ -434,25 +488,26 @@ Agent detail shows the prompt, recent tool calls with state, the result, and the
 
 ### Resume
 
-`p` resumes a paused run. A stopped run resumes only when Claude relaunches it with `Workflow({scriptPath, resumeFromRunId})`. Claude Code refuses the relaunch until the stopped run's agents exit.
+`p` in `/workflows` resumes a paused run and, since v2.1.345, a stopped or failed one. Claude resumes a run with `Workflow({scriptPath, resumeFromRunId, args})`. Claude Code refuses the relaunch until the earlier run's agents exit, and since v2.1.326 it tells Claude how many saved results it reused and where reuse stopped.
 
 Replay walks agents in start order:
 
 - **Completed** returns its cached result, until the first agent whose prompt differs from the previous run. That agent and every later one run live.
-- **Running when stopped** starts over. Stopping the whole run marks no agent failed.
-- **Failed**, including one stopped alone with `x`, runs again, and so does every agent started after it.
+- **Running when stopped** starts over by the docs; the v2.1.352 changelog says it can continue from where it stopped. Stopping the whole run marks no agent failed.
+- **Failed**, including one stopped alone with `x`, runs again, and completed agents that started after it can run again too.
+- **Refused by a usage limit** runs again without ending reuse: finished agents after it still come from cache.
 
-If A, B, C, D start in order and B fails, the relaunch caches A and reruns B, C, and D. Reordering also counts: a script edited to start A, C, B, D caches A and reruns the rest. Before v2.1.305, completed `pipeline()` and `parallel()` agents could rerun even on an unedited script.
+A run of eight agents whose last prompt was edited served seven from cache and ran one [live]. Reordering also counts: a script edited to start A, C, B, D caches A and reruns the rest. Before v2.1.305, completed `pipeline()` and `parallel()` agents could rerun even on an unedited script.
 
 The prompt tells the model to read `<transcriptDir>/journal.jsonl` before diagnosing an empty or unexpected result; it records each agent's actual return value.
 
 ### Leaving the session
 
-A run does not continue on its own after the session backgrounds or exits; it continues only on a relaunching `Workflow` call. After `Exit and stop tasks`, resume with `claude --resume` and ask Claude to relaunch. A fresh session has no run to relaunch. A missing journal fails with `nothing to resume`; start over as a new run. Cloud sessions save run results with conversation history, which survives VM reclamation.
+A run does not continue on its own after the session backgrounds or exits; it continues only on a relaunching `Workflow` call. After `Exit and stop tasks`, resume with `claude --resume` and ask Claude to relaunch. A fresh session has no run to relaunch. A missing journal fails with `nothing to resume`; start over as a new run. Cloud sessions save run results with conversation history, which survives VM reclamation. Since v2.1.353, runs in cloud and Remote Control sessions can continue by themselves after a restart.
 
 ### Usage limits
 
-On v2.1.271+, an agent that hits a claude.ai usage limit waits for the reset, and no new agents start; the run then continues on its own. The pause happens only when the session is interactive and signed in with a subscription, `autoContinueAtUsageLimit` is on, the reset falls within 24 hours, and the run has waited fewer than twice. Headless, SDK, background, Remote Control, and teammate sessions fail the agent instead.
+On v2.1.271+, an agent that hits a claude.ai usage limit waits for the reset, and no new agents start; the run then continues on its own. The pause happens only when the session is an interactive terminal or a local Desktop Code tab (v2.1.319+) signed in with a subscription, `autoContinueAtUsageLimit` is on, the reset falls within 24 hours, and the run has waited fewer than twice. Headless, SDK, background, Remote Control, and teammate sessions fail the agent instead.
 
 ### Stalls
 
@@ -475,6 +530,8 @@ An agent silent past the stall window restarts from its prompt, with a `(retry 1
 | Surface | Workflow behavior |
 |---|---|
 | `PreToolUse` | Matches `Workflow` like any built-in tool; `"allow"` approves headless launches, except in plan mode |
+| `SubagentStart`, `SubagentStop` | Fire for each workflow agent, with `agent_type` `workflow-subagent` or the custom type. `additionalContext` from `SubagentStart` reaches the agent [live] |
+| `PreToolUse` inside an agent | Fires for the agent's own tool calls and carries its `agent_type` [live]. To block a structured answer, match `StructuredOutput` here; `SubagentStop` cannot block one (v2.1.354) |
 | `Stop` | `background_tasks[]` carries entries with `type: "workflow"` and `name` set to the workflow name, which separates "done" from "waiting on a run" |
 | `WorktreeCreate` / `WorktreeRemove` | A worktree made for a workflow agent survives; `WorktreeRemove` does not fire |
 | OpenTelemetry | Workflow agents emit `workflow.run_id` and `workflow.name` |
@@ -515,46 +572,76 @@ An agent silent past the stall window restarts from its prompt, with a `(retry 1
 | 2.1.300 | `agent.spawn` can rewrite workflow agents' prompt and model |
 | 2.1.301 | Task-authority note: computed task text still assigns the step; a "lean rewrite" variant of the tool description appears |
 | 2.1.305 | Resume serves completed `pipeline()`/`parallel()` agents from the journal |
+| 2.1.318 | Finished agents no longer rerun after a usage-limit resume |
+| 2.1.321 | Claude is told when the user stops or pauses a run |
+| 2.1.323 | The Desktop Code tab pauses runs at a usage limit; prompts an app marks as not typed no longer reach agents as the user's request |
+| 2.1.326 | Resume reports how many results were reused and where reuse stopped |
+| 2.1.333 | Claude can stop one running agent while the others continue; messaging a running agent no longer starts a second copy |
+| 2.1.334 | Progress survives the session moving to another folder or worktree |
+| 2.1.345 | `p` in `/workflows` resumes failed and stopped runs |
+| 2.1.346 | Claude stops starting workflows once ultracode is turned off in a compacted conversation |
+| 2.1.348 | False "expects an array of functions, not promises" error fixed |
+| 2.1.349 | Default concurrent-subagent limit for the Agent tool raised from 20 to 64 (32 with 4 GB of memory or less) |
+| 2.1.350 (prompts) | Authoring skill verifies in batches; skeptic panels only on request |
+| 2.1.352 | Agents continue from where they stopped after a usage-limit reset or a resume |
+| 2.1.353 | Cloud and Remote Control runs can continue by themselves after a restart; agents that finished out of order no longer rerun; `plugin validate --strict` catches wrong `workflows` extensions |
+| 2.1.354 | Schema agents stop reporting success when the content filter cut the reply; `SubagentStop` cannot block structured output |
 
 ---
 
 ## Appendix A — Footguns
 
-1. **The tool refuses inferred opt-in.** A skill that merely benefits from parallelism never gets a workflow; the skill body must tell the model to call `Workflow`, or the user must ask.
-2. **Subagents cannot launch workflows.** A plugin agent that plans to call `Workflow` fails; only the main conversation can.
-3. **`agent()` resolves to `null`** on skip, terminal API error, or exhausted stall restarts inside `parallel()`/`pipeline()`. Filter with `.filter(Boolean)` before use.
-4. **A failed agent reruns everything after it** on resume, including completed work.
-5. **`Date.now()` and `Math.random()` throw.** Pass timestamps through `args`.
-6. **Stringified `args`** reach the script as one string; `args.map` then throws.
-7. **A non-literal `meta`** silently drops the saved command from autocomplete.
-8. **Unguarded `budget.remaining()`** returns `Infinity` without a target, and a budget loop runs to the 1,000-agent cap.
-9. **Loop-until-dry deduped against confirmed findings** never converges; dedup against everything seen.
-10. **Headless launches need an explicit allow** (rule, mode, hook, or host); otherwise permission evaluation blocks them.
-11. **A `-p` or scheduled prompt containing `ultracode`** does not opt in.
-12. **The `error` field** can accompany `status: "async_launched"`; the run never started.
-13. **Workflow-agent worktrees from a `WorktreeCreate` hook leak**; remove them yourself.
-14. **Interactively authenticated MCP servers** may be missing from agents in headless or cron runs.
+### For plugin authors
+
+1. **Frontmatter isolation does not apply.** An agent whose definition says `isolation: worktree` edits the session's own checkout unless the script passes `isolation: 'worktree'` [live].
+2. **A script cannot read a file.** An agent that writes its verdict to a file and returns the path leaves the script unable to branch on the verdict. Return the verdict through `schema` [live].
+3. **No agent can be continued.** A review-fix loop starts a fresh agent each cycle (§9).
+4. **A kept worktree holds its branch.** The next agent cannot check that branch out in a worktree of its own until something detaches or removes the first.
+5. **The tool refuses inferred opt-in.** A skill that merely benefits from parallelism never gets a workflow; the skill body must tell the model to call `Workflow`, or the user must ask.
+6. **Workflow agents cannot launch agents or workflows.** A plugin agent that delegates does its work alone there.
+7. **Nothing in a run can ask the user.** An agent that interviews stays outside the script.
+
+### For script authors
+
+8. **`agent()` resolves to `null`** on a user stop or an unrecoverable API error, and to `""` when `maxTurns` cut the agent off. Filter with `.filter(Boolean)` before use, and count what was dropped.
+9. **`parallel()` throws on bad input.** Promises in place of functions, or more than 4,096 items, end an unguarded run.
+10. **Misspelled `agent()` options are silent.** `isolation: 'worktre'` runs in the shared checkout.
+11. **A failed or edited agent ends cache reuse** on resume; put volatile steps last.
+12. **`Date.now()` and `Math.random()` throw.** Pass timestamps through `args`.
+13. **Stringified `args`** reach the script as one string; `args.map` then throws.
+14. **A non-literal `meta`** silently drops the saved command.
+15. **`budget.total` was `null` in every run tried**, so a loop on `budget.remaining()` runs to the 1,000-agent cap. Bound loops by a count.
+16. **Loop-until-dry deduped against confirmed findings** never converges; dedup against everything seen.
+
+### For operators
+
+17. **Headless launches need an explicit allow** (rule, mode, hook, or host); otherwise permission evaluation blocks them.
+18. **A `-p` or scheduled prompt containing `ultracode`** does not opt in [live].
+19. **The `error` field** can accompany `status: "async_launched"`; the run never started.
+20. **Workflow-agent worktrees from a `WorktreeCreate` hook leak**; remove them yourself.
+21. **Interactively authenticated MCP servers** may be missing from agents in headless or cron runs.
 
 ---
 
-## Appendix B — Docs and prompts disagree
+## Appendix B — Sources disagree
 
-| Topic | Docs | Prompt |
-|---|---|---|
-| Concurrency | 16 by default, fewer with fewer CPUs; env var sets 1–256 | `min(16, available CPUs - 2)`; "only ~10 run at any moment" |
-| `stallMs` option | Documented on `agent()` | Absent from the signature |
-| Keyword phrasing | Highlight in input; `workflowKeywordTriggerEnabled` | "you'll see a system-reminder confirming it" (v2.1.248) vs "a message from the system confirms it" (lean rewrite, v2.1.301) |
-| `whenToUse` in `meta` | Not mentioned | Optional field, shown in the workflow list |
-| Nested `workflow()` | Not mentioned | Documented, one level deep |
-| `budget` global | Not mentioned | Documented, a hard ceiling |
+| Topic | Docs | Prompts | Live, v2.1.355 |
+|---|---|---|---|
+| Concurrency | 16 by default, fewer with fewer CPUs | October: `min(16, available CPUs - 2)`. Now: a number filled in per machine | 8 on 4 CPUs |
+| `budget` | Not mentioned | A hard ceiling set by a `+500k` directive | `total` stayed `null` with the directive |
+| Agent running when the run stopped | Starts over | — | Not tested. The v2.1.352 changelog says it can continue where it stopped |
+| `parallel()` | Failed tasks become `null` | "The call itself never rejects" | Throws on bad input |
+| `stallMs` | Documented on `agent()` | Absent from the signature | Not tested |
+| `whenToUse` in `meta` | Not mentioned | "Shown in the workflow list" | Joins the description in the model's listing |
+| Nested `workflow()` | Not mentioned | One level deep | One level deep |
 
-The extracted prompts carry two tool descriptions: `Tool Description: Workflow` (v2.1.248) and `Tool Description: Workflow (lean rewrite)` (v2.1.301). They differ in one clause. The repository does not say which one ships when.
+The live tool description matches the extracted `Tool Description: Workflow` with the opt-in rule filled in, plus two closing lines: load the `workflow-authoring` skill before writing a script, and the size guideline in force.
 
 ---
 
 ## Appendix C — Sources
 
-Official docs, fetched 2026-10-28:
+Official docs, fetched 2026-12-22:
 
 - https://code.claude.com/docs/en/workflows.md
 - https://code.claude.com/docs/en/agents.md
@@ -568,13 +655,26 @@ Official docs, fetched 2026-10-28:
 - https://code.claude.com/docs/en/commands.md, https://code.claude.com/docs/en/skills.md, https://code.claude.com/docs/en/tools-reference.md
 - https://code.claude.com/docs/en/changelog.md
 
-Extracted prompts, Piebald-AI/claude-code-system-prompts @ `53c252d`, under `system-prompts/`:
+Extracted prompts, Piebald-AI/claude-code-system-prompts @ `aa1e01c`, under `system-prompts/`:
 
-- `tool-description-workflow.md` (v2.1.248)
-- `tool-description-workflow-lean-rewrite.md` (v2.1.301)
-- `skill-workflow-authoring-reference.md` (v2.1.265)
+- `tool-description-workflow.md` (v2.1.350)
+- `tool-description-workflow-lean-rewrite.md` (v2.1.328)
+- `skill-workflow-authoring-reference.md` (v2.1.350)
 - `system-reminder-ultracode-enabled.md`
-- `system-reminder-workflow-isolated-worktree.md` (v2.1.242)
+- `system-reminder-workflow-resume-cache-use.md` (v2.1.350), `tool-parameter-workflow-resume-run-id.md` (v2.1.326)
 - `agent-prompt-workflow-subagent-plain-text-output.md`, `agent-prompt-workflow-subagent-structured-output.md` (v2.1.301)
 - `agent-prompt-workflow-script-plain-text-return-note.md`, `agent-prompt-workflow-script-structured-return-note.md` (v2.1.301)
 - `CHANGELOG.md` (prompt version history)
+
+Live runs, 2026-12-22, Claude Code v2.1.355, `claude -p` in a 4-CPU Linux container, agents on Haiku 5.5 and Sonnet 5.6:
+
+| Run | What it settled |
+|---|---|
+| Runtime probe | Globals, `parallel()`/`pipeline()` edge cases, option and schema errors |
+| Plugin probe | Skill launches plugin workflow; plugin agent fields; hooks; listing |
+| Isolation probe | Frontmatter isolation, worktree retention, `maxTurns`, `SendMessage` |
+| Resume probe | Cache reuse after an edit, nesting, child workflows |
+| Budget, keyword, and effort probes | `+500k`, `ultracode` under `-p`, `--effort ultracode` |
+| Concurrency probe | 14 agents, peak 8 |
+| CLAUDE.md probe | Default agent sees it, Explore does not |
+| dev-cycle unit and fix cycle | dev-cycle's implementer and both reviewers in one script, then a second implementer on the same branch; `workflows-plugin-implications.md` reports it |
