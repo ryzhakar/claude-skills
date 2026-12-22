@@ -101,7 +101,7 @@ Stop a run that needs correcting with `TaskStop` on its task ID, fix its script 
 
 Use `Read` and `Edit` on your own workflow script; never on a product file.
 
-Write each corrected prompt file to `prompts/<agent>-<slug>-<HHMMSS>.md`, its stamp read from `date +%H%M%S`, and name it in the script or `args`; never edit a prompt file in place.
+Write each corrected prompt file to `prompts/<agent>-<slug>-<HHMMSS>.md`, its stamp read from `date -u +%H%M%S`, and name it in the script or `args`; never edit a prompt file in place.
 
 Launch fresh from files where `agentic-delegation` would send a workflow's agent a `SendMessage`; never message that agent.
 </correct-the-run>
