@@ -253,12 +253,12 @@ Include in every research agent prompt, adapted to the domain:
 **Encourage:**
 1. **Verify from primary sources.** Fetch the actual manifest, registry API, source code, financial filing, standards document. Documentation and marketing copy are hypotheses, not evidence.
 2. **Search broadly.** Use web search, registry search, community forums, academic databases. Search beyond the provided list. Find things the prompt did not anticipate.
-3. **Report evidence, not conclusions.** Quote the manifest line, link the source file, cite the registry response. Strategic conclusions belong to the synthesis agent — you bring back verified facts.
+3. **Report evidence, not conclusions.** Quote the manifest line, link the source file, cite the registry response. Leave strategic conclusions out — you bring back verified facts.
 
 **Discourage:**
 1. Verify all claims against primary sources. "Supports X" in a README, "market leader" in a press release, "peer-reviewed" without a DOI — all unverified until confirmed.
 2. Distinguish similarly-named entities by exact names, URLs, identifiers. Two things with similar names are two things until proven otherwise.
-3. Report findings with evidence. Leave strategic recommendations to the synthesis agent.
+3. Report findings with evidence. Leave strategic recommendations out.
 
 ### Prompt Structure
 
@@ -285,7 +285,7 @@ RESEARCH PRINCIPLES — follow these throughout:
 2. Search broadly — use web search, registries, forums. Don't stop at the provided list.
    Find things this prompt didn't anticipate.
 3. Report evidence, not conclusions — quote the source, link the file, cite the response.
-   Strategic recommendations belong to the synthesis agent. You bring back verified facts.
+   Leave strategic recommendations out. You bring back verified facts.
 
 DO NOT:
 - Trust documentation claims without primary-source confirmation
