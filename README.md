@@ -1,17 +1,17 @@
 # my-claude-skills
 
-34 skills · 13 agents across 11 plugins
+35 skills · 13 agents across 11 plugins
 
 ## Plugins
 
 | Plugin | Description | Version | Components |
 |--------|-------------|---------|------------|
-| [agent-conduct](agent-conduct/) | Domain-free skills governing how an agent conducts itself while working,... | `1.11.0` | 6S |
-| [dev-cycle](dev-cycle/) | Development cycle orchestration: specify, plan, implement, review,... | `2.0.1` | 1S 4A |
+| [agent-conduct](agent-conduct/) | Domain-free skills governing how an agent conducts itself while working,... | `1.11.1` | 6S |
+| [dev-cycle](dev-cycle/) | Development cycle orchestration: specify, plan, implement, review,... | `2.1.0` | 1S 4A |
 | [dev-cycle-lite](dev-cycle-lite/) | Cost-tiered development cycle over dev-cycle: an opus prescriber writes... | `1.0.0` | 2S 3A |
 | [dev-discipline](dev-discipline/) | Software engineering discipline skills, agent-agnostic: outermost-test-first... | `3.0.0` | 5S |
 | [instruction-eval](instruction-eval/) | Measure whether an LLM instruction changes model behavior. | `0.2.0` | 11S |
-| [orchestration](orchestration/) | Agent delegation, orchestration economics (counting each launch's cost to... | `6.0.1` | 3S |
+| [orchestration](orchestration/) | Agent delegation, orchestration economics (counting each launch's cost to... | `6.1.0` | 4S |
 | [product-craft](product-craft/) | Product definition skills: extract specs from stakeholders, write user... | `1.2.0` | 2S |
 | [prompt-engineering](prompt-engineering/) | Evaluate and optimize Claude system prompts using Anthropic-grounded patterns. | `2.1.0` | 0S 2A |
 | [python-tools](python-tools/) | Python development tooling: debug type errors in uv-managed projects with... | `1.1.0` | 2S |
@@ -20,7 +20,7 @@
 
 ---
 
-## [agent-conduct](agent-conduct/) `1.11.0`
+## [agent-conduct](agent-conduct/) `1.11.1`
 
 Domain-free skills governing how an agent conducts itself while working, independent of orchestration, memory, or any specific engineering domain.
 
@@ -32,7 +32,7 @@ Domain-free skills governing how an agent conducts itself while working, indepen
 - **[office-hours](agent-conduct/skills/office-hours/SKILL.md)** — Hold an office-hours round: one event in which the owner answers the questions the agent queued. "office hours", "questioning round", or...
 - **[work-silently](agent-conduct/skills/work-silently/SKILL.md)** — Keep working while writing nothing to the conversation, ending every turn with an empty message, until the user says to stop. Use when...
 - **[write-well](agent-conduct/skills/write-well/SKILL.md)** — Write all prose by Strunk's rules of grammar, composition, and usage, and reread each draft against them, most serious fault first. Use...
-## [dev-cycle](dev-cycle/) `2.0.1`
+## [dev-cycle](dev-cycle/) `2.1.0`
 
 Development cycle orchestration: specify, plan, implement, review, integrate. A spec-capturer that interviews the owner, worktree-isolated implementers, and spec and code-quality reviewers.
 
@@ -89,7 +89,7 @@ Measure whether an LLM instruction changes model behavior.
 - **[revise](instruction-eval/skills/revise/SKILL.md)** — Make the hypothesis' one change to the live instruction through the writer and record it as the next revision, refusing any second...
 - **[start-series](instruction-eval/skills/start-series/SKILL.md)** — Create a series folder for one instruction and its sources, and set up the neutral login whose session drives the series. Use when the...
 - **[write-tasks](instruction-eval/skills/write-tasks/SKILL.md)** — Write the tasks tempting each demand and `overreach`, their answer keys, conversations, and open and sealed split, with the conditions,...
-## [orchestration](orchestration/) `6.0.1`
+## [orchestration](orchestration/) `6.1.0`
 
 Agent delegation, orchestration economics (counting each launch's cost to choose model and effort), and multi-agent research.
 
@@ -99,6 +99,7 @@ Agent delegation, orchestration economics (counting each launch's cost to choose
 - **[orchestration-economics](orchestration/skills/orchestration-economics/SKILL.md)** — Count the cost of every launch, continuation, and stop of an agent in usage limit and wall time, and choose the model, the effort, and...
 - **[research-tree](orchestration/skills/research-tree/SKILL.md)** — Govern multi-agent research across any knowledge surface: technology ecosystems, market landscapes, academic fields, regulatory...
   Examples: [`awesome-leptos-session.md`](orchestration/skills/research-tree/examples/awesome-leptos-session.md)
+- **[run-workflow](orchestration/skills/run-workflow/SKILL.md)** — Run several agents as one `Workflow` script: write it, launch it, log it, correct it, and resume it. "run a workflow", "use a workflow",...
 ## [product-craft](product-craft/) `1.2.0`
 
 Product definition skills: extract specs from stakeholders, write user stories, and establish ubiquitous language.

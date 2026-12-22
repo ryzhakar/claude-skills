@@ -37,3 +37,10 @@ Triggers: "research an ecosystem", "survey the landscape", "evaluate options for
 **Examples:** [`awesome-leptos-session.md`](skills/research-tree/examples/awesome-leptos-session.md)
 ---
 
+### [run-workflow](skills/run-workflow/SKILL.md)
+
+Run several agents as one `Workflow` script: write it, launch it, log it, correct it, and resume it. "run a workflow", "use a workflow", "make this a workflow", or any other request by the user for a workflow; `ultracode` being on; or any turn about to call the `Workflow` tool.
+
+
+---
+
