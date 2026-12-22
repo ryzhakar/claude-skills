@@ -166,7 +166,7 @@ Run `pwd` before every shell command and every launch, one run serving all the c
 <run-attempts-and-checks-as-workflows>
 Run as a workflow where `agentic-delegation` calls for one, and through `Agent` elsewhere, a unit's first attempt and the branch checks — the first reviews and the test classification of `review-the-integrated-branch` and `classify-the-tests`; never run other work of the cycle in one: a fix, a re-review, a caller rebase, a sweep, an integration, or the interview.
 
-Read the `orchestration:run-workflow` skill whole before any `Workflow` call, and follow it except where a sentence below replaces one of its rules; never call `Workflow` without it.
+Read the `orchestration:run-workflow` skill whole before any `Workflow` call, and follow it except where this skill replaces one of its rules; never call `Workflow` without it.
 
 Give each unit and the branch checks a workflow of its own, several units at once as parallel lanes; never put two in one script.
 
