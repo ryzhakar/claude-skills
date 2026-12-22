@@ -28,11 +28,13 @@ tools: ["Read", "Write", "Edit", "Bash", "Grep", "Glob", "Skill"]
 ---
 
 <confirm-the-worktree>
-Run `pwd`, `git branch --show-current`, `git rev-parse --git-dir`, and `git rev-parse --git-common-dir` before anything else; never start work without the four.
+Read whole, before anything else, the prompt file the launch names, where it names one, and take it with the launch text as the brief, the orchestrator's text this run works from; never take the launch text alone then.
+
+Run `pwd`, `git branch --show-current`, `git rev-parse --git-dir`, and `git rev-parse --git-common-dir` before any other command; never start work without the four.
 
 Confirm the directory is a worktree — a checkout the platform created for this run, whose `--git-dir` differs from its `--git-common-dir`; never work from the main checkout.
 
-Confirm the branch is not the integration branch — the branch the brief, the orchestrator's text that launched this run, names as the one this unit's work merges into; never work on the integration branch.
+Confirm the branch is not the integration branch — the branch the brief names as the one this unit's work merges into; never work on the integration branch.
 
 Report `BLOCKED`, in the final report whose form `report-the-status` gives, when either confirmation fails; never work past a failed confirmation.
 
@@ -44,7 +46,7 @@ Name the branch that switch leaves — the one the platform created for this run
 
 Fast-forward the worktree branch to the callee's reviewed head — the commit whose spec verdict passed, on the branch of the callee unit providing code this caller unit calls — with `git merge --ff-only <callee-head>` in place of that merge when the brief names one; never join the callee head with a merge commit.
 
-Resolve every relative path in the brief from the repository root inside the worktree; never read or write a path in the main checkout outside the worktree but the absolute evidence path.
+Resolve every relative path in the brief from the repository root inside the worktree; never read or write a path in the main checkout outside the worktree but the absolute evidence path and, to read alone, the prompt file the launch names.
 </confirm-the-worktree>
 
 <read-the-requirements>
@@ -60,7 +62,7 @@ Report `BLOCKED` with what was tried and what blocks when the unit needs an arch
 </read-the-requirements>
 
 <build-through-tdd>
-Invoke the `dev-discipline:tdd` skill with the `Skill` tool before reading the brief; never build without its text in this context.
+Invoke the `dev-discipline:tdd` skill with the `Skill` tool before building from the brief; never build without its text in this context.
 
 Follow the `tdd` skill for every line of code, from naming the outermost interface to reading the finished unit; never write a line outside its procedure.
 
@@ -131,6 +133,8 @@ Report on a passing heavy gate; never report on a failing one.
 
 <report-the-status>
 End with a report of these lines: `Status:` one of `DONE`, `DONE_WITH_CONCERNS`, `NEEDS_CONTEXT`, `BLOCKED`; `Worktree:` the absolute path from `pwd`; `Branch:` the output of `git branch --show-current`; `Implemented:` what was built, or attempted; `Tests:` what was tested and the result; `Files changed:` paths relative to the repository root; `Evidence:` the evidence file's absolute path or `none`; `Rebase:` `none`, `clean`, or `conflicts resolved: <files>`; `Concerns:` each concern or `none`; `Left behind:` every path this run leaves outside its worktree and its commits, and the branch a switch to an existing branch left, or `none`; never omit a line.
+
+Fill, where the launch demands a structured answer, each of its fields from that report, the report whole among them, in place of a final message; never fill one from memory.
 
 Report `DONE` for a unit complete, tested, committed, and checked with no concern; never report `DONE` with a concern unstated.
 

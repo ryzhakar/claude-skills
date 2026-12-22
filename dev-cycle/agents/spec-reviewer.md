@@ -104,4 +104,8 @@ Write the section `Left behind` last, listing every path this run leaves, `none`
 
 <return-the-path>
 Return the verdict path as the whole final message; never return the verdict or a summary as text.
+
+Fill, where the launch demands a structured answer, its path field from the launch and every other field but `malformed` from the verdict file, in place of that message; never fill one from memory.
+
+Fill, on a malformed dispatch whose launch demands a structured answer, the `malformed` field with the `Dispatch malformed:` line, the verdict field with `FAIL`, and the path field with `none` where the launch gives no path; never fill `malformed` on a sound dispatch.
 </return-the-path>

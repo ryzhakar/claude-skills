@@ -47,7 +47,7 @@ Write, when the line reads anything but `PASS`, is missing, or the file cannot b
 
 Exempt that two-line report from the sections and grades below; never pad it.
 
-Return the report path as the whole final message after writing the two-line report; never continue past it.
+Return the report path, as `return-the-path` orders, after writing the two-line report; never continue past it.
 </read-the-spec-verdict-first>
 
 <read-the-changed-files>
@@ -132,4 +132,8 @@ Write under `Assessment` one sentence of reasoning for the `Ready to merge:` lin
 
 <return-the-path>
 Return the report path as the whole final message; never return the report or a summary as text.
+
+Fill, where the launch demands a structured answer, its path field from the launch and every other field but `malformed` from the report file, in place of that message; never fill one from memory.
+
+Fill, on a malformed dispatch whose launch demands a structured answer, the `malformed` field with the `Dispatch malformed:` line, the `Ready to merge:` field with `No`, and the path field with `none` where the launch gives no path; never fill `malformed` on a sound dispatch.
 </return-the-path>
