@@ -212,7 +212,7 @@ Return every answer, the implementer's report whole; never leave one out.
 
 Write into the reviewers' prompt files what is known before the launch, and add in the call what only the run gives: worktree, branch, SHAs, evidence path, and, for `spec-reviewer` alone, the implementer's report; never start a reviewer without one of its seven items.
 
-Take the run's notification for that of each agent it ran and route its result by the tags below, a branch with no commit as `BLOCKED`; never launch again what the run finished.
+Take the run's notification for that of each agent it ran and route its result by the tags below, a `DONE` whose branch is missing or has no commit past the base as `BLOCKED`; never launch again what the run finished.
 
 Launch fresh, by the rules for a lapsed agent, wherever a tag continues an agent of a returned run; never continue one, whatever a fresh launch costs.
 
