@@ -392,7 +392,7 @@ Have that agent count each `tautological` and each `missing` test as a check tha
 
 Continue the owning unit's implementer to delete each `tautological` test and write each `missing` one; never leave either class standing.
 
-Run the branch checks again, whole and as first reviews, once a fix made on the classification or the integrated branch's review is merged, in a workflow where the first run took one; never as a re-review, or with their quality review ahead of the classification's pass.
+Run the branch checks again, whole and as first reviews, once every fix made on the classification and the integrated branch's review is merged, in a workflow where the first run took one; never as a re-review, or with their quality review ahead of the classification's pass.
 
 Launch an agent to remove each implementer's worktree after the test classification and every integration check have passed; never remove one while a continuation of its implementer may follow.
 
