@@ -216,7 +216,7 @@ Launch a fresh implementer from files — a new prompt file, holding the old one
 
 Dispatch a fresh implementer that replaces a lapsed one onto the unit's existing branch, once an agent has removed the lapsed implementer's worktree as `remove-a-worktree` prescribes; never rebuild the unit from the base for it.
 
-Launch an agent to recreate a worktree whose reported path is gone — `git worktree add <path> <branch>` from the project root, the branch surviving in the shared `.git` — before any review or continuation of its unit, and continue the implementer with the recreated path and, its evidence file lost with the old worktree, a fresh evidence path for a new heavy run at its head; never review the unit before that run, or launch fresh for a missing worktree, save in place of an implementer a workflow ran.
+Launch an agent to recreate a worktree whose reported path is gone — `git worktree prune`, then `git worktree add <path> <branch>`, from the project root — before any review or continuation of its unit, and continue the implementer with the recreated path and a fresh evidence path for a new heavy run at its head; never review the unit before that run, or launch fresh for a missing worktree, save in place of an implementer a workflow ran.
 
 Launch a fresh implementer when the route of the diagnosed cause calls for one or the scope changes so far that prior work is void; never continue an agent through a change `SendMessage` cannot carry.
 
