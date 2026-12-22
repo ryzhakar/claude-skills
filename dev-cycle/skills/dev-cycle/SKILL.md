@@ -234,7 +234,7 @@ Integrate a continued unit again after its owed reviews pass; never leave its me
 </route-on-status>
 
 <launch-the-spec-review>
-Launch the spec review on the notification that ends an implementer's run with `Status: DONE`, or with `DONE_WITH_CONCERNS` classified as observations alone; never hold it for a later turn, or route `DONE` to another step.
+Launch the spec review on the notification that ends an implementer's run with `Status: DONE`, or with `DONE_WITH_CONCERNS` classified as observations alone; never hold it for a later turn, or route `DONE` to another step, save for a structure-only fix, a caller rebase, or a sweep.
 
 Launch `spec-reviewer` with the unit's requirements and gates, the implementer's report, the worktree path, the branch, the base SHA, the evidence path from the report's `Evidence:` line, and the verdict path to write; never launch it without one of the seven.
 
