@@ -230,7 +230,7 @@ Treat a report whose `Branch:` line names no branch `git branch --list` shows as
 </derive-the-shas-from-git>
 
 <route-on-status>
-Read the `Status:` line of the implementer's report and route on it alone; never route on another line but the `Rebase:` line `integrate-on-pass` routes.
+Read the `Status:` line of the implementer's report and route on it alone; never route on another line but the `Rebase:` line `integrate-on-pass` routes and the `Tests:` line that settles the owed reviews below.
 
 Route `DONE` to the spec review; never to another step.
 
@@ -262,9 +262,9 @@ Weigh the variant yourself on every diagnosis, from its launch line, read with o
 
 Let that weighing choose the variant of the unit's next fresh launch; never let it change the route the diagnosed cause sets.
 
-Return a unit to `launch-the-spec-review` after a continuation that changes product behavior or a requirement's proof; never leave such a change without a spec re-review.
+Return a unit to `launch-the-spec-review`, owing both reviews, after a continuation that changes product behavior or a requirement's proof, or whose `Tests:` line names a test added, changed, or deleted, a mere rename or comment aside, whatever label its findings carry; never leave such a change without either review.
 
-Treat a continuation as a structure-only fix — a change of structure with no change to behavior or to a requirement's proof — when every finding it fixes carries `[structural]`; never judge it from the code.
+Treat a continuation as a structure-only fix — a change of structure with no change to behavior or to a requirement's proof — when every finding it fixes carries `[structural]` and its `Tests:` line names no such test; never judge it from the code.
 
 Send the delta — the range from the head last reviewed to the new head — of a structure-only fix to `code-quality-reviewer` alone, with the unit's standing spec PASS — its last `Verdict: PASS` file — as the spec verdict path; never rerun the spec review for it.
 
@@ -284,7 +284,7 @@ Relaunch a reviewer with the items it names when its final message begins `Dispa
 
 Continue the implementer on `FAIL` with the verdict file's path and, as the fix scope, every finding in it within the unit's scope boundary; never inline the findings.
 
-Launch the spec re-review and the quality re-review over the delta in one turn after a fix, made on a quality report, that changes behavior or a requirement's proof; never hold one for the other's verdict.
+Launch the spec re-review and the quality re-review over the delta in one turn after a fix, made on a quality report or a test classification, that owes both; never hold one for the other's verdict.
 
 Send a re-review the delta alone; never send the whole range `BASE..new HEAD` again.
 
