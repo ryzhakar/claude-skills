@@ -48,7 +48,7 @@ Set each quality report's path to `reviews/quality-${unit}-${timestamp}.md`; nev
 
 Set the report path of every other agent — all but the spec-capturer and the implementer, who report in their final messages, and the two reviewers, who report in their verdict and report files — to `reports/${agent}-${unit}.md`; never another.
 
-Have each report at that path end with `Result: PASS` or `Result: FAIL` and the units it names; never another last line.
+Have each report at that path end, after its `Left behind` section, with `Result: PASS` where every step is done and every check holds, or `Result: FAIL` where one does not, and the units it names, or its scope's slug where it names none; never another last line.
 
 Set each evidence file's path — the record of one run of the heavy gate, the whole test suite and every slow check — to `evidence/${unit}-${timestamp}.md`; never another.
 
