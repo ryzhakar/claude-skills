@@ -223,7 +223,7 @@ Write research reports into the Directory Structure below in place of agentic-de
 ### Per-Phase Execution
 
 1. Design agent prompts from templates, adapted to domain.
-2. Launch ALL phase agents in parallel — one message, multiple Agent calls.
+2. Launch ALL phase agents in parallel — one message, multiple Agent calls, or one workflow holding the phase where `agentic-delegation` calls for one. Give each phase its own workflow, each agent's `schema` carrying the ratings and claims step 5 scans for, which the script returns in place of completion summaries; never script a between-phase decision, which stays with the orchestrator.
 3. Mark completions as notifications arrive. Read full reports only when arbitration is needed.
 4. Gate check: all tasks complete? Any reports missing?
 5. Scan completion summaries for: candidates to verify, contradictions to resolve, surprising claims to spot-check.
