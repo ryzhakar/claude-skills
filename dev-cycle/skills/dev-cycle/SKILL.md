@@ -186,7 +186,7 @@ Rely on the agent's own frontmatter for the worktree; never create, enter, or na
 
 Launch `implementer` with no agent name unless the same call passes `isolation`; never name an `implementer` launch whose call passes no `isolation`.
 
-Run `pwd` before every shell command and every launch; never skip the check.
+Run `pwd` before every shell command and every launch, one run serving all the calls of one message; never skip the check.
 
 Return to the project root with `cd` when `pwd` shows another directory; never run a command or a launch from a drifted directory.
 </launch-the-implementer>
