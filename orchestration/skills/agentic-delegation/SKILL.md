@@ -157,7 +157,7 @@ Every agent prompt has nine sections. Skip none. A well-structured prompt on a c
 
 5. Output path (exact file): where to write the report. Absolute path ending in `reports/<agent>-<slug>.md`.
 
-6. Report format: the exact output template. Cite the file path and line range where the template lives. Specify what goes in each section, the "Left behind" section included.
+6. Report format: the exact output template. Cite the file path and line range where a file holds the template, name the agent's own definition where that fixes the format, and write the template here otherwise. Specify what goes in each section, the "Left behind" section included.
 
 7. Scope boundaries: what to do AND what not to do. For mechanical transforms, forbid judgment, evaluation, and recommendations. State that the agent deletes nothing, and state the rules of `destroy_only_what_is_yours`.
 
@@ -275,7 +275,7 @@ Write findings to /Users/dev/project/orchestration_log/recon/2026-06-24/reports/
 | Shallow output | Vague task steps | Add numbered steps with specific actions |
 | Unwanted recommendations | Missing scope boundaries | Add DO NOT list |
 | "Couldn't find" | Tool failure | Add tool expectations with examples |
-| Wrong format | Format not cited | Cite template path and line range |
+| Wrong format | Format not cited | Give the template as section 6 orders |
 | Drifts off-topic | Weak role or scope | Strengthen role, add DO NOT list |
 | Cannot find files | Relative paths | Use absolute paths for all inputs |
 </construct_the_prompt>
