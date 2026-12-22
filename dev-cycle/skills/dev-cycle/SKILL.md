@@ -252,7 +252,7 @@ Launch a fresh implementer from files — its prompt file and the path of the fi
 
 Dispatch a fresh implementer that replaces a lapsed one onto the unit's existing branch, once an agent has removed the lapsed implementer's worktree as `remove-a-worktree` prescribes; never rebuild the unit from the base for it.
 
-Launch an agent to recreate a worktree whose reported path is gone — `git worktree add <path> <branch>` from the project root, the branch surviving in the shared `.git` — before any review or continuation of its unit, and continue the implementer with the recreated path; never launch fresh for a missing worktree, save in place of an implementer a workflow ran.
+Launch an agent to recreate a worktree whose reported path is gone — `git worktree add <path> <branch>` from the project root, the branch surviving in the shared `.git` — before any review or continuation of its unit, and continue the implementer with the recreated path and, its evidence file lost with the old worktree, a fresh evidence path for a new heavy run at its head; never review the unit before that run, or launch fresh for a missing worktree, save in place of an implementer a workflow ran.
 
 Launch a fresh implementer when the route of the diagnosed cause calls for one or the scope changes so far that prior work is void; never continue an agent through a change `SendMessage` cannot carry.
 
@@ -370,7 +370,7 @@ Surface to the user, with the evidence gathered, when three hypotheses fail; nev
 <integrate-the-units>
 Launch an integration agent for each unit that passed both reviews, one unit at a time, in the project root checkout with the integration branch checked out, to merge the unit's worktree branch into the integration branch, run the static gate and the heavy gate on the integrated head, writing its evidence file, and report the result; never merge in the orchestrator's own context.
 
-Run the heavy gate once per head — once by the implementer at its final head, once by the integration agent at the integrated head; never run it again at a head holding a passing run, whether to confirm, as a baseline at a unit's start, or after a fast-forward.
+Run the heavy gate once per head — once by the implementer at its final head, once by the integration agent at the integrated head; never run it again at a head whose evidence file shows a passing run, whether to confirm, as a baseline at a unit's start, or after a fast-forward.
 
 Launch, after every unit is integrated, one agent to check interface compatibility between units — types, signatures, data contracts — and end-to-end behavior against the original request; never call the task done on unit tests alone.
 

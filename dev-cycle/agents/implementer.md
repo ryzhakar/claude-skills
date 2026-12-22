@@ -126,7 +126,7 @@ Check that the static gate passes; never report on a failing gate.
 
 Fix each defect a check finds; never report as a concern — a doubt about correctness or approach — a defect a fix would have removed.
 
-Run the heavy gate once, at the final head with the worktree clean — `git status --porcelain --untracked-files=all -- . ':(exclude)orchestration_log/recon'` printing nothing — and write its evidence file — the commit, the tree, the clean status, each command's exit code, each static-gate command run at that head with its exit code, every test result line, the ignored tests, the log path — at the evidence path inside the worktree, else the project's default there; never run it a second time at one head.
+Run the heavy gate once, at the final head with the worktree clean — `git status --porcelain --untracked-files=all -- . ':(exclude)orchestration_log/recon'` printing nothing — and write its evidence file — the commit, the tree, the clean status, each command's exit code, each static-gate command run at that head with its exit code, every test result line, the ignored tests, the log path — at the evidence path inside the worktree, else the project's default there; never run it a second time at a head whose evidence file still stands.
 
 Leave the evidence file uncommitted in the worktree; never commit it or write it in the main checkout.
 
