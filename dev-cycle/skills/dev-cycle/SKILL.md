@@ -158,6 +158,10 @@ Write each implementer's prompt to its prompt file with nine parts: the slug of 
 
 Add the deletion line, with `git rm` of a tracked file the requirements drop excepted, and the three rules `agentic-delegation` puts in every prompt; never send an implementer's prompt without them.
 
+Hold the nine parts within the nine sections `agentic-delegation` orders; never drop a section for them.
+
+Write in section 5, the output path, that the implementer's report is its final message; never name a report file there.
+
 Give each input path — a file the plan lists as read by the unit — relative to the project root, for the implementer to resolve inside its worktree; never as an absolute path.
 
 Add, for a caller — a unit calling code another unit, its callee, provides — the callee's reviewed head, the head `derive-the-shas-from-git` gave the callee's passing spec review; never an unreviewed head.
