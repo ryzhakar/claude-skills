@@ -28,7 +28,7 @@ Treat every action verb in the request as an order to launch agents, planning ex
 </read-the-parent-first>
 
 <fix-the-artifact-paths>
-Write every artifact but the spec under `orchestration_log/recon/${DATE}/` in the project root — the directory holding `.git` where the session started — where `${DATE}` is the UTC date as `YYYY-MM-DD`; never write one elsewhere.
+Write every artifact but the spec under `orchestration_log/recon/${DATE}/` in the project root — the directory holding `.git` where the session started — where `${DATE}` is the UTC date on which the run began, as `YYYY-MM-DD`; never write one elsewhere.
 
 Fix every path below beneath that directory; never let an agent choose a path.
 
