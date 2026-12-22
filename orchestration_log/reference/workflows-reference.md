@@ -82,10 +82,10 @@ Since v2.1.285, Code Review and `/ultrareview` run even with `disableWorkflows` 
 
 ## §3. Opt-in rule
 
-The model calls `Workflow` only on explicit opt-in. The [tool description](https://github.com/Piebald-AI/claude-code-system-prompts/blob/53c252d35963adced4ca68434c32da6f1cd5fff3/system-prompts/tool-description-workflow.md?plain=1#L11-L15) counts five signals as opt-in, here in our words:
+The model calls `Workflow` only on explicit opt-in. The [tool description](https://github.com/Piebald-AI/claude-code-system-prompts/blob/aa1e01c2ac2da1b897a565f3b79d68b775d97980/system-prompts/tool-description-workflow-lean-rewrite.md?plain=1#L10-L14) counts five signals as opt-in, here in our words:
 
-- The prompt carries the keyword `ultracode`, and a system-reminder confirms it.
-- The session has ultracode on, which a system-reminder confirms; the **Ultracode** section of the workflow authoring reference then governs.
+- The prompt carries the keyword `ultracode`, and a message from the system confirms it.
+- The session has ultracode on, which a message from the system confirms; the **Ultracode** section of the workflow authoring reference then governs.
 - The user asks outright, in their own wording, for a workflow or multi-agent orchestration, for example "fan out agents", "use a workflow", "orchestrate this with subagents", or "run a workflow". A task that would only gain from one is no such request.
 - The user runs a skill or slash command that itself says to call `Workflow`.
 - The user names a particular or saved workflow to run.
@@ -135,13 +135,14 @@ Versions older than v2.1.284 tied the mode to `xhigh`: turning it on raised effo
 
 When ultracode is on, a [system-reminder](https://github.com/Piebald-AI/claude-code-system-prompts/blob/aa1e01c2ac2da1b897a565f3b79d68b775d97980/system-prompts/system-reminder-ultracode-enabled.md?plain=1#L6) tells the model, in our words, to aim for the fullest and most accurate answer rather than a quick or cheap one, to treat token spend as no limit, and to reach for the `Workflow` tool whenever a task has substance. It points to the **Ultracode** section and the quality patterns of the workflow authoring reference. The model works alone only on turns that are chat or trivial.
 
-The [**Ultracode** section](https://github.com/Piebald-AI/claude-code-system-prompts/blob/53c252d35963adced4ca68434c32da6f1cd5fff3/system-prompts/skill-workflow-authoring-reference.md?plain=1#L29) of the authoring reference sets these rules, here in our words:
+The [**Ultracode** section](https://github.com/Piebald-AI/claude-code-system-prompts/blob/aa1e01c2ac2da1b897a565f3b79d68b775d97980/system-prompts/skill-workflow-authoring-reference.md?plain=1#L28) of the authoring reference sets these rules, here in our words:
 
-- Once a system-reminder confirms the mode, the opt-in holds without being repeated, and the model writes and runs a workflow for each task of substance unasked.
+- Once a system-reminder or a message from the system confirms the mode, the opt-in holds without being repeated, and the model writes and runs a workflow for each task of substance unasked.
 - The aim is an answer as complete and correct as the model can make it, and token cost sets no limit.
 - Work in phases (understand → design → implement → review) often takes one workflow for each, run in turn, so that the model can step in between them.
 - The tools are the quality patterns listed later in the reference: adversarial verify, multi-modal sweep, completeness critic, and loop-until-dry. The model picks by task.
 - The model leans toward workflows and toward attacking its own findings, except where the work is trivial or already checked.
+- Verification runs in batches unless the user wants it deeper.
 - Without a workflow it handles only chat and small mechanical edits.
 - A reminder that the mode is off restores the opt-in rule of the `Workflow` tool description.
 
@@ -150,7 +151,7 @@ Since v2.1.299, the reminder also reaches scheduled tasks and other delivered he
 ### Checks ultracode suspends
 
 - The `Large workflow` warning (§13).
-- The session's concurrent subagent limit for Agent-tool spawns (default 64, or 32 with 4 GB of memory or less, since v2.1.349; `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`).
+- The session's concurrent subagent limit for Agent-tool spawns (default 64, or 32 with 4 GB of memory or less, since v2.1.349; `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`). Workflow agents never count toward it.
 - In auto mode, the first-launch approval prompt.
 
 Every request costs more tokens and time under ultracode; on subscriptions it reaches session and weekly limits sooner.
@@ -275,7 +276,7 @@ export const meta = {
 | Finished, no `schema` | The final text, a string |
 | Finished, `schema` | The validated object |
 | Stopped by the user, or an unrecoverable API error | `null` |
-| Cut off by the definition's `maxTurns` | The text so far, `""` when there was none; no error, no `null` [live] |
+| Cut off by the definition's `maxTurns` | `""` in both runs tried; no error, no `null`. `<usage>` counts it under `agents_empty_result` [live] |
 | Invalid schema, unknown `agentType`, schema attempts exhausted, stalls exhausted | Throws; `null` inside `parallel()` or `pipeline()` |
 
 `.filter(Boolean)` drops both `null` and `""`.
@@ -365,7 +366,7 @@ Its system prompt ends, since v2.1.301, with the counterweight: "Do that step, a
 
 ### Isolation
 
-An agent spawned with `isolation: 'worktree'` runs in `.claude/worktrees/<run id>-<n>` on a new branch `worktree-<run id>-<n>`. A worktree left with a commit or an untracked file stays after the run; an untouched one is removed with its branch [live]. The script receives neither the path nor the branch; the agent must return both. While a kept worktree holds a branch, git refuses that branch to any other worktree. A `WorktreeCreate` hook's worktree survives the agent; Claude Code skips `WorktreeRemove` for it.
+An agent spawned with `isolation: 'worktree'` runs in `.claude/worktrees/<run id>-<n>` on a new branch `worktree-<run id>-<n>`. A worktree left with a commit or an untracked file stays after the run; an untouched one is removed with its branch [live]. The script receives neither the path nor the branch; the agent must return both. Claude Code refuses an isolated agent's git commands in any other checkout [live]. While a kept worktree holds a branch, git refuses that branch to any other worktree [live]. A `WorktreeCreate` hook's worktree survives the agent; Claude Code skips `WorktreeRemove` for it.
 
 ### Model selection
 
@@ -608,7 +609,7 @@ An agent silent past the stall window restarts from its prompt, with a `(retry 1
 10. **Misspelled `agent()` options are silent.** `isolation: 'worktre'` runs in the shared checkout.
 11. **A failed or edited agent ends cache reuse** on resume; put volatile steps last.
 12. **`Date.now()` and `Math.random()` throw.** Pass timestamps through `args`.
-13. **Stringified `args`** reach the script as one string; `args.map` then throws.
+13. **Stringified `args`** reach the script as one string by the docs; `args.map` then throws. In one run Claude Code turned such a string back into an object [live].
 14. **A non-literal `meta`** silently drops the saved command.
 15. **`budget.total` was `null` in every run tried**, so a loop on `budget.remaining()` runs to the 1,000-agent cap. Bound loops by a count.
 16. **Loop-until-dry deduped against confirmed findings** never converges; dedup against everything seen.
@@ -616,7 +617,7 @@ An agent silent past the stall window restarts from its prompt, with a `(retry 1
 ### For operators
 
 17. **Headless launches need an explicit allow** (rule, mode, hook, or host); otherwise permission evaluation blocks them.
-18. **A `-p` or scheduled prompt containing `ultracode`** does not opt in [live].
+18. **A `-p` or scheduled prompt containing `ultracode`** does not opt in; the `-p` half was tried [live].
 19. **The `error` field** can accompany `status: "async_launched"`; the run never started.
 20. **Workflow-agent worktrees from a `WorktreeCreate` hook leak**; remove them yourself.
 21. **Interactively authenticated MCP servers** may be missing from agents in headless or cron runs.
@@ -666,7 +667,7 @@ Extracted prompts, Piebald-AI/claude-code-system-prompts @ `aa1e01c`, under `sys
 - `agent-prompt-workflow-script-plain-text-return-note.md`, `agent-prompt-workflow-script-structured-return-note.md` (v2.1.301)
 - `CHANGELOG.md` (prompt version history)
 
-Live runs, 2026-12-22, Claude Code v2.1.355, `claude -p` in a 4-CPU Linux container, agents on Haiku 5.5 and Sonnet 5.6:
+Live runs, 2026-12-22, Claude Code v2.1.355, `claude -p` in a 4-CPU Linux container, agents on the Haiku and Sonnet tiers:
 
 | Run | What it settled |
 |---|---|
@@ -678,3 +679,4 @@ Live runs, 2026-12-22, Claude Code v2.1.355, `claude -p` in a 4-CPU Linux contai
 | Concurrency probe | 14 agents, peak 8 |
 | CLAUDE.md probe | Default agent sees it, Explore does not |
 | dev-cycle unit and fix cycle | dev-cycle's implementer and both reviewers in one script, then a second implementer on the same branch; `workflows-plugin-implications.md` reports it |
+| Launch-choice probe | Five requests with `ultracode` on or off; `workflows-plugin-implications.md` reports it |
