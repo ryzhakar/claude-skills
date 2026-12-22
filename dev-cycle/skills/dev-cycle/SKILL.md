@@ -244,6 +244,8 @@ Launch the spec review on the notification that ends an implementer's run with `
 
 Launch `spec-reviewer` with the unit's requirements — the spec's sentences the plan assigns it — and its gates, the implementer's report, the worktree path, the branch, the base SHA, the evidence path from the report's `Evidence:` line, and the verdict path to write; never launch it without one of the seven.
 
+Copy the requirements and gates from the plan into each reviewer's prompt file, and the implementer's report from its final message into the `spec-reviewer`'s alone; never give a reviewer the plan's path, or `code-quality-reviewer` the implementer's report.
+
 Relaunch a reviewer with the items it names when its final message begins `Dispatch malformed:`; never relaunch one without the items it names.
 
 Continue the implementer with the verdict file's path on `FAIL`; never inline the findings.
