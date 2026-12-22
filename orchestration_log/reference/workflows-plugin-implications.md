@@ -1,6 +1,6 @@
 # Workflows: Implications for orchestration and dev-cycle
 
-What dynamic workflows and `ultracode` change for the two plugins, for the owner redesigning them. The runtime itself is described in `workflows-reference.md`; the prompts behind `ultracode` are in `ultracode-evidence.md`.
+What dynamic workflows and `ultracode` change for the two plugins, for the owner redesigning them. The runtime itself is described in `workflows-reference.md`; `ultracode-evidence.md` links the prompts behind `ultracode`.
 
 Pinned to orchestration 6.0.1, dev-cycle 2.0.1, and Claude Code v2.1.355. Line numbers point into those plugin versions. **[live]** marks what a run on 2026-12-22 showed; the runs used a toy repository, and most ran once. Everything unmarked follows from the plugin text or the reference. Recommendations are named as such.
 

@@ -10,7 +10,7 @@ Three marks grade a claim the docs do not carry:
 
 Scope: Claude Code CLI/IDE. Agent SDK facts appear only where they define the `Workflow` tool's input and output.
 
-Companion: `ultracode-evidence.md` holds the verbatim prompt sections that mention ultracode.
+Companion: `ultracode-evidence.md` links the prompt sources that mention ultracode and states what each says.
 
 ---
 
