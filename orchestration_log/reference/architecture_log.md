@@ -461,3 +461,13 @@ FROM → TO:     orchestration and research-tree carried model tier tables and d
 WHY:           the owner ruled on the estafette feedback bundles in the 2026-11-13 office-hours round; the feedback overrides the prior text, and tier tables go on purpose. Rulings P0, P1, P2a, P2b, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, P13, P15, P16, P17, P18, P19, P20, P22, P23; P14 and P21 leave dev-cycle-lite and instruction-eval unedited
 INVALIDATES:   every model tier table and default model in orchestration and research-tree
 EVIDENCE:      `orchestration_log/recon/2026-11-13/reports/owner-rulings-round.md`; `orchestration/MAINTAINERS.md` (figure provenance, P17); `orchestration_log/reference/economics-provenance/`; this change
+
+## 2026-12-22 → 2026-12-22 — workflow launches: run-workflow carries the rules, evidence stays in the worktree
+KIND:          runnable
+FROM → TO:     orchestration 6.0.1 permitted `Agent` launches alone and named no `Workflow` tool, though a session under `ultracode` launched one anyway; dev-cycle 2.0.1 ran every unit through `Agent` and ordered each implementer's evidence file into the project root, a write Claude Code 2.1.355 refuses an isolated agent → agentic-delegation holds one gate, the user's ask or `ultracode`, and orders `orchestration:run-workflow` loaded before any `Workflow` call; that skill writes, launches, logs, corrects, and resumes a run; dev-cycle runs a unit's first attempt and the checks of its integrated branch as workflows, ends a script at the first problem, and fixes through `Agent`; evidence lies in the implementer's worktree and is copied out and compared before the worktree goes. Versions: orchestration 6.1.0, dev-cycle 2.1.0, agent-conduct 1.11.1; dev-cycle-lite unchanged
+WHY:           pull request 4 carried the workflow research into the skills; the owner ruled on 2026-12-22 that no plugin ships a script, that the gate and the end at the first problem stand, that the rules take a skill of their own named `run-workflow`, and that copied Claude Code prompts stay out of main
+INVALIDATES:   the evidence path under the project root in dev-cycle 2.0.1 and before, and any `Concerns:` line that names its refusal
+               the rule that `Agent` is the only launch
+               the delegation-log form that expects a return line right after every launch, where a workflow's lines come from its journal after the run
+               the compiled files in `.manifestos/` made for orchestration 6.0.1
+EVIDENCE:      `orchestration_log/reference/workflows-plugin-implications.md`; `orchestration/MAINTAINERS.md`, Workflow Launches; `orchestration_log/history/2026-10-12/events.md`, 2026-12-22
