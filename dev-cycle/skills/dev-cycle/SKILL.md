@@ -376,6 +376,8 @@ Launch, after every unit is integrated, one agent to check interface compatibili
 
 Launch the heavy-gate agent — an agent running the heavy gate at the integrated head — beside it when the last integration's heavy run left that head untested; never repeat the heavy gate at a tested head.
 
+Have the integration agent and the heavy-gate agent each write into its evidence file what an implementer's holds — the commit, the tree, the clean status (`git status --porcelain --untracked-files=all -- . ':(exclude)orchestration_log/recon'` printing nothing), each command's exit code, each static-gate command run at that head with its exit code, every test result line, the ignored tests, and the log path; never leave one out.
+
 Launch, in the same turn, a cross-cutting review of the whole change with one agent per concern — spec fidelity, data flow integrity, simplicity, duplicated knowledge, unused features; never review unit by unit.
 
 Continue the implementer of each unit an agent ending `Result: FAIL` names with the path of that agent's report, as `route-on-status` prescribes for a continuation; never fix an integration failure in the orchestrator's context.
