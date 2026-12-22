@@ -117,7 +117,9 @@ List before each resume which agents have finished, in starting order, with this
 
 Take the last line of a label that the list repeats; never an earlier one.
 
-Expect the cache to serve every finished agent ahead of the first `agent()` call that is unfinished or that the correction edits, moves, adds, or removes, and every call from there on to run again; never count a finished agent behind that call as cached. A call that a usage limit refused runs again too, but the finished agents behind it usually stay cached.
+Expect the run's saved results to stand in for every finished agent ahead of the first `agent()` call that is unfinished or that the correction edits, moves, adds, or removes, and every call from there on to run again; never count on the saved result of a finished agent behind that call.
 
-Append before the resume a launch line for each agent it will run, unless one naming its prompt file still awaits its start; never for a cached agent.
+Expect a call that a usage limit refused to run again and the finished agents behind it usually to stay saved; never take that for certain.
+
+Append before the resume a launch line for each agent it will run, unless one naming its prompt file still awaits its start; never for one whose saved result stands in.
 </resume-the-run>
