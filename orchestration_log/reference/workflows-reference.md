@@ -168,7 +168,7 @@ Every request costs more tokens and time under ultracode; on subscriptions it re
 |---|---|---|
 | `script` | string | Inline script; must open with a literal `export const meta` |
 | `name` | string | A bundled or saved workflow; resolved to a script |
-| `scriptPath` | string | Script file on disk; wins over `script` and `name`. Rejected when the session lacks `Read` |
+| `scriptPath` | string | Script file on disk; wins over `script` and `name`. Rejected when the session lacks `Read`, and when Claude Code takes the path for neither one the tool returned nor a file in the working directory or an added one. On a login whose `projects` directory is a symlink, it refused the very path the tool had returned, read beforehand or not, and took the whole script in `script` with `resumeFromRunId`; that the symlink is the cause is not proved [live] |
 | `args` | any JSON | Exposed to the script as the global `args`. Pass real arrays and objects, never a JSON-encoded string |
 | `resumeFromRunId` | string | Prior run to resume, same session only |
 | `title`, `description` | string | Ignored; `meta` sets both |
