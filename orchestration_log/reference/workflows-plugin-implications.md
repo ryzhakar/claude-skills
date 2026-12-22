@@ -14,7 +14,7 @@ Short names below: `AD` is `orchestration/skills/agentic-delegation/SKILL.md`, `
 2. **dev-cycle's agents run in a workflow unchanged, if the script supplies the worktree.** One script took a unit through the implementer and both reviewers [live].
 3. **The gain is fewer steps for the orchestrator.** Four agents returned in one notification [live]; launched through `Agent`, each sends its own. The context saved is unmeasured, and it depends on how little the script returns.
 4. **The price is warm continuation.** `SendMessage` is refused by a workflow agent, running or finished [live], and both plugins prefer continuing a warm agent to launching a fresh one.
-5. **Recommendation:** move fan-outs and the fixed part of the unit loop into workflows shipped by the plugins; keep interviews, judgments, and routing in the conversation; keep the `Agent` route for sessions with workflows off.
+5. **Taken from it:** under `ultracode` or on the user's ask, orchestration's waves, a dev-cycle unit's first attempt, and the checks of its integrated branch run as workflows; interviews, judgments, fixes, and routing stay in the conversation; the `Agent` route stays for every other session (§7).
 
 ---
 
@@ -80,7 +80,7 @@ Run one workflow per unit, not one per wave. A `BLOCKED` unit then returns alone
 
 ---
 
-## 4. Constraints a plugin script must meet
+## 4. Constraints a script must meet
 
 | Constraint | Consequence for the plugins |
 |---|---|
@@ -89,8 +89,9 @@ Run one workflow per unit, not one per wave. A `BLOCKED` unit then returns alone
 | No agent can be continued. `SendMessage` answers a running one with `is still running in a workflow and takes no messages`, and a finished one with `No transcript found for agent ID` [live] | `DC` L217, L259, and L281 have no equivalent; every fix and re-review starts from files, as `DC` L219 and L261 already allow for a lapsed agent |
 | A kept worktree holds its branch | See the fix-cycle results below |
 | `Date.now()` throws in a script | `${timestamp}` in `DC` L31–67 paths is resolved before launch and passed through `args` |
+| A resumed run accepts changed `args`, and answers an unchanged call from the cache even when the prompt file it points at was edited [live] | A corrected prompt file takes a new name; an edit in place changes nothing |
 | A script writes no files | The launch and return lines of the delegation log (`AD` L118–140, `DC` L143) must come from the orchestrator before the run, and from `journal.jsonl`, the agents' `.meta.json`, and `<usage>` after it |
-| A misspelled option or an invalid `effort` passes in silence [live] | Keep the script in the plugin, reviewed, instead of having the model write one per run |
+| A misspelled option or an invalid `effort` passes in silence [live] | The skill names every option a call must pass, since the model writes the script |
 | An agent's failure arrives as `null`, `""`, or a throw | Treat a missing verdict as unreviewed, never as a pass |
 | Every prompt arrives framed as script output without user authority [live] | A prompt in the user's voice gains nothing. The manifesto plugin's `SCHEMA.md` L95 asks for that voice in dispatch prompts; the frame contradicts it |
 | `SubagentStart` fires with `agent_type` `workflow-subagent`, or the custom type [live] | A `.manifestos.yaml` reaches default workflow agents only through a key that matches `workflow-subagent`, whole or as its ending, or through `other:` |
@@ -122,6 +123,18 @@ One script ran the unit `parse-amount`: `dev-cycle:implementer`, an agent that l
 
 The first run used 109,222 subagent tokens and 60 seconds of wall time; the main conversation received one notification. No matching run through the `Agent` tool was made, so the saving in tokens is unmeasured. No re-review of the fix ran either.
 
+### The revised skills, run live
+
+The runs of 2026-12-22 on the text of §7, `ultracode` on unless said otherwise, each once, in toy repositories [live]:
+
+| Request | What happened |
+|---|---|
+| Review four modules through `agentic-delegation` | One workflow, an auditor and a verifier. Launch lines stood before the run and return lines came from its journal after it |
+| The same, `ultracode` off | `Agent` launches, as before the change |
+| Build a two-function spec through `dev-cycle`, on the first draft of the text | One workflow took the unit through the implementer and both reviews, and `Agent` launches merged it. A second workflow checked the integrated branch and asked for a tidy-up, which fresh `Agent` launches made and reviewed. A usage limit cut the last checks; the resumed run repeated only the unfinished ones. Every test and both final reviews passed |
+| Build a one-function spec through `dev-cycle`, the spec reviewer rigged to fail | The implementer returned `DONE_WITH_CONCERNS` and the script ended before any review. The fix, the review that failed, and the next fix ran through `Agent`, on the existing branch. Stopped by hand there |
+| The example script of `agentic-delegation` | Ran on the real tool, and the logging command gave one line for each agent |
+
 ---
 
 ## 6. Plugin text that is wrong or incomplete once workflows are in use
@@ -141,19 +154,21 @@ The first run used 109,222 subagent tokens and 60 seconds of wall time; the main
 
 ---
 
-## 7. Decisions for the owner
+## 7. Decisions
 
-1. **Who writes the script?** Shipping it in the plugin's `workflows/` folder is recommended. The model then calls it by name from the skill's instruction, which is opt-in enough [live], and the silent failures of §4 are caught once in review. The other way, a script written per run, is what happens today under `ultracode`.
-2. **Is warm continuation worth more than the orchestrator's context?** Fix cycles are where the two collide. The middle way is a workflow that ends at the first open finding, with the fix cycle run through `Agent` and `SendMessage`. Its cost is one cold start, because the workflow's implementer cannot be continued.
-3. **Does the delegation log keep its per-launch count?** `OE` rests variant choices on it. A workflow returns the figures per run and leaves the per-agent figures on disk, so an agent or a script outside the workflow must collect them.
-4. **What should the skills say when `ultracode` is on?** Silence leaves the choice to the model, which chose `Workflow` in three sessions of three. A rule can name the workflow to launch, or name the steps that stay on `Agent`.
+Ruled by the owner on 2026-12-22, or proposed to the owner that day and not objected to. The instruction text that carries them shipped after the versions this file is pinned to.
+
+1. **Who writes the script?** The model, for each run; no plugin ships one — owner ruling. The skills carry the rules against the silent failures of §4.
+2. **Is warm continuation worth more than the orchestrator's context?** Yes, once a finding is open. dev-cycle's script ends at the first result that is not a pass, and fixes run through `Agent` and `SendMessage`; the workflow's own agents count as lapsed. Proposed.
+3. **Does the delegation log keep its per-launch count?** Yes. Launch lines are written before the run, and one `jq` append writes the return lines from `journal.jsonl` after it. Proposed.
+4. **What do the skills say when `ultracode` is on?** `agentic-delegation` launches a workflow only then or on the user's ask, and names what stays on `Agent`. Proposed.
 
 ---
 
 ## 8. Not tested
 
 - Whether a workflow costs fewer or more tokens than the same agents launched through `Agent`.
-- A script shipped in a plugin that runs dev-cycle's agents. The dev-cycle scripts here were passed inline or by path; the plugin-shipped scripts ran other agents.
-- The dev-cycle build phase under `ultracode`, and research-tree under `ultracode`.
+- research-tree under `ultracode`.
+- The final wording of the two workflow sections in a whole session; the last edits came after the runs above and were checked by reading.
 - Several units running as parallel workflows, and their merges.
 - Any of this in an interactive session, where approval prompts and usage-limit pauses apply.
