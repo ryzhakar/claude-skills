@@ -81,7 +81,11 @@ Invoke `agent-conduct:check-back` before ending a turn that leaves a workflow ru
 </launch-the-run>
 
 <take-the-result>
-Count an agent that returned nothing as unverified, and, unless the user skipped it, launch it and each later stage that lacked its answer through `Agent`; never pass it or drop it silently.
+Count an agent that returned nothing as unverified, and, unless the user told you they skipped it or a usage limit refused it, launch it and each later stage that lacked its answer through `Agent`; never pass it or drop it silently.
+
+Launch each from the prompt file its script call named, and ask in the launch text for the `schema` fields and the summary in the final message; never write it another prompt file.
+
+Resume, by `resume-the-run`, a run whose agents a usage limit refused; never launch them through `Agent`.
 
 Look in the run's notification for the error of a wrong `model`, whose call returns `null`; never launch that agent again on the same name.
 
