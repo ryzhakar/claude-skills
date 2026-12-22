@@ -29,7 +29,7 @@ Hold every Forbidden entry above without exception, save as the workflow gate be
 
 Run a wave — several agents whose launches you decide together — as a workflow — one script that starts them and returns once — where the user asked for one, as by typing the keyword `ultracode`, or the session setting `ultracode`, which asks for workflows, is on, and the session has the `Workflow` tool; never because the work would gain from it. Launch every other agent with `Agent`; never with `Workflow`.
 
-Load the `orchestration:run-workflow` skill and read it whole before any `Workflow` call; never make one without it. Do all that skill orders, even what a Forbidden entry or another rule here forbids; never go past what it orders.
+Load the `orchestration:run-workflow` skill and read it whole before any `Workflow` call; never make one without it. Do everything `run-workflow` orders, even what a Forbidden entry or another rule here forbids; never go past what it orders.
 
 Your context window is finite and irreplaceable. Every line you read stays forever. Once full, you are done. Hold each agent's cost to your context at its dispatch and a 3-sentence notification; never let its work into your context. Count each notification as a step — one pass of your loop, your whole context sent to the model once; never count one as free.
 
