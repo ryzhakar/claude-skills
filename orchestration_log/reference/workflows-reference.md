@@ -500,7 +500,7 @@ Replay walks agents in start order:
 - **Failed**, including one stopped alone with `x`, runs again, and completed agents that started after it can run again too.
 - **Refused by a usage limit** usually runs again without ending reuse, says the run's own diagnostics: finished agents after it still come from cache.
 
-A run of eight agents whose last prompt was edited served seven from cache and ran one [live]. Reordering also counts: a script edited to start A, C, B, D caches A and reruns the rest. Before v2.1.305, completed `pipeline()` and `parallel()` agents could rerun even on an unedited script.
+A run of eight agents whose last prompt was edited served seven from cache and ran one [live]. Reordering also counts: a script edited to start A, C, B, D caches A and reruns the rest. Reuse compares the call, not the files its prompt names: after a prompt file was edited in place, the resumed call still returned the old answer, and changed `args` that named a new file ran that call afresh [live]. Before v2.1.305, completed `pipeline()` and `parallel()` agents could rerun even on an unedited script.
 
 The prompt tells the model to read `<transcriptDir>/journal.jsonl` before diagnosing an empty or unexpected result; it records each agent's actual return value.
 
