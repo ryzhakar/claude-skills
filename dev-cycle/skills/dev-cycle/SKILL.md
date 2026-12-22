@@ -174,7 +174,7 @@ Launch `implementer` with the model and effort its launch line in the delegation
 
 Take the next act by its distance to a merge — integrate a passed unit, route an arrived verdict or report, continue a fix, launch the reviews of a reported unit, and start a new unit last; never start a new unit while an open unit — one from its first implementer launch to its merge — waits on the orchestrator.
 
-Launch an agent to read the share of the usage limit left in each window before starting a new unit; never start one on an unread share.
+Launch an agent to read the share of the usage limit left in each window, its prompt naming that reading as its subject, before starting a new unit; never start one on an unread share.
 
 Start a new unit when the usage limit left in the current window carries its first attempt and its reviews to their reports; never start one the window will cut.
 
