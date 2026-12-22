@@ -119,6 +119,14 @@ do      prefer native terms: launch over dispatch, agent over subagent, notifica
 why     native terms are recognized faster than invented ones
 ground  fe26145, the commit of 2026-08-08 that recorded this rule
 
+### new-rule-needs-a-seen-failure
+when    correcting or extending a shipped skill or agent definition: every `*/skills/*/SKILL.md` and `*/agents/*.md`
+do      add a rule where a run failed without it or where the text states something false, and change the words that stand before adding a sentence
+never   turn a checker's finding into a rule because the checker reasoned its way to it; file it as residue
+why     on 2026-12-22 some thirty such rules took dev-cycle from 7,518 to 9,146 tokens in one afternoon, and the owner had them removed
+ground  owner ruling, 2026-12-22: "let's introduce minimum changes to the old version, purely correctness", "token frugality"; orchestration_log/reference/architecture_log.md, the entry on dev-cycle 2.2.0
+except  a finding under which unreviewed or lost work passes unseen may earn one line without a run
+
 ## delegating agents
 
 ### guidance-is-authored-by-instruction-writer
