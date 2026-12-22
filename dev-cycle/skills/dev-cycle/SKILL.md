@@ -375,6 +375,8 @@ Have it compare each file with its copy by `cmp <file> <copy>`, and leave the wo
 Have it move each compared file out of the worktree with `mv` into a fresh `mktemp -d` directory listed under `Left behind`; never delete one.
 
 Have it then remove the worktree with `git worktree remove <path>` as one plain command, and leave the worktree standing where git refuses; never pass `--force`.
+
+Have it list each worktree left standing, with what git or `cmp` printed, under `Left behind`; never leave one out.
 </remove-a-worktree>
 
 <classify-the-tests>
@@ -386,11 +388,11 @@ Continue the owning unit's implementer to delete each `tautological` test and wr
 
 Launch an agent to remove each implementer's worktree, as `remove-a-worktree` prescribes, after the test classification and every integration check have passed; never remove one while a continuation of its implementer may follow.
 
-Delete, once every worktree is removed, each branch merged into the integration branch that an implementer's `Branch:` line names, and each platform-created branch an implementer lists under `Left behind:`, with `git branch -d <branch>` as one plain command; never force the deletion with `-D`.
+Delete, once every worktree is removed or left standing, each branch merged into the integration branch that an implementer's `Branch:` line names, and each platform-created branch an implementer lists under `Left behind:`, with `git branch -d <branch>` as one plain command; never force the deletion with `-D`, or delete a standing worktree's branch.
 
 Read the free space of the volume holding the worktrees, with `df -h` on the latest `Worktree:` path or, before a report names one, on the project root, at every wake — each turn a notification or a scheduled wake-up starts — while units build there; never skip one.
 
 Launch an agent, before the volume fills, to clear the build output of worktrees no agent uses with the build tool's own clean verb, such as `cargo clean`, as one plain command; never clear it with `rm`, or in the orchestrator's own context.
 
-Report the integration branch and the status file path to the user once every worktree is removed and every such branch is deleted; never merge the integration branch.
+Report to the user, once every worktree is removed or left standing and every such branch deleted, the integration branch, the status file path, and each standing worktree with what git or `cmp` printed; never merge the integration branch, or hold the report or continue an implementer for such a worktree.
 </classify-the-tests>
