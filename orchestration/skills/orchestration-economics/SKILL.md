@@ -82,7 +82,11 @@ Count a work unit's cost, once in each resource, as `(attempt + check + (1 − c
 
 Count each further attempt at one task with the capability its failed attempts leave; never with the capability of a first attempt.
 
-Count attempts run at once at the sum of their costs on the limit and, where none waits on another, at the longest of their wall times, adding a step of your own for each report and the tool time they cost one another on a shared machine; never count a parallel attempt as free time.
+Count attempts run at once at the sum of their costs on the limit and, where none waits on another, at the longest of their wall times, adding a step of your own for each report outside a workflow — a script that starts many agents and returns once — and the tool time they cost one another on a shared machine; never count a parallel attempt as free time.
+
+Count the agents of one workflow as one step of your own at its end; never as a step for each agent.
+
+Count each follow-up to an agent of a workflow as a fresh launch; never as the continuation of a warm agent.
 
 Call the usage limit the binding resource when the work you mean to do before a window's reset weighs more than the share that window has left, and wall time the binding resource otherwise; never take the binding resource from habit.
 
