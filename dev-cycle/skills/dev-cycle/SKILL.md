@@ -386,6 +386,8 @@ Have that agent count each `tautological` and each `missing` test as a check tha
 
 Continue the owning unit's implementer to delete each `tautological` test and write each `missing` one; never leave either class standing.
 
+Run the branch checks again, whole, at the head holding the fix, in a workflow where the first run took one; never launch their quality review before the classification passes.
+
 Launch an agent to remove each implementer's worktree, as `remove-a-worktree` prescribes, after the test classification and every integration check have passed; never remove one while a continuation of its implementer may follow.
 
 Delete, once every worktree is removed or left standing, each branch merged into the integration branch that an implementer's `Branch:` line names, and each platform-created branch an implementer lists under `Left behind:`, with `git branch -d <branch>` as one plain command; never force the deletion with `-D`, or delete a standing worktree's branch.
