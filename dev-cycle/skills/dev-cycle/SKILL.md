@@ -396,7 +396,7 @@ Delete, once every worktree is removed or left standing, each branch merged into
 
 Read the free space of the volume holding the worktrees, with `df -h` on the latest `Worktree:` path or, before a report names one, on the project root, at every wake — each turn a notification or a scheduled wake-up starts — while units build there; never skip one.
 
-Launch an agent, before the volume fills, to clear the build output of worktrees no agent uses with the build tool's own clean verb, such as `cargo clean`, as one plain command; never clear it with `rm`, or in the orchestrator's own context.
+Launch an agent, before the volume fills, to run the build tool's own clean verb, such as `cargo clean`, as one plain command in each worktree no agent uses; never clear build output with `rm`, or in the orchestrator's own context.
 
 Report to the user, once every worktree is removed or left standing and every such branch deleted, the integration branch, the status file path, and each standing worktree with what git or `cmp` printed; never merge the integration branch, or hold the report or continue an implementer for such a worktree.
 </classify-the-tests>
