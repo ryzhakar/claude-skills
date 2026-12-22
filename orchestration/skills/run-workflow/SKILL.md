@@ -32,7 +32,7 @@ Fix dates, stamps, and paths in `args` before the launch; never invent one in th
 
 Pass `label` (the prompt file's name without `.md`, plus `:<target>` where agents share the file), `agentType` (`general-purpose` where no defined agent fits), `model`, and `effort` on every `agent()` call; never omit one.
 
-No error marks a misspelled option or a wrong `model` or `effort`.
+Check the spelling of every option and of every `effort` value before the launch; never wait for an error, as Claude Code gives none for either.
 
 Pass `isolation: 'worktree'` for each agent that needs its own worktree; never rely on its definition, whose `isolation` a workflow ignores.
 
@@ -78,6 +78,8 @@ Invoke `agent-conduct:check-back` before ending a turn that leaves a workflow ru
 
 <take-the-result>
 Count an agent that returned nothing as unverified, and, unless the user skipped it, launch it and each later stage that lacked its answer through `Agent`; never pass it or drop it silently.
+
+Look in the run's notification for the error of a wrong `model`, whose call returns `null`; never launch that agent again on the same name.
 
 Append, once the run has ended for good, one return line for every start in the journal, where a resume adds each restart, with this one command: `jq -r --arg t "$(date +%Y-%m-%dT%H:%M%z)" 'select(.type=="started") | "\($t) | returned | <prompts dir>/\(.label | split(":")[0]).md | \(.agentId)"' <transcript dir>/journal.jsonl >> <log path>`; never append a workflow's return line earlier or by another command.
 
