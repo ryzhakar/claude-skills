@@ -291,7 +291,7 @@ Have the agent list every path it leaves in its report's "Left behind" section; 
 
 Where deletion is the task itself, have the agent run the tool's own verb, `git worktree remove` or a `just` recipe, as one plain command; never have it run `rm`.
 
-Clear left-behind paths yourself with one plain `rm <absolute paths>`, or `rm -r <absolute paths>` where a listed path is a directory, as a whole command of its own; never put `rm` inside a compound, piped, looped, `bash -c`, or heredoc command.
+Clear left-behind paths yourself, once no task still reads them, with one plain `rm <absolute paths>`, or `rm -r <absolute paths>` where a listed path is a directory, as a whole command of its own; never put `rm` inside a compound, piped, looped, `bash -c`, or heredoc command.
 
 Give `rm` the absolute paths agents listed; never give it `-rf`, a pattern, or a path no agent listed.
 
