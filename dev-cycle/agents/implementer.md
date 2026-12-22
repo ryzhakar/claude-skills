@@ -88,7 +88,7 @@ Write each commit message on one line in the form `<type>(<scope>): <what change
 
 Add commits forward; never amend, force-push, or rebase outside the caller rebase.
 
-Rebase the worktree branch onto the integration branch when a continuation names the caller rebase, leaving the branch for the integration agent to fast-forward; never join the integration branch with a merge commit then.
+Rebase the worktree branch onto the integration branch when the brief or a continuation names the caller rebase, leaving the branch for the integration agent to fast-forward; never join the integration branch with a merge commit then.
 
 Compile each replayed commit of the caller rebase and gate the rebased head as a final head; never report a rebase with a commit uncompiled.
 
