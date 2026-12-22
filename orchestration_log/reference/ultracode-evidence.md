@@ -28,3 +28,17 @@ The index lists the reminder at 110 tokens and summarizes it as a push toward th
 - [L1146](https://github.com/Piebald-AI/claude-code-system-prompts/blob/53c252d35963adced4ca68434c32da6f1cd5fff3/CHANGELOG.md?plain=1#L1146) (2.1.248): the shortened tool description and reminder kept the opt-in rule and one example and sent the model to that reference for the rest.
 - [L2347](https://github.com/Piebald-AI/claude-code-system-prompts/blob/53c252d35963adced4ca68434c32da6f1cd5fff3/CHANGELOG.md?plain=1#L2347) (2.1.160): `ultracode` became the opt-in keyword, and a user's plain request for a workflow also began to count.
 - [L2401](https://github.com/Piebald-AI/claude-code-system-prompts/blob/53c252d35963adced4ca68434c32da6f1cd5fff3/CHANGELOG.md?plain=1#L2401) (2.1.154): ultracode arrived as a standing opt-in, together with new rules for passing scripts and arguments.
+
+---
+
+# Update 2026-12-22
+
+Rechecked at `aa1e01c` (2026-12-21) and against a running Claude Code v2.1.355. The ultracode system-reminder is unchanged. The authoring reference's Ultracode paragraph gained one sentence, "Verify in batches unless the user asks for more depth." The opt-in rule moved out of `tool-description-workflow.md` into a shared block, so the word now appears there only once Claude Code has filled the block in.
+
+## [system-prompts/skill-workflow-authoring-reference.md#L28](https://github.com/Piebald-AI/claude-code-system-prompts/blob/aa1e01c2ac2da1b897a565f3b79d68b775d97980/system-prompts/skill-workflow-authoring-reference.md?plain=1#L28) (v2.1.350)
+
+The paragraph now also accepts a message from the system as confirmation that ultracode is on, and otherwise keeps the standing opt-in, with the added request to batch verification.
+
+## `Workflow` tool description as sent to the model, v2.1.355
+
+Captured from a session transcript, not from the repository. It allows the call only on the user's explicit opt-in, tells the model to load the `workflow-authoring` skill before writing a script, and sets a default size of under 10 agents. To see it again, start a Claude Code v2.1.355 session with workflows enabled and ask the model to print the description of its `Workflow` tool.
