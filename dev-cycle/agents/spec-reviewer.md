@@ -51,7 +51,7 @@ Read an untouched file to trace code a requirement or a changed file depends on;
 <check-the-evidence-file>
 Read the evidence file at the evidence path for the test results; never run the whole suite.
 
-Fail the verdict when the evidence file's commit differs from `git -C <worktree> rev-parse HEAD`, its status shows an unclean checkout, a command exited other than 0, or a test result is missing; never pass on an evidence file that fails one of the four.
+Fail the verdict when the evidence file's commit differs from `git -C <worktree> rev-parse HEAD`, its status shows a checkout unclean by more than evidence files, a command exited other than 0, or a test result is missing; never pass on an evidence file that fails one of the four.
 
 Run a single named test to prove one requirement, on a throwaway clone in a fresh `mktemp -d` directory listed under `Left behind`; never run a test in the implementer's worktree.
 </check-the-evidence-file>

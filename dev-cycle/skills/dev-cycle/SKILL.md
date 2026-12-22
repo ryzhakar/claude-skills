@@ -28,7 +28,7 @@ Treat every action verb in the request as an order to launch agents, planning ex
 </read-the-parent-first>
 
 <fix-the-artifact-paths>
-Write every artifact but the spec under `orchestration_log/recon/${DATE}/` in the project root — the directory holding `.git` where the session started — where `${DATE}` is the UTC date on which the run began, as `YYYY-MM-DD`; never write one elsewhere.
+Write every artifact but the spec under `orchestration_log/recon/${DATE}/` in the project root — the directory holding `.git` where the session started — or, for an implementer's evidence file, in its worktree, where `${DATE}` is the UTC date on which the run began, as `YYYY-MM-DD`; never write one elsewhere.
 
 Fix every path below beneath that directory; never let an agent choose a path.
 
@@ -154,7 +154,7 @@ Name the excluded set — every excluded test marker — in the status file afte
 <launch-the-implementer>
 Launch an implementer after the plan is on disk; never before.
 
-Write each implementer's prompt to its prompt file with nine parts: the slug of its unit or other scope; the unit's requirements and gates, the static gate and the heavy gate among them, copied from the plan; the integration branch; every input path; the scope boundary from the plan; the absolute evidence path under the project root; the excluded test markers; two or three sentences of scene-setting on where the unit sits in the system; and the instruction to end with the report `implementer` defines; never launch from a prompt that exists in the conversation alone.
+Write each implementer's prompt to its prompt file with nine parts: the slug of its unit or other scope; the unit's requirements and gates, the static gate and the heavy gate among them, copied from the plan; the integration branch; every input path; the scope boundary from the plan; the evidence path relative to the project root; the excluded test markers; two or three sentences of scene-setting on where the unit sits in the system; and the instruction to end with the report `implementer` defines; never launch from a prompt that exists in the conversation alone.
 
 Add the deletion line, with `git rm` of a tracked file the requirements drop excepted, and the three rules `agentic-delegation` puts in every prompt; never send an implementer's prompt without them.
 
@@ -218,7 +218,7 @@ Continue the same implementer through `SendMessage` with the changes alone — t
 
 Launch a fresh implementer from files — its prompt file and the path of the file holding the findings — once its TTL has lapsed and `orchestration-economics` counts the fresh launch cheaper than the continuation's cold start, the whole context taken in again; never continue a lapsed implementer without counting that cold start.
 
-Dispatch a fresh implementer that replaces a lapsed one onto the unit's existing branch, once an agent has removed the lapsed implementer's worktree with `git worktree remove <path>` as one plain command; never rebuild the unit from the base for it.
+Dispatch a fresh implementer that replaces a lapsed one onto the unit's existing branch, once an agent has moved the lapsed implementer's evidence files to the same paths in the project root, then removed that implementer's worktree with `git worktree remove <path>` as one plain command; never rebuild the unit from the base for it.
 
 Launch an agent to recreate a worktree whose reported path is gone — `git worktree add <path> <branch>` from the project root, the branch surviving in the shared `.git` — before any review or continuation of its unit, and continue the implementer with the recreated path; never launch fresh for a missing worktree.
 
@@ -384,7 +384,7 @@ Launch an agent, after the heavy gate passes at the integrated head, to classify
 
 Continue the owning unit's implementer to delete each `tautological` test and write each `missing` one; never leave either class standing.
 
-Launch an agent to remove each unit's worktree with `git worktree remove <path>` as one plain command after the test classification and every integration check have passed; never remove one while a continuation of its implementer may follow.
+Launch an agent to move each unit's evidence files to the same paths in the project root, then remove its worktree with `git worktree remove <path>` as one plain command, after the test classification and every integration check have passed; never remove one while a continuation of its implementer may follow.
 
 Delete, once every worktree is removed, each platform-created branch an implementer lists under `Left behind:` with `git branch -d <branch>` as one plain command; never force the deletion with `-D`.
 
