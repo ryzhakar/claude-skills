@@ -248,7 +248,7 @@ Continue the same implementer through `SendMessage` with the changes alone — t
 
 Launch a fresh implementer from files — its prompt file and the path of the file holding the findings — once its TTL has lapsed and `orchestration-economics` counts the fresh launch cheaper than the continuation's cold start, the whole context taken in again; never continue a lapsed implementer without counting that cold start.
 
-Dispatch a fresh implementer that replaces a lapsed one onto the unit's existing branch, once an agent has removed the lapsed implementer's worktree with `git worktree remove <path>` as one plain command; never rebuild the unit from the base for it.
+Dispatch a fresh implementer that replaces a lapsed one onto the unit's existing branch, once an agent has removed the lapsed implementer's worktree as `remove-a-worktree` prescribes; never rebuild the unit from the base for it.
 
 Launch an agent to recreate a worktree whose reported path is gone — `git worktree add <path> <branch>` from the project root, the branch surviving in the shared `.git` — before any review or continuation of its unit, and continue the implementer with the recreated path; never launch fresh for a missing worktree, save in place of an implementer a workflow ran.
 
@@ -411,6 +411,20 @@ Launch an implementer on the task's `${slug}`, which merges the integration bran
 Re-run both reviews on its result and integrate it as `integrate-the-units` prescribes; never integrate it unreviewed.
 </review-the-integrated-branch>
 
+<remove-a-worktree>
+Launch an agent in the project root checkout to remove a worktree, its prompt giving the worktree's path and the steps below in their order; never remove one in the orchestrator's own context.
+
+Have it list the worktree's evidence files with `git -C <worktree> ls-files --others -- orchestration_log/recon/${DATE}/evidence`, which prints ignored and untracked files alike; never with a command that skips ignored files.
+
+Have it copy each listed file to the same path under the project root with `mkdir -p <directory>` and `cp -n <file> <copy>`; never over a file already there.
+
+Have it compare each file with its copy by `cmp <file> <copy>`, and leave the worktree standing where one comparison fails; never remove a worktree before every `cmp` exits 0.
+
+Have it move each compared file out of the worktree with `mv` into a fresh `mktemp -d` directory listed under `Left behind`; never delete one.
+
+Have it then remove the worktree with `git worktree remove <path>` as one plain command, and leave the worktree standing where git refuses; never pass `--force`.
+</remove-a-worktree>
+
 <classify-the-tests>
 Launch an agent, after the heavy gate passes at the integrated head, to classify each test the units added or changed as `valuable` — asserts a behavior that could regress, `smoke` — proves the code runs, or `tautological` — asserts a default equals its own copy or a library's guarantee, and each requirement with no test as `missing`; never skip a test or a behavior.
 
@@ -418,7 +432,7 @@ Have that agent count each `tautological` and each `missing` test as a check tha
 
 Continue the owning unit's implementer to delete each `tautological` test and write each `missing` one; never leave either class standing.
 
-Launch an agent to remove each unit's worktree with `git worktree remove <path>` as one plain command after the test classification and every integration check have passed; never remove one while a continuation of its implementer may follow.
+Launch an agent to remove each implementer's worktree, as `remove-a-worktree` prescribes, after the test classification and every integration check have passed; never remove one while a continuation of its implementer may follow.
 
 Delete, once every worktree is removed, each platform-created branch an implementer lists under `Left behind:` with `git branch -d <branch>` as one plain command; never force the deletion with `-D`.
 
