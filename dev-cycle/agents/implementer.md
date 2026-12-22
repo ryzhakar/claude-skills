@@ -46,7 +46,7 @@ Name the branch that switch leaves — the one the platform created for this run
 
 Fast-forward the worktree branch to the callee's reviewed head — the commit whose spec verdict passed, on the branch of the callee unit providing code this caller unit calls — with `git merge --ff-only <callee-head>` in place of that merge when the brief names one; never join the callee head with a merge commit.
 
-Resolve every relative path in the brief from the repository root inside the worktree; never read or write a path in the main checkout outside the worktree but, to read alone, the prompt file the launch names.
+Resolve every relative path in the brief from the repository root inside the worktree; never write a path in the main checkout outside the worktree, or read one there but a file the launch text, the prompt file, or a continuation names.
 </confirm-the-worktree>
 
 <read-the-requirements>
