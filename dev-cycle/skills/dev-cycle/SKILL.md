@@ -290,7 +290,7 @@ Launch a caller once its callee's spec verdict reads `Verdict: PASS`, with the c
 
 Hold a caller for its callee's quality review where one workflow runs both of the callee's reviews, until that run returns; never hold it for that review elsewhere.
 
-Continue the caller's implementer, once its callee is integrated, or launch a fresh one onto the unit's existing branch where it has lapsed, as `route-on-status` prescribes, with the caller rebase — replaying the branch onto the integration branch, compiling each replayed commit, and gating the rebased head; never leave a caller built on a callee head the integration branch has moved past, or rebuild it from the base.
+Continue the caller's implementer, once its callee is integrated, or launch a fresh one onto the unit's existing branch where it has lapsed, with the caller rebase — replaying the branch onto the integration branch, compiling each replayed commit, and gating the rebased head; never leave a caller built on a callee head the integration branch has moved past, or rebuild it from the base.
 
 Hold a caller's integration until its callee is integrated and the caller rebase is gated; never integrate a caller before its callee.
 
@@ -336,7 +336,7 @@ Have the integration agent and the heavy-gate agent each write into its evidence
 
 Launch, in the same turn, a cross-cutting review of the whole change with one agent per concern — spec fidelity, data flow integrity, simplicity, duplicated knowledge, unused features; never review unit by unit.
 
-Continue the implementer of each unit an agent ending `Result: FAIL` names with the path of that agent's report, as `route-on-status` prescribes for a continuation; never fix an integration failure in the orchestrator's context.
+Continue the implementer of each unit an agent ending `Result: FAIL` names with the path of that agent's report; never fix an integration failure in the orchestrator's context.
 </integrate-the-units>
 
 <sweep-the-deferred-list>
@@ -348,7 +348,7 @@ Launch `spec-reviewer` on the sweep, once the sweep's implementer reports `Statu
 
 Launch `code-quality-reviewer` on the sweep in the same turn, with `sweep` in place of the spec verdict path and the suite passing at the sweep's head as its precondition; never hold it for the spec verdict, or borrow a standing spec PASS for it.
 
-Integrate the sweep as `integrate-the-units` prescribes, once the spec verdict on its evidence file passes; never integrate it on the quality review alone, or unreviewed.
+Integrate the sweep once the spec verdict on its evidence file passes; never integrate it on the quality review alone, or unreviewed.
 
 Remove the swept findings from the deferred list once the sweep is integrated; never keep one there.
 </sweep-the-deferred-list>
@@ -364,7 +364,7 @@ Launch, where this review holds a finding other than `[cosmetic]`, an implemente
 
 Name in the final report to the user each finding still deferred; never leave one out.
 
-Re-run both reviews on its result and integrate it as `integrate-the-units` prescribes; never integrate it unreviewed.
+Re-run both reviews on its result and integrate it; never integrate it unreviewed.
 </review-the-integrated-branch>
 
 <remove-a-worktree>
@@ -394,7 +394,7 @@ Continue the owning unit's implementer to delete each `tautological` test and wr
 
 Run the branch checks again, whole and as first reviews, once a fix made on the classification or the integrated branch's review is merged, in a workflow where the first run took one; never as a re-review, or with their quality review ahead of the classification's pass.
 
-Launch an agent to remove each implementer's worktree, as `remove-a-worktree` prescribes, after the test classification and every integration check have passed; never remove one while a continuation of its implementer may follow.
+Launch an agent to remove each implementer's worktree after the test classification and every integration check have passed; never remove one while a continuation of its implementer may follow.
 
 Delete, once every worktree is removed or left standing, each branch merged into the integration branch that an implementer's `Branch:` line names, and each platform-created branch an implementer lists under `Left behind:`, with `git branch -d <branch>` as one plain command; never force the deletion with `-D`, or delete a branch a standing worktree holds.
 
