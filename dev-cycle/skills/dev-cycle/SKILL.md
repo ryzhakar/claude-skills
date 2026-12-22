@@ -188,6 +188,8 @@ Take the run's notification for that of each agent it ran and route each agent's
 
 Launch fresh, by the rules for a lapsed agent, wherever a tag continues an agent of a returned run; never continue one, whatever a fresh launch costs.
 
+Have an agent find with `git worktree list` the worktree, named in no report, of an implementer that returned nothing, and launch a fresh one, by the rules for a lapsed agent, onto that worktree's branch where it holds a commit past the base; never leave that worktree out of the status file.
+
 Write the run id in the id column of each agent the run started, and over it the id of a later `Agent` launch; never the id of an agent the run started.
 </run-attempts-and-checks-as-workflows>
 
