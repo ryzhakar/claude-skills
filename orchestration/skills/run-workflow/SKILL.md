@@ -38,7 +38,7 @@ Check the spelling of every option and of every `effort` value before the launch
 
 Pass `isolation: 'worktree'` for each agent that needs its own worktree; never rely on its definition, whose `isolation` a workflow ignores.
 
-Pass `schema` for every agent whose answer the script branches on, its fields the verdict or status, the path of its file, and the paths it left behind; never branch on free text or a path alone.
+Pass `schema` for every agent, its fields the verdict or status, the path of its file, and the paths it left behind; never branch on free text or a path alone.
 
 Return what those fields hold and the label of each agent that returned nothing — `null`, `''`, or a throw; never return a report's text.
 </write-the-script>
