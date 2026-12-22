@@ -142,7 +142,7 @@ Give each input path — a file the plan lists as read by the unit — relative 
 
 Add, for a caller — a unit calling code another unit, its callee, provides — the callee's reviewed head, the head `derive-the-shas-from-git` gave the callee's passing spec review; never an unreviewed head.
 
-Add, for a launch replacing a lapsed implementer, the unit's existing branch from the status file; never leave it out.
+Add, for a launch replacing a lapsed implementer, the unit's existing branch from the status file and, where it has one, the path of its standing spec PASS — its last `Verdict: PASS` file; never leave either out.
 
 Launch `implementer` in the background with its prompt file's text, or in a workflow that file's path, as the launch text, with the model and effort its launch line in the delegation log names; never launch it in the foreground, or on a variant written for another launch.
 
@@ -212,7 +212,7 @@ Route `BLOCKED` to a diagnosis agent that judges the work and the brief and ends
 
 Continue the implementer with the instruction to end with its report when the `Status:` line is missing or holds another value; never route such a report.
 
-Continue the same implementer through `SendMessage` with the changes alone — the path of the file holding the findings, the fix scope, the sentence `do not alter code that passed review`, the changed gates, and, for a fix a re-review follows or a caller rebase, a fresh evidence path relative to the project root — when its approach is sound and it is warm, its last step within its TTL; never resend the requirements it already holds.
+Continue the same implementer through `SendMessage` with the changes alone — the path of the file holding the findings, the fix scope, the sentence `do not alter code that passed review`, the changed gates, the path of any standing spec PASS, and, for a fix a re-review follows or a caller rebase, a fresh evidence path relative to the project root — when its approach is sound and it is warm, its last step within its TTL; never resend the requirements it already holds.
 
 Launch a fresh implementer from files — a new prompt file, holding the old one's parts with a fresh evidence path, and the path of the file holding the findings — once its TTL has lapsed and `orchestration-economics` counts the fresh launch cheaper than the continuation's cold start, the whole context taken in again; never reuse an evidence path, or continue a lapsed implementer without counting that cold start.
 
@@ -230,7 +230,7 @@ Return a unit to `launch-the-spec-review`, owing both reviews, after a continuat
 
 Treat a continuation as a structure-only fix — a change of structure with no change to behavior or to a requirement's proof — when every finding it fixes carries `[structural]` and its `Tests:` line names no such test; never judge it from the code.
 
-Send the delta — the range from the head last reviewed to the new head — of a structure-only fix to `code-quality-reviewer` alone, with the unit's standing spec PASS — its last `Verdict: PASS` file — as the spec verdict path; never rerun the spec review for it.
+Send the delta — the range from the head last reviewed to the new head — of a structure-only fix to `code-quality-reviewer` alone; never rerun the spec review for it.
 
 Integrate a continued unit again after its owed reviews pass; never leave its merge standing unreviewed, or count an earlier pass for a changed head.
 </route-on-status>
