@@ -194,6 +194,8 @@ Return to the project root with `cd` when `pwd` shows another directory; never r
 <run-attempts-and-checks-as-workflows>
 Run as a workflow where `agentic-delegation` calls for one, and through `Agent` elsewhere, a unit's first attempt and the branch checks — the first reviews and the test classification of `review-the-integrated-branch` and `classify-the-tests`; never run other work of the cycle in one: a fix, a re-review, a caller rebase, a sweep, an integration, or the interview.
 
+Load the `orchestration:run-workflow` skill and read it whole before any `Workflow` call, and follow it except where a sentence below replaces one of its rules; never call `Workflow` without it.
+
 Give each unit and the branch checks a workflow of its own, several units at once as parallel lanes; never put two in one script.
 
 Meet first every rule an `Agent` launch would, with a launch line and a prompt file for each agent the script may start; never launch it with one missing.
