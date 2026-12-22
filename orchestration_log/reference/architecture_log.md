@@ -471,3 +471,11 @@ INVALIDATES:   the evidence path under the project root in dev-cycle 2.0.1 and b
                the delegation-log form that expects a return line right after every launch, where a workflow's lines come from its journal after the run
                the compiled files in `.manifestos/` made for orchestration 6.0.1
 EVIDENCE:      `orchestration_log/reference/workflows-plugin-implications.md`; `orchestration/MAINTAINERS.md`, Workflow Launches; `orchestration_log/history/2026-10-12/events.md`, 2026-12-22
+
+## 2026-12-22 → 2026-12-22 — dev-cycle 2.2.0: the 2.0.1 text, evidence path corrected, workflow rules apart
+KIND:          runnable
+FROM → TO:     dev-cycle 2.1.0, on main for two hours, held the workflow rules and some thirty corrections inside the skill, 9,146 tokens against 7,518 in 2.0.1 → the skill and its agents carry the 2.0.1 text with the evidence file placed in the implementer's worktree and moved to the project root before the worktree goes, 7,598 tokens; the workflow rules stand in `dev-cycle:run-as-workflow`, 594 tokens, loaded where agentic-delegation calls for a workflow
+WHY:           owner ruling, 2026-12-22: minimum changes to the old version, purely correctness; the ban on an unread usage share stays; workflows detach as a separate skill; token frugality
+INVALIDATES:   the dev-cycle part of the entry before this one, the evidence path in the worktree excepted
+               each rule dev-cycle 2.1.0 added on staged files, paths dirty at the start, standing worktrees, reruns of the branch checks, changed tests, and merged branches
+EVIDENCE:      `orchestration_log/history/2026-10-12/events.md`, 2026-12-22T22:51 and after
