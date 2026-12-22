@@ -169,6 +169,10 @@ Give each agent the minimum context needed. Extra files distract, extra backgrou
 
 Write every prompt and message as for the one attempt that must land: the work, the findings to answer, the checks its result must pass; never tell an agent its round, cycle, or attempt number, how many came before or remain, or that a later round will catch the rest. Tell a debugging agent its earlier attempts only where that history is its task; never tell any other agent.
 
+Leave out of every prompt and message the agent's own model, effort, count, cost, and usage limit; the delegation log and its path; the result you expect, the checks it must pass excepted; and every other agent, the paths of the files the task reads excepted; never write one of them there.
+
+Name a usage reading as the subject of the task that takes it; never add that the agent draws on the limit it reads.
+
 Agents forming opinions NEVER read other agents' opinions. Give them raw facts, not prior conclusions. This prevents confirmation bias, anchoring, and error propagation.
 
 Assign tools explicitly. An agent without `WebSearch` cannot search. An agent without `Grep` cannot find code.
