@@ -93,7 +93,7 @@ Append, at the end of the run and of each resume, one return line for every star
 
 Send that append alone where no other call remains to share its message; never leave it out.
 
-Read a launch line that has no return line after that append as an unstarted agent; never remove the line.
+Read a launch line that has no return line after that append as an unstarted agent or one whose saved result stood in; never remove the line.
 </take-the-result>
 
 <correct-the-run>
@@ -121,5 +121,5 @@ Expect the run's saved results to stand in for every finished agent ahead of the
 
 Expect a call that a usage limit refused to run again and the finished agents behind it usually to stay saved; never take that for certain.
 
-Append before the resume enough launch lines that each prompt file has one awaiting its start for every agent the resume will run from it; never one for an agent whose saved result stands in.
+Append before the resume enough launch lines that each prompt file has one awaiting its start for every agent the resume will or may run from it; never one for an agent whose saved result is sure to stand in.
 </resume-the-run>
