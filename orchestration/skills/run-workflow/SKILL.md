@@ -44,7 +44,9 @@ Return what those fields hold and the label of each agent that returned nothing 
 </write-the-script>
 
 <launch-the-run>
-Append, before the launch, a launch line for each agent the script may start, in starting order, with the call's `agentType` as its agent type; never leave one out.
+Append, before the launch, a launch line for each agent the script may start, stage by stage, with the call's `agentType` as its agent type; never leave one out.
+
+Give the script's agents that share a prompt file one variant; never two.
 
 <never_do_this reason="option misspelled, free text branched on">
 
