@@ -24,7 +24,7 @@ Let the reviewers read the spec verdict; never hand a reviewer another verdict.
 
 Run `git branch -d` on the branches implementers list as left behind, as `classify-the-tests` prescribes; never run `git branch -D`.
 
-Treat every action verb in the request as an order to launch agents, planning excepted; never write, read, run, or debug code in the orchestrator's — this agent's — own context.
+Treat every action verb in the request as an order to launch agents, planning excepted; never write, read, run, or debug code in the orchestrator's — this agent's — own context, its own workflow scripts excepted.
 </read-the-parent-first>
 
 <fix-the-artifact-paths>
@@ -58,13 +58,13 @@ Set the status file's path to `dev-status.md`; never another.
 
 Set the delegation log's path to `delegation-log.md`; never another.
 
-Launch every agent other than the four defined ones through the `Agent` tool with no agent definition, on the variant — a model at one effort — chosen for that launch, from a prompt file stating its task, its inputs, and its report path; never launch one from the conversation alone.
+Launch every agent other than the four defined ones through the `Agent` tool with no agent definition, or as `general-purpose` in a workflow, on the variant — a model at one effort — chosen for that launch, from a prompt file stating its task, its inputs, and its report path; never launch one from the conversation alone.
 
 Write each launch's `description` as `<verb> <slug>` — `Implement parse-amount`, `Review spec parse-amount`, `Review quality parse-amount`, `Integrate parse-amount`, `Sweep checkout-flow`; never put a number, a wave, or a batch label in it.
 
 Take the implementer's worktree — the checkout the platform creates for an `implementer` run — from the `Worktree:` line of its report and its branch from the `Branch:` line; never take either from anywhere else.
 
-Take each verdict from its file — the `Verdict:` line of a spec verdict, the `Ready to merge:` line of a quality report, read from the path set at launch once the notification — the message the platform sends when a background agent ends — arrives; never take a verdict from a final message.
+Take each verdict from its file — the `Verdict:` line of a spec verdict, the `Ready to merge:` line of a quality report, read from the path set at launch once the notification — the message the platform sends when a background agent or a workflow ends — arrives; never route on a verdict from a final message or a workflow's return value.
 </fix-the-artifact-paths>
 
 <write-the-status-file>
@@ -168,7 +168,7 @@ Add, for a caller — a unit calling code another unit, its callee, provides —
 
 Add, for a launch replacing a lapsed implementer, the unit's existing branch from the status file; never leave it out.
 
-Launch `implementer` in the background with its prompt file's text as the launch text; never launch it in the foreground.
+Launch `implementer` in the background with its prompt file's text, or in a workflow that file's path, as the launch text; never launch it in the foreground.
 
 Launch `implementer` with the model and effort its launch line in the delegation log names; never launch it on a variant written for another launch.
 
@@ -182,7 +182,7 @@ Route each open unit's next step within its agents' TTL — the span an idle cac
 
 Run independent units as parallel lanes; never as one sequential lane through the scope.
 
-Rely on the agent's own frontmatter for the worktree; never create, enter, or name a worktree for it.
+Rely on the agent's own frontmatter for the worktree, or in a workflow on the call's `isolation`; never create, enter, or name a worktree for it.
 
 Launch `implementer` with no agent name unless the same call passes `isolation`; never name an `implementer` launch whose call passes no `isolation`.
 
@@ -191,8 +191,34 @@ Run `pwd` before every shell command and every launch, one run serving all the c
 Return to the project root with `cd` when `pwd` shows another directory; never run a command or a launch from a drifted directory.
 </launch-the-implementer>
 
+<run-attempts-and-checks-as-workflows>
+Run as a workflow where `agentic-delegation` calls for one, and through `Agent` elsewhere, a unit's first attempt and the branch checks — the first reviews and the test classification of `review-the-integrated-branch` and `classify-the-tests`; never run other work of the cycle in one: a fix, a re-review, a caller rebase, a sweep, an integration, or the interview.
+
+Give each unit and the branch checks a workflow of its own, several units at once as parallel lanes; never put two in one script.
+
+Meet first every rule an `Agent` launch would, with a launch line and a prompt file for each agent the script may start; never launch it with one missing.
+
+Start in a first attempt's script, in turn, by `agentType`, `dev-cycle:implementer` with `isolation: 'worktree'` and a `schema` of its report's `Status:`, `Worktree:`, `Branch:`, and `Evidence:` values and the report whole; `general-purpose`, to run the two commands of `derive-the-shas-from-git` and return by `schema`, without a report file, both SHAs or the lack of the branch or of a commit past the base; `dev-cycle:spec-reviewer` with a `schema` of verdict and path; and `dev-cycle:code-quality-reviewer` with a `schema` of its `Ready to merge:` value and path; never in another order.
+
+Start in the branch checks' script, each when its tag allows, the same two reviewers and a `general-purpose` test classifier with a `schema` of its `Result:` value and path; never an agent that changes the branch.
+
+Give each reviewer's `schema` an optional `malformed` field for its `Dispatch malformed:` line; never omit it, or give any `schema` a left-behind field.
+
+End a script at the first status other than `DONE`, missing branch or commit, verdict other than `PASS`, `malformed` field, or missing answer; never start an agent after it.
+
+Return every answer, the implementer's report whole; never leave one out.
+
+Write into the reviewers' prompt files what is known before the launch, and add in the call what only the run gives: worktree, branch, SHAs, evidence path, and, for `spec-reviewer` alone, the implementer's report; never start a reviewer without one of its seven items.
+
+Take the run's notification for that of each agent it ran and route its result by the tags below, a branch with no commit as `BLOCKED`; never launch again what the run finished.
+
+Launch fresh, by the rules for a lapsed agent, wherever a tag continues an agent of a returned run; never continue one, whatever a fresh launch costs.
+
+Write the run id in the id column of each agent the run started, and over it the id of a later `Agent` launch; never the id of an agent the run started.
+</run-attempts-and-checks-as-workflows>
+
 <derive-the-shas-from-git>
-Derive after each implementer report, from the project root, with `B` the reported branch and `I` the integration branch: the head with `git rev-parse "$B"` and the base with `git merge-base "$B" "$I"`; never parse a SHA — a commit's hash — from return text.
+Derive after each implementer report, from the project root, with `B` the reported branch and `I` the integration branch: the head with `git rev-parse "$B"` and the base with `git merge-base "$B" "$I"`; never take a SHA — a commit's hash — from another source.
 
 Treat a report whose `Branch:` line names no branch `git branch --list` shows as a `BLOCKED` report; never query git for a branch the implementer did not report.
 </derive-the-shas-from-git>
@@ -244,7 +270,7 @@ Launch the spec review on the notification that ends an implementer's run with `
 
 Launch `spec-reviewer` with the unit's requirements — the spec's sentences the plan assigns it — and its gates, the implementer's report, the worktree path, the branch, the base SHA, the evidence path from the report's `Evidence:` line, and the verdict path to write; never launch it without one of the seven.
 
-Copy the requirements and gates from the plan into each reviewer's prompt file, and the implementer's report from its final message into the `spec-reviewer`'s alone; never give a reviewer the plan's path, or `code-quality-reviewer` the implementer's report.
+Copy the requirements and gates from the plan into each reviewer's prompt file, and the implementer's report from its final message, unless a workflow's call adds it, into the `spec-reviewer`'s alone; never give a reviewer the plan's path, or `code-quality-reviewer` the implementer's report.
 
 Take the spec review for the verification `agentic-delegation` orders after a critical agent; never launch a second verification beside it.
 
