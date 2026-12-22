@@ -44,7 +44,7 @@ Insert `-${timestamp}`, UTC `HHMMSS`, before `.md` on a repeated path, unless it
 
 Set each spec verdict's path to `reviews/spec-${unit}-${timestamp}.md` and each quality report's to `reviews/quality-${unit}-${timestamp}.md`; never another.
 
-Set the report path of every other agent — all but the spec-capturer and the implementer, who report in their final messages, the two reviewers, who report in their own files, and a workflow's SHA agent, which answers by `schema` — to `reports/${agent}-${unit}.md`; never another.
+Set the report path of every other agent — all but the spec-capturer, the implementer, the two reviewers, and a workflow's SHA agent — to `reports/${agent}-${unit}.md`; never another.
 
 Have each report at that path end, after its `Left behind` section, with `Result: PASS` where every step is done and every check holds, or `Result: FAIL` where one does not, and the units it names, or its scope's slug where it names none; never another last line.
 
@@ -368,7 +368,7 @@ Re-run both reviews on its result and integrate it as `integrate-the-units` pres
 <remove-a-worktree>
 Launch an agent in the project root checkout to remove a worktree, its prompt giving the worktree's path and the steps below in their order; never remove one in the orchestrator's own context.
 
-Have it list the worktree's evidence files with `git -C <worktree> ls-files --others -- orchestration_log/recon/${DATE}/evidence`, which prints ignored and untracked files alike; never with a command that skips ignored files.
+Have it list the worktree's evidence files with `git -C <worktree> ls-files --others -- orchestration_log/recon/${DATE}/evidence`; never with a command that skips ignored files.
 
 Have it copy each listed file to the same path under the project root with `mkdir -p <directory>` and `cp -n <file> <copy>`; never over a file already there.
 
