@@ -156,6 +156,8 @@ Launch an implementer after the plan is on disk; never before.
 
 Write each implementer's prompt to its prompt file with nine parts: the slug of its unit or other scope; the unit's requirements and gates, the static gate and the heavy gate among them, copied from the plan; the integration branch; every input path; the scope boundary from the plan; the absolute evidence path under the project root; the excluded test markers; two or three sentences of scene-setting on where the unit sits in the system; and the instruction to end with the report `implementer` defines; never launch from a prompt that exists in the conversation alone.
 
+Add the deletion line, with `git rm` of a tracked file the requirements drop excepted, and the three rules `agentic-delegation` puts in every prompt; never send an implementer's prompt without them.
+
 Give each input path — a file the plan lists as read by the unit — relative to the project root, for the implementer to resolve inside its worktree; never as an absolute path.
 
 Add, for a caller — a unit calling code another unit, its callee, provides — the callee's reviewed head, the head `derive-the-shas-from-git` gave the callee's passing spec review; never an unreviewed head.
