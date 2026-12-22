@@ -622,3 +622,10 @@
 - receipt (agent:compiler manifestos-run-workflow, 2026-12-22T20:50+0200): 7a16c51: the four compiled files carry the workflow gate; doctor 0 FAIL, prompt exits 0; self read the diff against the installed skill and found it true.
 - discovery (self, 2026-12-22T20:50+0200): the stale line on the manifesto SCHEMA.md is dropped; the change log holds the release.
 - span-event (self, 2026-12-22T20:50+0200): the release closes with this entry on main; the owner hears of it when silence ends. Open: the held ask to the scribe, the residue above, 20 old agent worktrees.
+- decision (owner, 2026-12-22T22:53+0200): dev-cycle: "let's introduce minimum changes to the old version, purely correctness. do not lift the ban. workflows detach as separate skill, as planned. token frugality." The old version is 2.0.1 at 77188ef; the ban is the one on starting a unit on an unread usage share.
+- decision (self, 2026-12-22T22:53+0200): solved: released as dev-cycle 2.2.0: the 2.0.1 text, the evidence path corrected, evidence moved out before a worktree goes, one pointer to dev-cycle:run-as-workflow. Every other rule of 2.1.0 goes, merged-branch cleanup included. Alternative: trim 2.1.0 in place.
+- delegation (self, 2026-12-22T22:53+0200): an instruction-writer, branch fix/dev-cycle-minimum.
+- receipt (agent:instruction-writer dev-cycle-minimum, 2026-12-22T22:57+0200): three commits on fix/dev-cycle-minimum: dev-cycle 7598 tokens against 7518 in 2.0.1, run-as-workflow 594; self read the whole diff against 77188ef: evidence path, evidence moved out, one pointer, nothing else.
+- delegation (self, 2026-12-22T22:57+0200): one live run on the new text, report prober-dev-cycle-minimum.md.
+- receipt (agent:prober dev-cycle-minimum, 2026-12-22T23:13+0200): 0 blocking: dev-cycle 2.2.0 live under ultracode, 13 minutes, 6.87 dollars, 20 agents and 20 return lines, 6 of 6 tests pass; evidence written in the worktree and standing in the project root after it went. Five minor faults, all older than this change, left as they are by the owner's ruling.
+- span-event (self, 2026-12-22T23:13+0200): dev-cycle 2.2.0 released on main.
