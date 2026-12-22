@@ -163,7 +163,7 @@ Every agent prompt has nine sections. Skip none. A well-structured prompt on a c
 
 8. Tool expectations: which tools and each tool's purpose. Syntax examples for non-obvious tools.
 
-9. Prime directive (research agents): encourage/discourage framework for the domain. Focus on objective criteria.
+9. Prime directive (every agent): encourage/discourage framework for the domain. Focus on objective criteria.
 
 Give each agent the minimum context needed. Extra files distract, extra background invites drift. If content exists as a file, cite the path; never paste file content into a prompt. The orchestrator routes by path, not by inlined text.
 
