@@ -216,7 +216,7 @@ Continue the same implementer through `SendMessage` with the changes alone — t
 
 Launch a fresh implementer from files — a new prompt file, holding the old one's parts with a fresh evidence path, and the path of the file holding the findings — once its TTL has lapsed and `orchestration-economics` counts the fresh launch cheaper than the continuation's cold start, the whole context taken in again; never reuse an evidence path, or continue a lapsed implementer without counting that cold start.
 
-Dispatch a fresh implementer that replaces a lapsed one onto the unit's existing branch, once an agent has removed the lapsed implementer's worktree as `remove-a-worktree` prescribes, whether or not the test classification has passed; never rebuild the unit from the base for it.
+Dispatch a fresh implementer that replaces a lapsed one onto the unit's existing branch, once an agent has removed the lapsed implementer's worktree, or left it standing with its branch free, as `remove-a-worktree` prescribes, whether or not the test classification has passed; never rebuild the unit from the base for it.
 
 Launch an agent to recreate a worktree whose reported path is gone — `git worktree prune`, then `git worktree add <path> <branch>`, from the project root — before any review or continuation of its unit, and continue the implementer with the recreated path and a fresh evidence path for a new heavy run at its head; never review the unit before that run, or launch fresh for a missing worktree, save in place of an implementer a workflow ran.
 
@@ -379,6 +379,8 @@ Have it move each compared file out of the worktree with `mv` into a fresh `mkte
 Have it then remove the worktree with `git worktree remove <path>` as one plain command, and leave the worktree standing where git refuses; never pass `--force`.
 
 Have it list each worktree left standing, with what git or `cmp` printed, under `Left behind`; never leave one out.
+
+Have it free the branch of a worktree left standing with `git -C <worktree> switch --detach`, after the same command with `merge --quit` or `rebase --quit` where git names one; never leave that branch held.
 </remove-a-worktree>
 
 <classify-the-tests>
@@ -392,7 +394,7 @@ Run the branch checks again, whole, at the head holding the fix, in a workflow w
 
 Launch an agent to remove each implementer's worktree, as `remove-a-worktree` prescribes, after the test classification and every integration check have passed; never remove one while a continuation of its implementer may follow.
 
-Delete, once every worktree is removed or left standing, each branch merged into the integration branch that an implementer's `Branch:` line names, and each platform-created branch an implementer lists under `Left behind:`, with `git branch -d <branch>` as one plain command; never force the deletion with `-D`, or delete a standing worktree's branch.
+Delete, once every worktree is removed or left standing, each branch merged into the integration branch that an implementer's `Branch:` line names, and each platform-created branch an implementer lists under `Left behind:`, with `git branch -d <branch>` as one plain command; never force the deletion with `-D`, or delete a branch a standing worktree holds.
 
 Read the free space of the volume holding the worktrees, with `df -h` on the latest `Worktree:` path or, before a report names one, on the project root, at every wake — each turn a notification or a scheduled wake-up starts — while units build there; never skip one.
 
