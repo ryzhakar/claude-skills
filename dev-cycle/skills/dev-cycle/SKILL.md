@@ -14,7 +14,7 @@ Invoke `orchestration:orchestration-economics` and read it whole before the sess
 
 Follow the `agentic-delegation` skill except where a sentence below replaces one of its rules; never carve an exception this skill does not name.
 
-Write the plan, the prompt files, the status file, and the deferred list — your own file of cosmetic findings; never write a product file.
+Write the plan, the prompt files, the status file, and the deferred list — your own file of cosmetic findings — and append to the delegation log — your own file of launches, each with its variant, a model at one effort, and the count behind it; never write a product file.
 
 Read the spec file, the verdict lines, the kind labels in finding headings, and the `Risks for the lead` sections; never read further into a verdict or a report.
 
@@ -55,6 +55,8 @@ Set each evidence file's path — the record of one run of the heavy gate, the w
 Set the deferred list's path to `deferred.md`; never another.
 
 Set the status file's path to `dev-status.md`; never another.
+
+Set the delegation log's path to `delegation-log.md`; never another.
 
 Launch every agent other than the four defined ones through the `Agent` tool with no agent definition, on the variant — a model at one effort — chosen for that launch, from a prompt file stating its task, its inputs, and its report path; never launch one from the conversation alone.
 
@@ -132,9 +134,9 @@ Group the units in the plan into capabilities — each a group of units that tog
 
 Name each capability in the plan by its slug alone; never set a number, a letter, a code, or a round label beside it.
 
-Choose the variant for each launch from the work's complexity, judged against the project's own counted history of attempts, and record the variant with the count it rests on in the plan or the status file; never take a variant from a role, a default, or a table of tiers.
+Choose the variant for each launch from the work's complexity, judged against the project's own counted history of attempts, and record the variant with the count it rests on in the launch line — the line written before the launch — of the delegation log; never take a variant from a role, a default, or a table of tiers.
 
-Write each launch's variant, with the count it rests on, as the first lines of its prompt file, a defined agent's included; never launch from a prompt file that lacks them.
+Append each launch line to the delegation log ahead of its launch in the same message, a defined agent's included; never launch without that append.
 
 Judge by published figures — vendor or benchmark readings — until the project's own count replaces each; never keep a published figure past that count.
 
@@ -150,7 +152,7 @@ Name the excluded set in the status file; never leave it unnamed there.
 <launch-the-implementer>
 Launch an implementer after the plan is on disk; never before.
 
-Write each implementer's prompt to its prompt file with ten parts: the variant and its count as the first lines; the slug of its unit or other scope; the unit's requirements and gates, the static gate and the heavy gate among them, copied from the plan; the integration branch; every input path; the scope boundary from the plan; the absolute evidence path under the project root; the excluded test markers; two or three sentences of scene-setting on where the unit sits in the system; and the instruction to end with the report `implementer` defines; never launch from a prompt that exists in the conversation alone.
+Write each implementer's prompt to its prompt file with nine parts: the slug of its unit or other scope; the unit's requirements and gates, the static gate and the heavy gate among them, copied from the plan; the integration branch; every input path; the scope boundary from the plan; the absolute evidence path under the project root; the excluded test markers; two or three sentences of scene-setting on where the unit sits in the system; and the instruction to end with the report `implementer` defines; never launch from a prompt that exists in the conversation alone.
 
 Give each input path — a file the plan lists as read by the unit — relative to the project root, for the implementer to resolve inside its worktree; never as an absolute path.
 
@@ -160,7 +162,7 @@ Add, for a launch replacing a lapsed implementer, the unit's existing branch fro
 
 Launch `implementer` in the background with its prompt file's text as the launch text; never launch it in the foreground.
 
-Launch `implementer` with the model and effort of the variant its prompt file's first lines name; never launch it on a variant written for another launch.
+Launch `implementer` with the model and effort its launch line in the delegation log names; never launch it on a variant written for another launch.
 
 Take the next act by its distance to a merge — integrate a passed unit, route an arrived verdict or report, continue a fix, launch the reviews of a reported unit, and start a new unit last; never start a new unit while an open unit — one from its first implementer launch to its merge — waits on the orchestrator.
 

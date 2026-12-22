@@ -19,7 +19,7 @@
       "name": "dev-cycle",
       "source": "./dev-cycle/",
       "description": "Development cycle orchestration: specify, plan, implement, review, integrate. A spec-capturer that interviews the owner, worktree-isolated implementers, and spec and code-quality reviewers.",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "author": {
         "name": "ryzhakar"
       },
