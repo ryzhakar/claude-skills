@@ -67,8 +67,8 @@ const run = (label, added) => agent(`Read ${args.prompts}/${label.split(':')[0]}
   .catch(() => null).then(answer => answer || { missing: label })
 const audits = await parallel(args.targets.map(t => () =>
   run(`${args.auditor}:${t.name}`, `Your target: ${t.file}\nWrite findings to ${t.report}`)))
-const failed = audits.filter(a => a.verdict === 'fail').map(a => a.path)
-const check = failed.length ? await run(args.verifier, `Reports: ${failed}`) : null
+const failed = args.targets.filter((t, i) => audits[i].verdict === 'fail').map(t => t.file)
+const check = failed.length ? await run(args.verifier, `Your targets: ${failed}`) : null
 return { audits, check }</parameter>
 <parameter name="args">{ "prompts": "[prompts dir]", "auditor": "auditor-error-handling", "verifier": "verifier-error-handling", "targets": [two of { name, file, report }] }</parameter>
 </invoke>
