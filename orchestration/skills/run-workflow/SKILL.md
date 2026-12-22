@@ -95,7 +95,9 @@ Launch fresh from files where `agentic-delegation` would send a workflow's agent
 </correct-the-run>
 
 <resume-the-run>
-Resume a run by a `Workflow` call with `scriptPath`, `resumeFromRunId`, and `args`; never by another call.
+Resume a run by a `Workflow` call with `resumeFromRunId`, the whole `args` as corrected, and, as `scriptPath`, the script's path from the launch's result; never leave out `args`, changed or not.
+
+Pass the whole corrected script in `script`, in place of `scriptPath`, where Claude Code refuses that path, as it has where the login's `projects` directory is a symlink; never send the refused path again.
 
 Append before the resume a launch line for each agent it will run, unless one naming its prompt file still awaits its start; never for a cached agent.
 </resume-the-run>
