@@ -76,6 +76,8 @@ Set a unit's state to `planned`, `implementing` (set again by every continuation
 
 Set a unit's owed reviews to `spec`, `quality`, `both`, or `none`; never to another value.
 
+Write `-` in a column that has no value yet, and `none` as the owed reviews of a unit with no head; never leave a cell empty.
+
 Write below the rows the integration branch — the branch every unit's work merges into; never leave it out.
 
 Write there the excluded test markers — the markers that keep tests out of the default test run; never leave them out.
