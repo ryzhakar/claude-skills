@@ -53,6 +53,8 @@ Choose per case between continuing an agent and launching a fresh one by the cos
 
 <invoke name="Agent">
 <parameter name="description">Fix auth-bearer-token-parsing</parameter>
+<parameter name="model">[model]</parameter>
+<parameter name="effort">[effort]</parameter>
 <parameter name="prompt">Read /Users/dev/project/orchestration_log/recon/2026-06-24/prompts/fixer-auth-bearer-token-parsing.md for instructions.</parameter>
 <parameter name="run_in_background">true</parameter>
 </invoke>
@@ -242,6 +244,8 @@ Write findings to /Users/dev/project/orchestration_log/recon/2026-06-24/reports/
 
 <invoke name="Agent">
 <parameter name="description">Audit auth-error-handling</parameter>
+<parameter name="model">[model]</parameter>
+<parameter name="effort">[effort]</parameter>
 <parameter name="prompt">Read /Users/dev/project/orchestration_log/recon/2026-06-24/prompts/auditor-error-handling.md for instructions.
 Your target: /Users/dev/project/src/auth.ts
 Write findings to /Users/dev/project/orchestration_log/recon/2026-06-24/reports/auditor-auth-error-handling.md</parameter>
@@ -250,6 +254,8 @@ Write findings to /Users/dev/project/orchestration_log/recon/2026-06-24/reports/
 
 <invoke name="Agent">
 <parameter name="description">Audit db-error-handling</parameter>
+<parameter name="model">[model]</parameter>
+<parameter name="effort">[effort]</parameter>
 <parameter name="prompt">Read /Users/dev/project/orchestration_log/recon/2026-06-24/prompts/auditor-error-handling.md for instructions.
 Your target: /Users/dev/project/src/db.ts
 Write findings to /Users/dev/project/orchestration_log/recon/2026-06-24/reports/auditor-db-error-handling.md</parameter>
@@ -319,6 +325,8 @@ Default: parallel background launch. All independent agents launch in a single m
 
 <invoke name="Agent">
 <parameter name="description">Audit auth-vulnerabilities</parameter>
+<parameter name="model">[model]</parameter>
+<parameter name="effort">[effort]</parameter>
 <parameter name="prompt">Read /Users/dev/project/orchestration_log/recon/2026-06-24/prompts/auditor-auth-vulnerabilities.md for instructions.</parameter>
 <parameter name="run_in_background">true</parameter>
 </invoke>
@@ -415,6 +423,8 @@ Orchestrator realizes `/src/payments/handler.ts` should be `/src/billing/payment
 
 <invoke name="Agent">
 <parameter name="description">Audit payment-pci-compliance</parameter>
+<parameter name="model">[model]</parameter>
+<parameter name="effort">[effort]</parameter>
 <parameter name="prompt">Read /Users/dev/project/orchestration_log/recon/2026-06-24/prompts/auditor-payment-pci-compliance.md for instructions.</parameter>
 <parameter name="run_in_background">true</parameter>
 </invoke>
