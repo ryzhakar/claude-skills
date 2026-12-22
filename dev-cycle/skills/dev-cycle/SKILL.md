@@ -212,7 +212,7 @@ Continue the implementer with the instruction to end with its report when the `S
 
 Continue the same implementer through `SendMessage` with the changes alone — the path of the file holding the findings, the fix scope, the sentence `do not alter code that passed review`, the changed gates, and, for a fix a re-review follows or a caller rebase, a fresh evidence path relative to the project root — when its approach is sound and it is warm, its last step within its TTL; never resend the requirements it already holds.
 
-Launch a fresh implementer from files — its prompt file and the path of the file holding the findings — once its TTL has lapsed and `orchestration-economics` counts the fresh launch cheaper than the continuation's cold start, the whole context taken in again; never continue a lapsed implementer without counting that cold start.
+Launch a fresh implementer from files — a new prompt file, holding the old one's parts with a fresh evidence path, and the path of the file holding the findings — once its TTL has lapsed and `orchestration-economics` counts the fresh launch cheaper than the continuation's cold start, the whole context taken in again; never reuse an evidence path, or continue a lapsed implementer without counting that cold start.
 
 Dispatch a fresh implementer that replaces a lapsed one onto the unit's existing branch, once an agent has removed the lapsed implementer's worktree as `remove-a-worktree` prescribes; never rebuild the unit from the base for it.
 
