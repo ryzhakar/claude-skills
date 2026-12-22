@@ -214,7 +214,7 @@ Continue the same implementer through `SendMessage` with the changes alone — t
 
 Launch a fresh implementer from files — a new prompt file, holding the old one's parts with a fresh evidence path, and the path of the file holding the findings — once its TTL has lapsed and `orchestration-economics` counts the fresh launch cheaper than the continuation's cold start, the whole context taken in again; never reuse an evidence path, or continue a lapsed implementer without counting that cold start.
 
-Dispatch a fresh implementer that replaces a lapsed one onto the unit's existing branch, once an agent has removed the lapsed implementer's worktree as `remove-a-worktree` prescribes; never rebuild the unit from the base for it.
+Dispatch a fresh implementer that replaces a lapsed one onto the unit's existing branch, once an agent has removed the lapsed implementer's worktree as `remove-a-worktree` prescribes, whether or not the test classification has passed; never rebuild the unit from the base for it.
 
 Launch an agent to recreate a worktree whose reported path is gone — `git worktree prune`, then `git worktree add <path> <branch>`, from the project root — before any review or continuation of its unit, and continue the implementer with the recreated path and a fresh evidence path for a new heavy run at its head; never review the unit before that run, or launch fresh for a missing worktree, save in place of an implementer a workflow ran.
 
