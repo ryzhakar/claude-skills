@@ -93,7 +93,7 @@ Run one workflow per unit, not one per wave. A `BLOCKED` unit then returns alone
 | A script writes no files | The launch and return lines of the delegation log (`AD` L118–140, `DC` L143) must come from the orchestrator before the run, and from `journal.jsonl`, the agents' `.meta.json`, and `<usage>` after it |
 | A misspelled option or an invalid `effort` passes in silence [live] | The skill names every option a call must pass, since the model writes the script |
 | An agent's failure arrives as `null`, `""`, or a throw | Treat a missing verdict as unreviewed, never as a pass |
-| Every prompt arrives framed as script output without user authority [live] | A prompt in the user's voice gains nothing. The manifesto plugin's `SCHEMA.md` L95 asks for that voice in dispatch prompts; the frame contradicts it |
+| Every prompt arrives framed as script output without user authority [live] | A prompt in the user's voice gains nothing |
 | `SubagentStart` fires with `agent_type` `workflow-subagent`, or the custom type [live] | A `.manifestos.yaml` reaches default workflow agents only through a key that matches `workflow-subagent`, whole or as its ending, or through `other:` |
 | The size guideline defaults to `medium`, under 10 agents [live] | Its ceiling cuts into `AD` L360's 5–15 agents for exploration, and it shapes the scripts the model writes. State a count in the skill, or set `workflowSizeGuideline` |
 | Eight agents ran at once on 4 CPUs [live] | Fan-outs above the cap queue; they do not fail |
