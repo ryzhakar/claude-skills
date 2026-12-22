@@ -75,7 +75,7 @@ return { audits, check }</parameter>
 
 </do_exactly_this>
 
-Take the run's ID, its script's path, and its transcript directory, which holds `journal.jsonl`, from the launch's result; never guess one.
+Take the run's ID, its task ID, its script's path, and its transcript directory, which holds `journal.jsonl`, from the launch's result; never guess one.
 
 Invoke `agent-conduct:check-back` before ending a turn that leaves a workflow running, and look at the run as that skill orders, save for the list `resume-the-run` takes from the journal; never end the turn without it.
 </launch-the-run>
@@ -97,7 +97,7 @@ Read a launch line with no return line, after that append, as an agent never sta
 </take-the-result>
 
 <correct-the-run>
-Stop a run that needs correcting with `TaskStop`, fix its script or its `args`, and resume it; never correct it by `SendMessage`, which no workflow agent takes.
+Stop a run that needs correcting with `TaskStop` on its task ID, fix its script or `args`, and resume it; never correct it by `SendMessage`, which no workflow agent takes.
 
 Use `Read` and `Edit` on your own workflow script; never on a product file.
 
