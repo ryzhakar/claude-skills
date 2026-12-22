@@ -210,7 +210,7 @@ Launch the spec review when every concern is an observation; never continue the 
 
 Route `NEEDS_CONTEXT` to a continuation of the implementer with the missing files and facts, fetched by a launched agent, and the missing decision, taken by the orchestrator, or from the user when the spec leaves it open; never continue it without them.
 
-Route `BLOCKED` to a diagnosis agent that ends with one of the six causes below; never diagnose in the orchestrator's context.
+Route `BLOCKED` to a diagnosis agent that judges the work and the brief and ends with one of the six causes below; never diagnose in the orchestrator's context.
 
 Continue the implementer with the instruction to end with its report when the `Status:` line is missing or holds another value; never route such a report.
 
@@ -222,9 +222,13 @@ Dispatch a fresh implementer that replaces a lapsed one onto the unit's existing
 
 Launch an agent to recreate a worktree whose reported path is gone — `git worktree add <path> <branch>` from the project root, the branch surviving in the shared `.git` — before any review or continuation of its unit, and continue the implementer with the recreated path; never launch fresh for a missing worktree.
 
-Launch a fresh implementer when the diagnosis agent names the approach wrong, the variant changes, or the scope changes so far that prior work is void; never continue an agent through a change `SendMessage` cannot carry.
+Launch a fresh implementer when the route of the diagnosed cause calls for one or the scope changes so far that prior work is void; never continue an agent through a change `SendMessage` cannot carry.
 
 Route a diagnosed block: a wrong approach launches fresh with a corrected brief; a missing dependency continues the implementer with the dependency; insufficient reasoning launches fresh on a variant whose attempts come back right more often; a unit too large is rewritten by the orchestrator as sub-units in the plan and the status file, each named by its own slug and launched fresh; a plan defect returns to `plan-the-units` and the user; an unknown cause runs `launch-the-debugging-round` and continues the implementer with the path of the fix the round proposes; never relaunch a blocked implementer with unchanged inputs.
+
+Weigh the variant yourself on every diagnosis, from its launch line, read with one `grep` on the delegation log; never show a diagnosis agent the variant.
+
+Let that weighing choose the variant of the unit's next fresh launch; never let it change the route the diagnosed cause sets.
 
 Return a unit to `launch-the-spec-review` after a continuation that changes product behavior or a requirement's proof; never leave such a change without a spec re-review.
 
@@ -306,9 +310,11 @@ Stop when the third cycle's re-review fails; never enter a fourth with the same 
 
 Run `launch-the-debugging-round` before any structural change; never change structure on a guess.
 
-Launch a diagnosis agent with the round's finding to name one structural change — launch fresh on a variant whose attempts come back right more often, return the unit's requirements to `plan-the-units` for the user to clarify, or split the unit; never name the change in the orchestrator's context.
+Launch a diagnosis agent with the debugging round's finding, the unit's branch, and its prompt file to name one cause — insufficient reasoning, unclear requirements, or a unit too large; never name the cause in the orchestrator's context.
 
-Make the named change before the next cycle; never enter the next cycle unchanged.
+Answer insufficient reasoning with a fresh launch on a variant whose attempts come back right more often, unclear requirements with a return to `plan-the-units` for the user to clarify, and a unit too large with a split; never answer one cause with another's change.
+
+Make that change before the next cycle; never enter the next cycle unchanged.
 </stop-the-review-fix-cycles-at-three>
 
 <launch-the-debugging-round>
