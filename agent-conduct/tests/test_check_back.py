@@ -21,6 +21,13 @@ STALE_AGE_SECONDS = 3600
 FUTURE_AGE_SECONDS = -STALE_AGE_SECONDS
 TEAMMATE_COUNT_AT_REAL_SCALE = 500
 SCALE_TIME_BUDGET_SECONDS = 2.0
+RUNNING_WORKFLOW = {
+    "id": "wh35j53cr",
+    "type": "workflow",
+    "status": "running",
+    "description": "One agent that takes about two minutes",
+    "name": "slow-probe",
+}
 
 
 def tasks_dir(tmp_path):
@@ -238,6 +245,17 @@ def test_monitor_is_a_wake(tmp_path):
 
 def test_cron_is_a_wake(tmp_path):
     assert run_stop(tmp_path, [task("s1", "shell", "running")], crons=[{"id": "c1"}]) == ""
+
+
+def test_running_workflow_with_no_wake_continues_the_turn(tmp_path):
+    reason = run_stop(tmp_path, [RUNNING_WORKFLOW])
+    named = 'the workflow task "One agent that takes about two minutes" (task wh35j53cr)'
+    assert f"Still running with no wake set: {named}." in reason
+
+
+def test_running_workflow_with_a_wake_set_is_silent(tmp_path):
+    assert run_stop(tmp_path, [RUNNING_WORKFLOW], crons=[{"id": "c1"}]) == ""
+    assert "task wh35j53cr" in state_text(tmp_path)
 
 
 def test_stop_hook_active_ends_the_loop(tmp_path):
