@@ -12,7 +12,7 @@ Follow `agentic-delegation` and `orchestration-economics` except where a sentenc
 </read-the-parent-first>
 
 <choose-the-agents-to-script>
-Script a wave — several agents whose launches you decide together — whose next step code can decide from their answers, as in a fan-out, a map-reduce, or a chain of stages per item; never script an agent you expect to continue or one the user must answer.
+Script every wave — several agents whose launches you decide together — that the gate allows, be it a fan-out, a map-reduce, or a chain of stages per item, with each later stage that code can start from the answers; never script an agent you expect to continue or one the user must answer.
 
 End the script where the next step needs your judgement, the next phase taking its own workflow; never script past that step.
 
