@@ -176,9 +176,11 @@ Launch `implementer` with the model and effort its launch line in the delegation
 
 Take the next act by its distance to a merge — integrate a passed unit, route an arrived verdict or report, continue a fix, launch the reviews of a reported unit, and start a new unit last; never start a new unit while an open unit — one from its first implementer launch to its merge — waits on the orchestrator.
 
-Launch an agent to read the share of the usage limit left in each window, its prompt naming that reading as its subject, before starting a new unit; never start one on an unread share.
+Launch an agent to read the share of the usage limit left in each window, its prompt naming that reading as its subject, before starting a new unit; never start one before that agent returns.
 
-Start a new unit when the usage limit left in the current window carries its first attempt and its reviews to their reports; never start one the window will cut.
+Record a failed reading, one that returns no share, in one line below the status file's rows, and start each later unit without another reading; never hold a unit for a share that cannot be read.
+
+Start a new unit, where the share was read, when the usage limit left in the current window carries its first attempt and its reviews to their reports; never start one a reading shows the window will cut.
 
 Route each open unit's next step within its agents' TTL — the span an idle cache survives, the cache's life; never leave a unit waiting past it without writing in the status file why and what the cold start costs.
 
