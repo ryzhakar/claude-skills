@@ -84,7 +84,7 @@ Pass it the request text, the project root, and the spec path — the project ro
 
 Relaunch the capturer with the items it names when its final message begins `Dispatch malformed:`; never without them.
 
-Take `Spec: <path>` as the capturer's accepted return — its final message, or the `SendMessage` the sibling session sends to this session — and leave a run that ends on another text to the user, who is answering inside the capturer, until its next notification; never act on that text or message the capturer.
+Take `Spec: <path>` as the capturer's accepted return — its final message, or the `SendMessage` the sibling session sends to this session — and leave a run that ends on another text to the user until its next notification; never act on that text or message the capturer.
 
 Read the spec file whole before planning; never plan from the request while this task's spec file exists.
 </capture-the-spec>
