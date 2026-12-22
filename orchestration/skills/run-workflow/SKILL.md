@@ -121,5 +121,5 @@ Expect the run's saved results to stand in for every finished agent ahead of the
 
 Expect a call that a usage limit refused to run again and the finished agents behind it usually to stay saved; never take that for certain.
 
-Append before the resume a launch line for each agent it will run, unless one naming its prompt file still awaits its start; never for one whose saved result stands in.
+Append before the resume enough launch lines that each prompt file has one awaiting its start for every agent the resume will run from it; never one for an agent whose saved result stands in.
 </resume-the-run>
