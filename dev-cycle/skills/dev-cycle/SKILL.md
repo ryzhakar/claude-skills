@@ -104,6 +104,8 @@ Read the spec file whole before planning; never plan from the request while this
 </capture-the-spec>
 
 <plan-the-units>
+Launch an agent, before writing the plan, to give in its final message the commands the project's pre-commit config runs, each one that is slow or runs a test marked, the command that runs its whole test suite, every excluded test marker, and the files the spec's code would read or touch; never read a product file for the plan yourself.
+
 Decompose the spec yourself into units — each independently testable — and write the plan to its path; never decompose from the request.
 
 Choose each unit's size for its case and write beside it in the plan what the choice risks: a larger unit, a variant too weak for it and a context that overflows near its end; a smaller unit, one more review pair, merge, and wait; never size a unit by a fixed count of functions, files, or minutes.
@@ -146,9 +148,7 @@ Create the integration branch from the current branch with `git switch -c integr
 
 Name the integration branch once in the status file; never let two units name different integration branches.
 
-Launch an agent after planning to list every excluded test marker; never launch the first implementer before the status file names the excluded set.
-
-Name the excluded set in the status file; never leave it unnamed there.
+Name the excluded set — every excluded test marker — in the status file after planning; never launch the first implementer before the status file names it.
 </plan-the-units>
 
 <launch-the-implementer>
