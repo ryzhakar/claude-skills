@@ -25,6 +25,8 @@ Count each follow-up to a workflow's agent as a fresh launch; never as the conti
 
 <write-the-prompts>
 Write every prompt file before the launch and point the call's prompt at it, adding only a shared file's target and output path and what the run itself produced; never script instructions.
+
+Have each prompt put the summary `agentic-delegation` orders at the end of the report file, the `schema` fields standing for the notification; never have the script return it.
 </write-the-prompts>
 
 <write-the-script>
