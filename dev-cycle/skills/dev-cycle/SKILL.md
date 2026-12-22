@@ -118,7 +118,7 @@ Name each unit in the plan by its slug alone; never set a number, a letter, a co
 
 Name every plan entry, prompt, report, verdict, and status row by its unit's slug; never by a number, a wave, or a batch.
 
-Assign each unit, in the plan, its requirements — the spec's sentences it implements — and its gates — the commands, each with the exact output it requires, that prove the unit done; never fix an interface name or a signature in the plan.
+Assign each unit, in the plan, its requirements — the spec's sentences it implements — and its gates — the commands, each with the exact output it requires, running times and test counts aside, that prove the unit done; never fix an interface name or a signature in the plan.
 
 Split the gates in the plan in two: the static gate — every check that runs no test — and the heavy gate — the whole test suite with every excluded test marker included, and every slow check; never put a slow check in the static gate.
 
