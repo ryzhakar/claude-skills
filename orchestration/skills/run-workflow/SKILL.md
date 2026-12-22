@@ -18,7 +18,7 @@ End the script where the next step needs your judgement, the next phase taking i
 
 Keep every launch loop in yourself or in a script you write; never have a workflow's agent launch another, as Claude Code withholds `Agent` and `Workflow` from it.
 
-Count the agents of one workflow as one step of your own at its end; never as a step for each agent.
+Count the agents of one workflow as one step of your own at its end; never as a step for each agent or each report.
 
 Count each follow-up to a workflow's agent as a fresh launch; never as the continuation of a warm agent.
 </choose-the-agents-to-script>
