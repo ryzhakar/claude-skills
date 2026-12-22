@@ -206,11 +206,11 @@ Meet first every rule an `Agent` launch would, with a launch line and a prompt f
 
 Start in a first attempt's script, in turn, by `agentType`, `dev-cycle:implementer` with `isolation: 'worktree'` and a `schema` of its report's `Status:`, `Worktree:`, `Branch:`, and `Evidence:` values and the report whole; `general-purpose`, to run the two commands of `derive-the-shas-from-git` and return by `schema`, without a report file, both SHAs or the lack of the branch or of a commit past the base; `dev-cycle:spec-reviewer` with a `schema` of verdict and path; and `dev-cycle:code-quality-reviewer` with a `schema` of its `Ready to merge:` value and path; never in another order.
 
-Start in the branch checks' script, each when its tag allows, the same two reviewers and a `general-purpose` test classifier with a `schema` of its `Result:` value and path; never an agent that changes the branch.
+Start in the branch checks' script the same `spec-reviewer` and, side by side with it, a `general-purpose` test classifier with a `schema` of its `Result:` value, `PASS` or `FAIL` alone, the units it names, in a field of their own, and its path; then, once both pass, the same `code-quality-reviewer`; never an agent that changes the branch.
 
 Give each reviewer's `schema` an optional `malformed` field for its `Dispatch malformed:` line; never omit it, or give any `schema` a left-behind field.
 
-End a script at the first status other than `DONE`, missing branch or commit, verdict other than `PASS`, `malformed` field, or missing answer; never start an agent after it.
+End a script at the first status other than `DONE`, missing branch or commit, verdict or `Result:` value other than `PASS`, `malformed` field, or missing answer; never start an agent after it.
 
 Return every answer, the implementer's report whole; never leave one out.
 
