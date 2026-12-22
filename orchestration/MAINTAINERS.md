@@ -119,14 +119,14 @@ The parent's patterns remain authoritative for any orchestration context not cov
 
 ## Workflow Launches
 
-The owner ruled on 2026-12-22 that no plugin ships a script. Every other entry below is the maintainers' decision of that day. The evidence, every run, and the version it ran on are in `orchestration_log/reference/workflows-plugin-implications.md`; the platform mechanics are in `workflows-reference.md` beside it.
+The owner ruled on 2026-12-22 that no plugin ships a script, that a session starts a workflow only on the user's ask or under `ultracode`, that a development script ends at the first problem found, and that the rules stand in a skill of their own named `run-workflow`. Each entry below carries its source, an owner ruling or the maintainers' decision of that day. The evidence, every run, and the version it ran on are in `orchestration_log/reference/workflows-plugin-implications.md`; the platform mechanics are in `workflows-reference.md` beside it.
 
-- **The rules stand in a skill of their own, `run-workflow`.** Their trigger is rare: a session launches a workflow only where the user asked for one or `ultracode` is on. Inside agentic-delegation their cost, 1,262 tokens, fell on every session. agentic-delegation keeps the gate, the order to load `run-workflow`, and the permission for what it orders.
-- **agentic-delegation names the tool because silence did not keep it out.** With `ultracode` on, a session that had loaded agentic-delegation launched `Workflow` in three runs of three. It kept the prompt files, the launch lines, and the model and effort on each call; it had no rule for the return lines, for corrections, or for what belongs on `Agent`.
-- **The gate is the user's ask or `ultracode`, never the work's shape.** It is Claude Code's own condition for the tool. A wider gate would move every session off warm continuation, which a workflow agent does not have.
+- **The rules stand in a skill of their own, `run-workflow`** (owner ruling, 2026-12-22). Their trigger is rare: a session launches a workflow only where the user asked for one or `ultracode` is on. Inside agentic-delegation their cost, 1,262 tokens, fell on every session. agentic-delegation keeps the gate, the order to load `run-workflow`, and the permission for what it orders.
+- **agentic-delegation names the tool because silence did not keep it out** (maintainers' decision, 2026-12-22). With `ultracode` on, a session that had loaded agentic-delegation launched `Workflow` in three runs of three. It kept the prompt files, the launch lines, and the model and effort on each call; it had no rule for the return lines, for corrections, or for what belongs on `Agent`.
+- **The gate is the user's ask or `ultracode`, never the work's shape** (owner ruling, 2026-12-22). It is Claude Code's own condition for the tool. A wider gate would move every session off warm continuation, which a workflow agent does not have.
 - **No plugin ships a script** (owner ruling, 2026-12-22). The model writes each one, so `run-workflow` carries what fails in silence: a misspelled option, a wrong `effort`, a definition's ignored `isolation`, an unnamed model, an answer that never came.
-- **A script ends where judgement starts.** A gate, a fix cycle, and a re-review each need the orchestrator or a warm agent, and a workflow has neither.
-- **Launch lines precede the run; return lines follow it.** The launch returns no agent ids. `journal.jsonl` holds them with each `label`, so the label carries the prompt file's name.
+- **A script ends where judgement starts** (maintainers' decision, 2026-12-22). A gate, a fix cycle, and a re-review each need the orchestrator or a warm agent, and a workflow has neither.
+- **Launch lines precede the run; return lines follow it** (maintainers' decision, 2026-12-22). The launch returns no agent ids. `journal.jsonl` holds them with each `label`, so the label carries the prompt file's name.
 
 ## Isolation Principle — When It Applies
 
