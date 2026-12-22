@@ -73,7 +73,7 @@ return { audits, check }</parameter>
 
 Take the run's ID, its script's path, and its transcript directory, which holds `journal.jsonl`, from the launch's result; never guess one.
 
-Invoke `agent-conduct:check-back` before ending a turn that leaves a workflow running, and look at the run as that skill orders; never end the turn without it.
+Invoke `agent-conduct:check-back` before ending a turn that leaves a workflow running, and look at the run as that skill orders, save for the list `resume-the-run` takes from the journal; never end the turn without it.
 </launch-the-run>
 
 <take-the-result>
@@ -98,6 +98,12 @@ Launch fresh from files where `agentic-delegation` would send a workflow's agent
 Resume a run by a `Workflow` call with `resumeFromRunId`, the whole `args` as corrected, and, as `scriptPath`, the script's path from the launch's result; never leave out `args`, changed or not.
 
 Pass the whole corrected script in `script`, in place of `scriptPath`, where Claude Code refuses that path, as it has where the login's `projects` directory is a symlink; never send the refused path again.
+
+List before each resume which agents have finished, in starting order, with this read-only command: `jq -rs '(map(select(.type=="result").agentId)) as $done | .[] | select(.type=="started") | "\(.label) \(if (.agentId | IN($done[])) then "finished" else "unfinished" end)"' <transcript dir>/journal.jsonl`; never look at the journal's contents another way.
+
+Take the last line of a label that the list repeats; never an earlier one.
+
+Expect the cache to serve every finished agent ahead of the first `agent()` call that is unfinished or that the correction edits, moves, adds, or removes, and every call from there on to run again; never count a finished agent behind that call as cached. A call that a usage limit refused runs again too, but the finished agents behind it usually stay cached.
 
 Append before the resume a launch line for each agent it will run, unless one naming its prompt file still awaits its start; never for a cached agent.
 </resume-the-run>
