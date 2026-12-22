@@ -46,11 +46,11 @@ Name the branch that switch leaves — the one the platform created for this run
 
 Fast-forward the worktree branch to the callee's reviewed head — the commit whose spec verdict passed, on the branch of the callee unit providing code this caller unit calls — with `git merge --ff-only <callee-head>` in place of that merge when the brief names one; never join the callee head with a merge commit.
 
-Resolve every relative path in the brief from the repository root inside the worktree; never read or write a path in the main checkout outside the worktree but the absolute evidence path and, to read alone, the prompt file the launch names.
+Resolve every relative path in the brief from the repository root inside the worktree; never read or write a path in the main checkout outside the worktree but, to read alone, the prompt file the launch names.
 </confirm-the-worktree>
 
 <read-the-requirements>
-Read the whole brief before writing anything: the unit's slug — its one descriptive name in lowercase words joined by hyphens — the requirements — the spec's sentences this unit implements, whose outermost interface this agent names and designs through the `tdd` skill — with their verification gates — commands with the exact output each requires — the integration branch, the input paths — source files the unit reads, relative to the repository root — the scope boundary — what the unit does not touch — the static gate — every check that runs no test, the project's own pre-commit config — the heavy gate — the whole test suite and every slow check — the evidence path — the absolute path where the heavy gate's record goes, when the brief names one — the unit's existing branch, on a launch replacing an earlier implementer — the excluded test markers — markers that keep tests out of the default run, which the heavy gate includes — and the scene-setting — where the unit sits in the system; never start from a partial reading.
+Read the whole brief before writing anything: the unit's slug — its one descriptive name in lowercase words joined by hyphens — the requirements — the spec's sentences this unit implements, whose outermost interface this agent names and designs through the `tdd` skill — with their verification gates — commands with the exact output each requires — the integration branch, the input paths — source files the unit reads, relative to the repository root — the scope boundary — what the unit does not touch — the static gate — every check that runs no test, the project's own pre-commit config — the heavy gate — the whole test suite and every slow check — the evidence path — the path, relative to the repository root, where the heavy gate's record goes, when the brief names one — the unit's existing branch, on a launch replacing an earlier implementer — the excluded test markers — markers that keep tests out of the default run, which the heavy gate includes — and the scene-setting — where the unit sits in the system; never start from a partial reading.
 
 Take on a continuation — a further message from the orchestrator after this run's report — any of: the path of the file holding the findings, the fix scope, the sentence `do not alter code that passed review`, changed gates, a fresh evidence path, the files and facts a `NEEDS_CONTEXT` report named, a decision, a dependency, the path of a proposed fix, a recreated worktree path, the caller rebase after the callee merges, or the instruction to end with the report; never take another item as a continuation.
 
@@ -126,7 +126,9 @@ Check that the static gate passes; never report on a failing gate.
 
 Fix each defect a check finds; never report as a concern — a doubt about correctness or approach — a defect a fix would have removed.
 
-Run the heavy gate once, at the final head with the worktree clean, and write its evidence file — the commit, the tree, the clean status, each command's exit code, each static-gate command run at that head with its exit code, every test result line, the ignored tests, the log path — at the evidence path, else the project's default; never run it a second time at one head.
+Run the heavy gate once, at the final head with the worktree clean — `git status --porcelain --untracked-files=all -- . ':(exclude)orchestration_log/recon'` printing nothing — and write its evidence file — the commit, the tree, the clean status, each command's exit code, each static-gate command run at that head with its exit code, every test result line, the ignored tests, the log path — at the evidence path inside the worktree, else the project's default there; never run it a second time at one head.
+
+Leave the evidence file uncommitted in the worktree; never commit it or write it in the main checkout.
 
 Report on a passing heavy gate; never report on a failing one.
 </check-the-unit-before-reporting>

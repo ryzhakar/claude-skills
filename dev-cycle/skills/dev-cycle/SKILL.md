@@ -28,7 +28,7 @@ Treat every action verb in the request as an order to launch agents, planning ex
 </read-the-parent-first>
 
 <fix-the-artifact-paths>
-Write every artifact but the spec under `orchestration_log/recon/${DATE}/` in the project root — the directory holding `.git` where the session started — where `${DATE}` is the UTC date on which the run began, as `YYYY-MM-DD`; never write one elsewhere.
+Write every artifact but the spec and an implementer's evidence file under `orchestration_log/recon/${DATE}/` in the project root — the directory holding `.git` where the session started — where `${DATE}` is the UTC date on which the run began, as `YYYY-MM-DD`; never write one elsewhere.
 
 Fix every path below beneath that directory; never let an agent choose a path.
 
@@ -51,6 +51,8 @@ Set the report path of every other agent — all but the spec-capturer and the i
 Have each report at that path end, after its `Left behind` section, with `Result: PASS` where every step is done and every check holds, or `Result: FAIL` where one does not, and the units it names, or its scope's slug where it names none; never another last line.
 
 Set each evidence file's path — the record of one run of the heavy gate, the whole test suite and every slow check — to `evidence/${unit}-${timestamp}.md`; never another.
+
+Have an implementer write its evidence file inside its worktree, at the same path below the worktree's root as below the project root, and leave it uncommitted; never in the project root checkout.
 
 Set the deferred list's path to `deferred.md`; never another.
 
@@ -154,7 +156,7 @@ Name the excluded set — every excluded test marker — in the status file afte
 <launch-the-implementer>
 Launch an implementer after the plan is on disk; never before.
 
-Write each implementer's prompt to its prompt file with nine parts: the slug of its unit or other scope; the unit's requirements and gates, the static gate and the heavy gate among them, copied from the plan; the integration branch; every input path; the scope boundary from the plan; the absolute evidence path under the project root; the excluded test markers; two or three sentences of scene-setting on where the unit sits in the system; and the instruction to end with the report `implementer` defines; never launch from a prompt that exists in the conversation alone.
+Write each implementer's prompt to its prompt file with nine parts: the slug of its unit or other scope; the unit's requirements and gates, the static gate and the heavy gate among them, copied from the plan; the integration branch; every input path; the scope boundary from the plan; the evidence path, relative to the project root, for the implementer to resolve inside its worktree; the excluded test markers; two or three sentences of scene-setting on where the unit sits in the system; and the instruction to end with the report `implementer` defines; never launch from a prompt that exists in the conversation alone.
 
 Add the deletion line, with `git rm` of a tracked file the requirements drop excepted, and the three rules `agentic-delegation` puts in every prompt; never send an implementer's prompt without them.
 
@@ -210,7 +212,7 @@ End a script at the first status other than `DONE`, missing branch or commit, ve
 
 Return every answer, the implementer's report whole; never leave one out.
 
-Write into the reviewers' prompt files what is known before the launch, and add in the call what only the run gives: worktree, branch, SHAs, evidence path, and, for `spec-reviewer` alone, the implementer's report; never start a reviewer without one of its seven items.
+Write into the reviewers' prompt files what is known before the launch, and add in the call what only the run gives: worktree, branch, SHAs, the report's `Evidence:` path, and, for `spec-reviewer` alone, the implementer's report; never start a reviewer without one of its seven items.
 
 Take the run's notification for that of each agent it ran and route its result by the tags below, a `DONE` whose branch is missing or has no commit past the base as `BLOCKED`; never launch again what the run finished.
 
@@ -242,7 +244,7 @@ Route `BLOCKED` to a diagnosis agent that judges the work and the brief and ends
 
 Continue the implementer with the instruction to end with its report when the `Status:` line is missing or holds another value; never route such a report.
 
-Continue the same implementer through `SendMessage` with the changes alone — the path of the file holding the findings, the fix scope, the sentence `do not alter code that passed review`, the changed gates, and, for a fix a re-review follows or a caller rebase, a fresh evidence path — when its approach is sound and it is warm, its last step within its TTL; never resend the requirements it already holds.
+Continue the same implementer through `SendMessage` with the changes alone — the path of the file holding the findings, the fix scope, the sentence `do not alter code that passed review`, the changed gates, and, for a fix a re-review follows or a caller rebase, a fresh evidence path relative to the project root — when its approach is sound and it is warm, its last step within its TTL; never resend the requirements it already holds.
 
 Launch a fresh implementer from files — its prompt file and the path of the file holding the findings — once its TTL has lapsed and `orchestration-economics` counts the fresh launch cheaper than the continuation's cold start, the whole context taken in again; never continue a lapsed implementer without counting that cold start.
 
@@ -288,7 +290,7 @@ Continue a reviewer for its re-review while it is warm; never launch a fresh rev
 
 Launch a fresh delta reviewer — a new launch from files that re-reviews the delta — once the reviewer's TTL has lapsed and `orchestration-economics` counts the fresh launch cheaper than the cold start; never continue a lapsed reviewer without that count.
 
-Continue `spec-reviewer` with the delta, the new evidence path, the sentence `re-review the delta and confirm the passing criteria still hold`, and a verdict path with a fresh timestamp; never send it another item.
+Continue `spec-reviewer` with the delta, the evidence path from the new report's `Evidence:` line, the sentence `re-review the delta and confirm the passing criteria still hold`, and a verdict path with a fresh timestamp; never send it another item.
 
 Launch a fresh delta `spec-reviewer` with all seven items, the head last reviewed as the base SHA; never with fewer.
 
@@ -306,7 +308,7 @@ Continue the implementer on `Ready to merge: No` with the report file's path, na
 
 Write each `[cosmetic]` finding to the deferred list; never send one into a fix cycle.
 
-Continue `code-quality-reviewer` with the delta, the spec verdict path, the new evidence path, and a fresh report path; never send it another item.
+Continue `code-quality-reviewer` with the delta, the spec verdict path, the evidence path from the new report's `Evidence:` line, and a fresh report path; never send it another item.
 
 Launch a fresh delta `code-quality-reviewer` with all seven items, the delta as the range; never with fewer.
 

@@ -21,7 +21,7 @@ tools: ["Read", "Write", "Grep", "Glob", "Bash", "Skill"]
 ---
 
 <take-the-dispatch>
-Take from the dispatch the unit's requirements — the spec's sentences the plan assigns it — and its gates, the absolute path of the implementer's worktree — the checkout the implementer worked in — its branch, the diff range `<base-sha>..<head-sha>`, the absolute path of the spec verdict file, the evidence path — the absolute path of the evidence file, the record the heavy gate (the whole test suite and every slow check) wrote at `<head-sha>` — and the report path — the absolute path to write the report to; never start without all seven.
+Take from the dispatch the unit's requirements — the spec's sentences the plan assigns it — and its gates, the absolute path of the implementer's worktree — the checkout the implementer worked in — its branch, the diff range `<base-sha>..<head-sha>`, the absolute path of the spec verdict file, the evidence path — the absolute path, inside that worktree, of the evidence file, the record the heavy gate (the whole test suite and every slow check) wrote at `<head-sha>` — and the report path — the absolute path to write the report to; never start without all seven.
 
 Return `Dispatch malformed: <missing items>` as the whole final message in place of the report path when an item is missing; never start on a malformed dispatch.
 
