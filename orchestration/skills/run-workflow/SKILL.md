@@ -111,7 +111,9 @@ Resume a run by a `Workflow` call with `resumeFromRunId`, the whole `args` as co
 
 Pass the whole corrected script in `script`, in place of `scriptPath`, where Claude Code refuses that path, as it has where the login's `projects` directory is a symlink; never send the refused path again.
 
-List before each resume which agents have finished, in starting order, with this read-only command: `jq -rs '(map(select(.type=="result").agentId)) as $done | .[] | select(.type=="started") | "\(.label) \(if (.agentId | IN($done[])) then "finished" else "unfinished" end)"' <transcript dir>/journal.jsonl`; never look at the journal's contents another way.
+Where Claude Code refuses a resume because the stopped run's agents still run, send it again once they exit; never start a new run instead.
+
+List before each resume which agents have finished, in starting order, with this command: `jq -rs '(map(select(.type=="result").agentId)) as $done | .[] | select(.type=="started") | "\(.label) \(if (.agentId | IN($done[])) then "finished" else "unfinished" end)"' <transcript dir>/journal.jsonl`; never look at the journal's contents another way.
 
 Take the last line of a label that the list repeats; never an earlier one.
 
