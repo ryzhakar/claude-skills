@@ -412,6 +412,8 @@ Re-run both reviews on its result and integrate it as `integrate-the-units` pres
 <classify-the-tests>
 Launch an agent, after the heavy gate passes at the integrated head, to classify each test the units added or changed as `valuable` — asserts a behavior that could regress, `smoke` — proves the code runs, or `tautological` — asserts a default equals its own copy or a library's guarantee, and each requirement with no test as `missing`; never skip a test or a behavior.
 
+Have that agent count each `tautological` and each `missing` test as a check that does not hold, and end its report with `Result: FAIL` and the owning units where it finds one; never with `Result: PASS` over one.
+
 Continue the owning unit's implementer to delete each `tautological` test and write each `missing` one; never leave either class standing.
 
 Launch an agent to remove each unit's worktree with `git worktree remove <path>` as one plain command after the test classification and every integration check have passed; never remove one while a continuation of its implementer may follow.
