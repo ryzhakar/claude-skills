@@ -18,7 +18,7 @@ End the script where the next step needs your judgement, the next phase taking i
 
 Keep every launch loop in yourself or in a script you write; never have a workflow's agent launch another, as Claude Code withholds `Agent` and `Workflow` from it.
 
-Count the agents of one workflow as one step of your own at its end; never as a step for each agent or each report.
+Count the agents of one workflow as one step of your own at its end; never as one for each agent or report.
 
 Count each follow-up to a workflow's agent as a fresh launch; never as the continuation of a warm agent.
 </choose-the-agents-to-script>
@@ -34,7 +34,7 @@ Fix dates, stamps, and paths in `args` before the launch; never invent one in th
 
 Pass `label` (the prompt file's name without `.md`, plus `:<target>` where agents share the file), `agentType` (`general-purpose` where no defined agent fits), `model`, and `effort` on every `agent()` call; never omit one.
 
-Check the spelling of every option and of every `effort` value before the launch; never wait for an error, as Claude Code gives none for either.
+Check the spelling of every option and `effort` value before the launch; never wait for an error, as Claude Code gives none for either.
 
 Pass `isolation: 'worktree'` for each agent that needs its own worktree; never rely on its definition, whose `isolation` a workflow ignores.
 
@@ -89,7 +89,7 @@ Resume, by `resume-the-run`, a run whose agents a usage limit refused; never lau
 
 Look in the run's notification for the error of a wrong `model`, whose call returns `null`; never launch that agent again on the same name.
 
-Append, once the run has ended for good, one return line for every start in the journal, where a resume adds each restart, with this one command: `jq -r --arg t "$(date +%Y-%m-%dT%H:%M%z)" 'select(.type=="started") | "\($t) | returned | <prompts dir>/\(.label | split(":")[0]).md | \(.agentId)"' <transcript dir>/journal.jsonl >> <log path>`; never append a workflow's return line earlier or by another command.
+Append, once the run has ended for good, one return line for every start in the journal, where a resume adds each restart, with this command: `jq -r --arg t "$(date +%Y-%m-%dT%H:%M%z)" 'select(.type=="started") | "\($t) | returned | <prompts dir>/\(.label | split(":")[0]).md | \(.agentId)"' <transcript dir>/journal.jsonl >> <log path>`; never append a workflow's return line earlier or by another command.
 
 Send that append alone where no other call remains to share its message; never leave it out.
 
@@ -107,9 +107,9 @@ Launch fresh from files where `agentic-delegation` would send a workflow's agent
 </correct-the-run>
 
 <resume-the-run>
-Resume a run by a `Workflow` call with `resumeFromRunId`, the whole `args` as corrected, and, as `scriptPath`, the script's path from the launch's result; never leave out `args`, changed or not.
+Resume a run by a `Workflow` call with `resumeFromRunId`, the whole `args`, corrected or not, and, as `scriptPath`, the script's path from the launch's result; never leave out `args`.
 
-Pass the whole corrected script in `script`, in place of `scriptPath`, where Claude Code refuses that path, as it has where the login's `projects` directory is a symlink; never send the refused path again.
+Pass the whole corrected script in `script`, in place of `scriptPath`, where Claude Code refuses that path; never send the refused path again.
 
 Where Claude Code refuses a resume because the stopped run's agents still run, send it again once they exit; never start a new run instead.
 
