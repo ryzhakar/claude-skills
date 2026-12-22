@@ -40,7 +40,7 @@ Set `${agent}` to the launched agent's name for a defined agent — `spec-captur
 
 Set `${unit}` to the slug of the unit, sweep, or other scope the launch covers, or to the task's `${slug}` for a whole-task launch; never to another name.
 
-Insert `-${timestamp}`, UTC `HHMMSS`, before `.md` on a repeated path; never overwrite the file there.
+Insert `-${timestamp}`, UTC `HHMMSS`, before `.md` on a repeated path, unless it is the path of the plan, the status file, the deferred list, or the delegation log; never overwrite a file at any other path.
 
 Set each spec verdict's path to `reviews/spec-${unit}-${timestamp}.md`; never another.
 
