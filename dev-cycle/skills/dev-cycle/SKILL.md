@@ -122,11 +122,11 @@ Append each launch line to the delegation log ahead of its launch in the same me
 
 Judge by published figures — vendor or benchmark readings — until the project's own count replaces each; never keep a published figure past that count.
 
+Run `git diff --cached --name-only --ita-visible-in-index`, ask the user to commit or unstage each path it prints but the spec file, and create the integration branch once it prints no other; never commit or unstage one for them.
+
 Create the integration branch from the current branch with `git switch -c integration/${slug}` in the project root, and leave it checked out there; never create it elsewhere.
 
-Launch an agent, before the first implementer, to commit the spec file alone on the integration branch where the clean-status command, `git status --porcelain --untracked-files=all -- . ':(exclude)orchestration_log/recon'`, prints it, and to name in its final message every other path printed; never ask the user to clear one, or hold the run for one, save a staged path.
-
-Run `git diff --cached --name-only`, ask the user to commit or unstage each path it prints, and launch the first implementer once it prints none; never commit or unstage one for them.
+Launch an agent, before the first implementer, to commit the spec file alone on the integration branch where the clean-status command, `git status --porcelain --untracked-files=all -- . ':(exclude)orchestration_log/recon'`, prints it, and to name in its final message every other path printed; never ask the user to clear one, or hold the run for one.
 
 Name one integration branch, every excluded test marker, and every prior path in the status file after planning; never launch the first implementer before it names them, or let two units name different integration branches.
 </plan-the-units>
