@@ -356,7 +356,9 @@ Give each reviewer of the integrated branch the prior paths in its prompt file; 
 
 Launch `code-quality-reviewer` on its `Verdict: PASS` with seven items — the same requirements and gates, worktree path, and branch, the range from the branch point to the integrated head, that verdict's path, the same evidence path, and the report path `reviews/quality-${slug}-${timestamp}.md`; never skip it.
 
-Launch, where this review holds a finding, an implementer on the task's `${slug}`, which merges the integration branch first, with this review's verdict path and report path; never launch one without a finding, or leave a finding standing.
+Launch, where this review holds a finding other than `[cosmetic]`, an implementer on the task's `${slug}`, which merges the integration branch first, with this review's verdict path and report path; never launch one without such a finding, or leave such a finding standing.
+
+Name in the final report to the user each finding still deferred; never leave one out.
 
 Re-run both reviews on its result and integrate it as `integrate-the-units` prescribes; never integrate it unreviewed.
 </review-the-integrated-branch>
