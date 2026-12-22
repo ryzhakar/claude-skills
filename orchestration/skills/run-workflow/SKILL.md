@@ -89,7 +89,7 @@ Resume, by `resume-the-run`, a run whose agents a usage limit refused; never lau
 
 Look in the run's notification for the error of a wrong `model`, whose call returns `null`; never launch that agent again on the same name.
 
-Append, once the run has ended for good, one return line for every start in the journal, where a resume adds each restart, with this command: `jq -r --arg t "$(date +%Y-%m-%dT%H:%M%z)" 'select(.type=="started") | "\($t) | returned | <prompts dir>/\(.label | split(":")[0]).md | \(.agentId)"' <transcript dir>/journal.jsonl >> <log path>`; never append a workflow's return line earlier or by another command.
+Append, at the end of the run and of each resume, one return line for every start the journal holds and the log lacks, with this command: `jq -r --arg t "$(date +%Y-%m-%dT%H:%M%z)" --rawfile log <log path> 'select(.type=="started" and (.agentId as $id | $log | contains($id) | not)) | "\($t) | returned | <prompts dir>/\(.label | split(":")[0]).md | \(.agentId)"' <transcript dir>/journal.jsonl >> <log path>`; never append a workflow's return line earlier or by another command.
 
 Send that append alone where no other call remains to share its message; never leave it out.
 
