@@ -250,7 +250,7 @@ Take the spec review for the verification `agentic-delegation` orders after a cr
 
 Relaunch a reviewer with the items it names when its final message begins `Dispatch malformed:`; never relaunch one without the items it names.
 
-Continue the implementer with the verdict file's path on `FAIL`; never inline the findings.
+Continue the implementer on `FAIL` with the verdict file's path and, as the fix scope, every finding in it within the unit's scope boundary; never inline the findings.
 
 Launch the spec re-review and the quality re-review over the delta in one turn after a fix, made on a quality report, that changes behavior or a requirement's proof; never hold one for the other's verdict.
 
