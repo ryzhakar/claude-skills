@@ -275,7 +275,7 @@ export const meta = {
 |---|---|
 | Finished, no `schema` | The final text, a string |
 | Finished, `schema` | The validated object |
-| Stopped by the user, or an unrecoverable API error | `null` |
+| Stopped by the user, an unrecoverable API error, or an unknown `model`, whose error `<failures>` carries [live] | `null` |
 | Cut off by the definition's `maxTurns` | `""` in both runs tried; no error, no `null`. `<usage>` counts it under `agents_empty_result` [live] |
 | Invalid schema, unknown `agentType`, schema attempts exhausted, stalls exhausted | Throws; `null` inside `parallel()` or `pipeline()` |
 
