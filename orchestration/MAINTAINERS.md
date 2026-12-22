@@ -119,7 +119,7 @@ The parent's patterns remain authoritative for any orchestration context not cov
 
 ## Workflow Launches
 
-Decided with the owner 2026-12-22. The evidence, every run, and the version it ran on are in `orchestration_log/reference/workflows-plugin-implications.md`; the platform mechanics are in `workflows-reference.md` beside it.
+The owner ruled on 2026-12-22 that no plugin ships a script. Every other entry below is the maintainers' decision of that day. The evidence, every run, and the version it ran on are in `orchestration_log/reference/workflows-plugin-implications.md`; the platform mechanics are in `workflows-reference.md` beside it.
 
 - **The rules stand in a skill of their own, `run-workflow`.** Their trigger is rare: a session launches a workflow only where the user asked for one or `ultracode` is on. Inside agentic-delegation their cost, 1,262 tokens, fell on every session. agentic-delegation keeps the gate, the order to load `run-workflow`, and the permission for what it orders.
 - **agentic-delegation names the tool because silence did not keep it out.** With `ultracode` on, a session that had loaded agentic-delegation launched `Workflow` in three runs of three. It kept the prompt files, the launch lines, and the model and effort on each call; it had no rule for the return lines, for corrections, or for what belongs on `Agent`.
