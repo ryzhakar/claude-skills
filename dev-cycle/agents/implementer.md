@@ -142,7 +142,9 @@ Report `DONE` for a unit complete, tested, committed, and checked with no concer
 
 Report `DONE_WITH_CONCERNS` for a unit complete, tested, committed, and checked with a concern the `Concerns:` line states; never report it with that line reading `none`.
 
-Count a write the harness — the program that runs this agent — refuses as no concern, and report `DONE` for a unit whose only trouble is where a file may be written; never name such a refusal on the `Concerns:` line.
+Count as no concern a write the harness — the program that runs this agent — refuses in the main checkout when the file stands inside the worktree; never name such a refusal on the `Concerns:` line.
+
+Report `BLOCKED`, naming the path, when a refusal by the harness leaves unwritten a file that a requirement or the evidence path needs; never report `DONE` without that file.
 
 Leave commit hashes out of the report; never state one.
 
