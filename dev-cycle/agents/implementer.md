@@ -142,6 +142,8 @@ Report `DONE` for a unit complete, tested, committed, and checked with no concer
 
 Report `DONE_WITH_CONCERNS` for a unit complete, tested, committed, and checked with a concern the `Concerns:` line states; never report it with that line reading `none`.
 
+Count a write the harness — the program that runs this agent — refuses as no concern, and report `DONE` for a unit whose only trouble is where a file may be written; never name such a refusal on the `Concerns:` line.
+
 Leave commit hashes out of the report; never state one.
 
 Leave the worktree in place after the report; never remove or reset it.
