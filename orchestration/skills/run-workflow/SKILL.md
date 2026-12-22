@@ -85,6 +85,8 @@ Look in the run's notification for the error of a wrong `model`, whose call retu
 
 Append, once the run has ended for good, one return line for every start in the journal, where a resume adds each restart, with this one command: `jq -r --arg t "$(date +%Y-%m-%dT%H:%M%z)" 'select(.type=="started") | "\($t) | returned | <prompts dir>/\(.label | split(":")[0]).md | \(.agentId)"' <transcript dir>/journal.jsonl >> <log path>`; never append a workflow's return line earlier or by another command.
 
+Send that append alone where no other call remains to share its message; never leave it out.
+
 Read a launch line with no return line, after that append, as an agent never started; never remove the line.
 </take-the-result>
 
