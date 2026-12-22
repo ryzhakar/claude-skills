@@ -113,7 +113,7 @@ Invoke `orchestration:orchestration-economics` and read it whole before the sess
 
 Choose for each launch the variant — a model at one effort — that `orchestration-economics` counts cheapest per work unit, one task delivered right; never take a variant from a table of work types, a role, or a default.
 
-Judge the work's complexity against the project's own counted attempts, an attempt being one agent's work on one task; never judge it from a guess.
+Judge the work's complexity against the project's own counted attempts, an attempt being one agent's work on one task, or against the published run's tasks while the project holds none; never judge it from a guess.
 
 Append to the delegation log, before each launch, its launch line, `<stamp> | launch | <agent type> | <model> | <effort> | <prompt path> | <count>`, the stamp being the date and time of the append with its UTC offset; never append one that lacks a field.
 
@@ -127,7 +127,7 @@ Write the prompt path as an absolute path; never as a relative one.
 
 Write the count as one clause, the figures compared with their source and date, or the project's own tally of attempts; never write a variant without one.
 
-Read a variant's published figures as the starting reading while the project holds no count of its own; never keep a published figure past the project's own count.
+Rest the count on the published figures `orchestration-economics` carries, with their source and date, while the project holds no count of its own; never keep a published figure past the project's own count.
 
 Send in one message the append calls first and the launch calls after them, one append for each launch; never send a launch without its append.
 

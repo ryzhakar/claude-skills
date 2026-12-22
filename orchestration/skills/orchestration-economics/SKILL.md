@@ -62,6 +62,8 @@ Take each reading of the usage limit from what the harness exposes — the input
 
 Take capability, appetite, and generation speed from a published run of each variant on tasks like yours until your own count of attempts replaces them; never carry a published figure past your own count.
 
+Rest each count, while the project holds none of its own, on the published figures `study-the-demonstrations` carries, citing their source and date; never hold a launch back for a fresh price.
+
 Draw from the project's plans, check verdicts, and usage records one row per task and one per attempt — the traits the task showed before its first launch, the variant the harness recorded, the number of attempts, the verdict of the first check, the wall time, and the tokens by part; never take a variant from what its launch asked for.
 
 Sort tasks into kinds by the traits that separate first-check verdicts in those rows; never sort by a trait the rows show separates nothing.
@@ -100,7 +102,7 @@ Correct each figure that the split contradicts; never keep a figure a reading co
 </apply-the-mechanics>
 
 <study-the-demonstrations>
-Read every figure in the examples below as a reading of its date; never count an act's cost from one.
+Read every figure in the examples below as a reading of its date; never count an act's cost from one once the project holds a count of its own.
 
 Attribute the prices, capabilities, appetites, dollars an attempt, and speeds of these examples to Anthropic's price list and to Artificial Analysis's run of each variant on Terminal-Bench 4.0, both fetched on 2026-11-12; never quote one of them without that source and date.
 
