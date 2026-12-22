@@ -64,7 +64,7 @@ Take capability, appetite, and generation speed from a published run of each var
 
 Rest each count, while the project holds none of its own, on the published figures `study-the-demonstrations` carries, citing their source and date; never hold a launch back for a fresh price.
 
-Draw from the project's plans, check verdicts, and usage records one row per task and one per attempt — the traits the task showed before its first launch, the variant the harness recorded, the number of attempts, the verdict of the first check, the wall time, and the tokens by part; never take a variant from what its launch asked for.
+Draw from the project's plans, check verdicts, and usage records one row per task and one per attempt — the traits the task showed before its first launch, the variant the harness recorded, the number of attempts, the verdict of the first check, the wall time, and the tokens by part; never take a row's variant from what its launch asked for.
 
 Sort tasks into kinds by the traits that separate first-check verdicts in those rows; never sort by a trait the rows show separates nothing.
 
