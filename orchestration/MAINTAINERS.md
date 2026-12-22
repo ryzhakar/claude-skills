@@ -116,6 +116,16 @@ Domain skills may define more structured quality gates that subsume the parent's
 
 The parent's patterns remain authoritative for any orchestration context not covered by a domain skill's specific gates.
 
+## Workflow Launches
+
+Decided with the owner 2026-12-22. The evidence, every run, and the version it ran on are in `orchestration_log/reference/workflows-plugin-implications.md`; the platform mechanics are in `workflows-reference.md` beside it.
+
+- **The skill names the tool because silence did not keep it out.** With `ultracode` on, a session that had loaded agentic-delegation launched `Workflow` in three runs of three. It kept the prompt files, the launch lines, and the model and effort on each call; it had no rule for the return lines, for corrections, or for what belongs on `Agent`.
+- **The gate is the user's ask or `ultracode`, never the work's shape.** It is Claude Code's own condition for the tool. A wider gate would move every session off warm continuation, which a workflow agent does not have.
+- **No plugin ships a script** (owner ruling, 2026-12-22). The model writes each one, so the skill carries what fails in silence: a misspelled option, a definition's ignored `isolation`, an unnamed model, an answer that never came.
+- **A script ends where judgement starts.** A gate, a fix cycle, and a re-review each need the orchestrator or a warm agent, and a workflow has neither.
+- **Launch lines precede the run; return lines follow it.** The launch returns no agent ids. `journal.jsonl` holds them with each `label`, so the label carries the prompt file's name.
+
 ## Isolation Principle — When It Applies
 
 agentic-delegation's isolation principle ("agents forming opinions must not see other agents' opinions") applies to **parallel agents independently evaluating the same question**.
