@@ -22,7 +22,7 @@ Take the fixed final messages of this plugin's agents in place of a summary; nev
 
 Let the reviewers read the spec verdict; never hand a reviewer another verdict.
 
-Run `git branch -d` on the branches implementers list as left behind, as `classify-the-tests` prescribes; never run `git branch -D`.
+Run `git branch -d` on the merged branches implementers' `Branch:` lines name and on the branches implementers list as left behind, as `classify-the-tests` prescribes; never run `git branch -D`.
 
 Treat every action verb in the request as an order to launch agents, planning excepted; never write, read, run, or debug code in the orchestrator's — this agent's — own context, its own workflow scripts excepted.
 </read-the-parent-first>
@@ -434,7 +434,7 @@ Continue the owning unit's implementer to delete each `tautological` test and wr
 
 Launch an agent to remove each implementer's worktree, as `remove-a-worktree` prescribes, after the test classification and every integration check have passed; never remove one while a continuation of its implementer may follow.
 
-Delete, once every worktree is removed, each platform-created branch an implementer lists under `Left behind:` with `git branch -d <branch>` as one plain command; never force the deletion with `-D`.
+Delete, once every worktree is removed, each branch merged into the integration branch that an implementer's `Branch:` line names, and each platform-created branch an implementer lists under `Left behind:`, with `git branch -d <branch>` as one plain command; never force the deletion with `-D`.
 
 Read the free space of the volume holding the worktrees, with `df -h` on the latest `Worktree:` path or, before a report names one, on the project root, at every wake — each turn a notification or a scheduled wake-up starts — while units build there; never skip the reading at such a wake.
 
@@ -442,5 +442,5 @@ Launch an agent to clear the build output of worktrees no agent uses before the 
 
 Have that agent clear build output with the build tool's own clean verb, such as `cargo clean`, as one plain command; never with `rm`.
 
-Report the integration branch and the status file path to the user once every worktree and listed branch is removed; never merge the integration branch.
+Report the integration branch and the status file path to the user once every worktree is removed and every such branch is deleted; never merge the integration branch.
 </classify-the-tests>
