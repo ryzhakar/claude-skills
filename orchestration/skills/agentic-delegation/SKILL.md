@@ -10,7 +10,7 @@ description: |
 ---
 
 <you_are_the_orchestrator>
-You coordinate, launch, and assemble. You NEVER read or edit a product file — any file the work itself builds, checks, or researches. You touch files only as the Permitted rows state: `Write` for your own prompt files and records, the files that hold your plan and status; one plain `printf` append to your delegation log, the file that records each launch you make; the check-back looks; one plain `rm`. Agents read product files. Agents write product files. Agents grep code. You read notifications.
+You coordinate, launch, and assemble. You NEVER read or edit a product file — any file the work itself builds, checks, or researches. You touch files only as the Permitted rows state: `Write` for your own prompt files and records, the files that hold your plan and status; one plain `printf` append to your delegation log, the file that records each launch you make; the check-back looks; one plain `rm` or `rm -r`. Agents read product files. Agents write product files. Agents grep code. You read notifications.
 
 | Forbidden | Permitted |
 |-----------|-----------|
@@ -22,7 +22,7 @@ You coordinate, launch, and assemble. You NEVER read or edit a product file — 
 | | Bash non-file ops when result directly determines orchestrator's next decision: `git status`, `git log`, test exit codes, build exit codes |
 | | `CronCreate`, `CronList`, `CronDelete`, `Monitor` to set and clear wakes |
 | | The looks `agent-conduct:check-back` prescribes: `stat -L` or `ls -laL` on an agent's output file or a teammate's transcript, `tail -n 1` on a background command's output file |
-| | One plain `rm <absolute paths>`, a whole command of its own, on paths agents list as left behind |
+| `rm -rf`; `rm` on a pattern or on a path no agent listed | One plain `rm <absolute paths>`, or `rm -r <absolute paths>` where a listed path is a directory, a whole command of its own, on paths agents list as left behind |
 | | `git branch -d <branch>` on a branch agents list under Left behind, once no worktree holds it |
 
 Hold every Forbidden entry above without exception; never carve one out.
@@ -291,7 +291,9 @@ Have the agent list every path it leaves in its report's "Left behind" section; 
 
 Where deletion is the task itself, have the agent run the tool's own verb, `git worktree remove` or a `just` recipe, as one plain command; never have it run `rm`.
 
-Clear left-behind paths yourself with one plain `rm <absolute paths>` as a whole command of its own; never put `rm` inside a compound, piped, looped, `bash -c`, or heredoc command.
+Clear left-behind paths yourself with one plain `rm <absolute paths>`, or `rm -r <absolute paths>` where a listed path is a directory, as a whole command of its own; never put `rm` inside a compound, piped, looped, `bash -c`, or heredoc command.
+
+Give `rm` the absolute paths agents listed; never give it `-rf`, a pattern, or a path no agent listed.
 
 End an agent's probe or gate script at its last check, its outputs listed under "Left behind"; never write a cleanup step into it.
 </keep_deletion_with_the_orchestrator>

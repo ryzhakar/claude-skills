@@ -89,7 +89,7 @@ These invariants apply to ALL orchestration skills in this plugin.
 
 Any analysis beyond reading a status code is itself work that must be re-delegated to agents, preferably in parallel.
 
-**Stated exceptions only.** The orchestrator never reads or edits a product file. It writes its own prompt files and records with `Write`, appends to its delegation log with one plain `printf`, takes the looks agent-conduct's check-back prescribes (`tail -n 1` only on a background command's output file), and runs one plain `rm` on absolute paths agents list as left behind. No other file touch exists.
+**Stated exceptions only.** The orchestrator never reads or edits a product file. It writes its own prompt files and records with `Write`, appends to its delegation log with one plain `printf`, takes the looks agent-conduct's check-back prescribes (`tail -n 1` only on a background command's output file), and runs one plain `rm`, or `rm -r` for a directory, on absolute paths agents list as left behind. No other file touch exists.
 
 ### Communication Model
 
