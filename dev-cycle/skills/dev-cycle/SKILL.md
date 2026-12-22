@@ -202,7 +202,7 @@ Load the `orchestration:run-workflow` skill and read it whole before any `Workfl
 
 Give each unit and the branch checks a workflow of its own, several units at once as parallel lanes; never put two in one script.
 
-Meet first every rule an `Agent` launch would, with a launch line and a prompt file for each agent the script may start; never launch it with one missing.
+Follow, before the launch, every rule that binds an `Agent` launch, and write a launch line and a prompt file for each agent the script may start; never launch a script with one missing.
 
 Start in a first attempt's script, in turn, by `agentType`, `dev-cycle:implementer` with `isolation: 'worktree'` and a `schema` of its report's `Status:`, `Worktree:`, `Branch:`, and `Evidence:` values and the report whole; `general-purpose`, to run the two commands of `derive-the-shas-from-git` and return by `schema`, without a report file, both SHAs or the lack of the branch or of a commit past the base; `dev-cycle:spec-reviewer` with a `schema` of verdict and path; and `dev-cycle:code-quality-reviewer` with a `schema` of its `Ready to merge:` value and path; never in another order.
 
@@ -216,7 +216,7 @@ Return every answer, the implementer's report whole; never leave one out.
 
 Write into the reviewers' prompt files what is known before the launch, and add in the call what only the run gives: worktree, branch, SHAs, the report's `Evidence:` path, and, for `spec-reviewer` alone, the implementer's report; never start a reviewer without one of its seven items.
 
-Take the run's notification for that of each agent it ran and route its result by the tags below, a `DONE` whose branch is missing or has no commit past the base as `BLOCKED`; never launch again what the run finished.
+Take the run's notification for that of each agent it ran and route each agent's result by the tags below, a `DONE` whose branch is missing or has no commit past the base as `BLOCKED`; never launch again what the run finished.
 
 Launch fresh, by the rules for a lapsed agent, wherever a tag continues an agent of a returned run; never continue one, whatever a fresh launch costs.
 
