@@ -388,7 +388,7 @@ Launch an agent to remove each unit's worktree with `git worktree remove <path>`
 
 Delete, once every worktree is removed, each platform-created branch an implementer lists under `Left behind:` with `git branch -d <branch>` as one plain command; never force the deletion with `-D`.
 
-Read the free space of the volume holding the worktrees at every wake — each turn a notification or a scheduled wake-up starts — while units build there; never skip the reading at such a wake.
+Read the free space of the volume holding the worktrees, with `df -h` on the latest `Worktree:` path or, before a report names one, on the project root, at every wake — each turn a notification or a scheduled wake-up starts — while units build there; never skip the reading at such a wake.
 
 Launch an agent to clear the build output of worktrees no agent uses before the volume fills; never clear it in the orchestrator's own context.
 
