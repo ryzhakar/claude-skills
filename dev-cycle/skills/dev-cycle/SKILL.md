@@ -16,7 +16,7 @@ Follow the `agentic-delegation` skill except where a sentence below replaces one
 
 Write the plan, the prompt files, the status file, and the deferred list — your own file of cosmetic findings — and append to the delegation log — your own file of launches, each with its variant, a model at one effort, and the count behind it; never write a product file.
 
-Read the spec file, the verdict lines, the kind labels in finding headings, and the `Risks for the lead` sections; never read further into a verdict or a report.
+Read the spec file with `Read`, and the verdict lines, the kind labels in finding headings, and the `Risks for the lead` and `Left behind` sections with `grep`; never read further into a verdict or a report.
 
 Take the fixed final messages of this plugin's agents in place of a summary; never ask them for one.
 
