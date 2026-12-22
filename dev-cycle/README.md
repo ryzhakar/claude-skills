@@ -12,6 +12,13 @@ Drive the specify, plan, implement, review, and integrate loop over software wor
 
 ---
 
+### [run-as-workflow](skills/run-as-workflow/SKILL.md)
+
+Script a dev cycle's first attempts and branch checks as workflows. "run the dev cycle as a workflow", or any turn of a dev cycle about to call the `Workflow` tool.
+
+
+---
+
 ## Agents
 
 ### [code-quality-reviewer](agents/code-quality-reviewer.md)

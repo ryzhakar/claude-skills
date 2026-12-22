@@ -14,6 +14,8 @@ Invoke `orchestration:orchestration-economics` and read it whole before the sess
 
 Follow the `agentic-delegation` skill except where a sentence below replaces one of its rules; never carve an exception this skill does not name.
 
+Load `dev-cycle:run-as-workflow` where `agentic-delegation` calls for a workflow; never call `Workflow` for this cycle without it.
+
 Write the plan, the prompt files, the status file, and the deferred list — your own file of cosmetic findings — and append to the delegation log — your own file of launches, each with its variant, a model at one effort, and the count behind it; never write a product file.
 
 Read the spec file with `Read`, and the verdict lines, the kind labels in finding headings, and the `Risks for the lead` and `Left behind` sections with `grep`; never read further into a verdict or a report.
