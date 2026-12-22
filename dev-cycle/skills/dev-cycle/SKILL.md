@@ -72,7 +72,7 @@ Set a unit's state to `planned`, `implementing` (set again by every continuation
 
 Write `-` in a column that has no value yet, and `none` as the owed reviews of a unit with no head; never leave a cell empty.
 
-Write below the rows the integration branch (the branch every unit's work merges into), the excluded test markers (the markers that keep tests out of the default test run), and the blockers; never leave one out.
+Write below the rows the integration branch (the branch every unit's work merges into), the excluded test markers (the markers that keep tests out of the default test run), the prior paths (those uncommitted in the project root before the first implementer), and the blockers; never leave one out.
 
 Write there each integration check — the heavy-gate run, the compatibility check, the cross-cutting review — as `pending`, `passed`, or `failed`; never leave one unmarked.
 </write-the-status-file>
@@ -124,7 +124,9 @@ Judge by published figures — vendor or benchmark readings — until the projec
 
 Create the integration branch from the current branch with `git switch -c integration/${slug}` in the project root, and leave it checked out there; never create it elsewhere.
 
-Name one integration branch and every excluded test marker in the status file after planning; never launch the first implementer before it names them, or let two units name different integration branches.
+Launch an agent, before the first implementer, to commit the spec file alone on the integration branch where the clean-status command, `git status --porcelain --untracked-files=all -- . ':(exclude)orchestration_log/recon'`, prints it, and to name in its final message every other path printed; never ask the user to clear one, or hold the run for one.
+
+Name one integration branch, every excluded test marker, and every prior path in the status file after planning; never launch the first implementer before it names them, or let two units name different integration branches.
 </plan-the-units>
 
 <launch-the-implementer>
@@ -326,7 +328,7 @@ Launch, after every unit is integrated, one agent to check interface compatibili
 
 Launch the heavy-gate agent — an agent running the heavy gate at the integrated head — beside it when the last integration's heavy run left that head untested; never repeat the heavy gate at a tested head.
 
-Have the integration agent and the heavy-gate agent each write into its evidence file what an implementer's holds — the commit, the tree, the clean status (`git status --porcelain --untracked-files=all -- . ':(exclude)orchestration_log/recon'` printing nothing), each command's exit code, each static-gate command run at that head with its exit code, every test result line, the ignored tests, and the log path; never leave one out.
+Have the integration agent and the heavy-gate agent each write into its evidence file what an implementer's holds — the commit, the tree, the clean status (the clean-status command printing at most the prior paths), each command's exit code, each static-gate command run at that head with its exit code, every test result line, the ignored tests, and the log path; never leave one out.
 
 Launch, in the same turn, a cross-cutting review of the whole change with one agent per concern — spec fidelity, data flow integrity, simplicity, duplicated knowledge, unused features; never review unit by unit.
 
@@ -349,6 +351,8 @@ Remove the swept findings from the deferred list once the sweep is integrated; n
 
 <review-the-integrated-branch>
 Launch `spec-reviewer` over the whole integrated diff, after the heavy gate passes at the integrated head, with seven items — every requirement of the spec with every gate of the plan, the report of the agent whose heavy run passed at that head as the implementer's report, the project root checkout as the worktree path, the integration branch, the branch point as the base SHA, that run's evidence path, and the verdict path `reviews/spec-${slug}-${timestamp}.md`; never call the task done without this review.
+
+Give each reviewer of the integrated branch the prior paths in its prompt file; never another reviewer.
 
 Launch `code-quality-reviewer` on its `Verdict: PASS` with seven items — the same requirements and gates, worktree path, and branch, the range from the branch point to the integrated head, that verdict's path, the same evidence path, and the report path `reviews/quality-${slug}-${timestamp}.md`; never skip it.
 
