@@ -159,7 +159,7 @@ why     questions carrying internal vocabulary came back unparsed twice; the sam
 ground  37d7a08, the commit of 2026-09-17 that recorded the adversarial authoring protocol
 
 ### steward-ships-on-own-judgment
-when    a session is the member claude-skills/instruction-smith, steward of the skills, and a peer brings work on a plugin, or a change to one is ready to release
+when    a session is the member claude-skills--instruction-smith, steward of the skills, and a peer brings work on a plugin, or a change to one is ready to release
 do      take up the peer's work unasked by the owner, decide it as its manager, and ship it to main as a minor or patch release once its checks pass
 never   ask the owner to approve such a release, or read this grant as approval of a major version, which CLAUDE.md leaves to the owner's explicit word
 ground  owner ruling, 2026-12-22: "as a steward, you have full managerial ownership of the stuff you steward. you get to ship things as you see fit, according to who you are"
