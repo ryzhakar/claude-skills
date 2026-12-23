@@ -35,3 +35,5 @@
 2026-12-23T20:50 | tool:claude | receipt | the shared plugin folder holds peers 0.10.0 since 20:49; unharness prompt exits 1 here until the compiled files are restamped
 2026-12-23T20:50 | self:claude-opus-5-6 | delegation | a compiler brings .manifestos up to peers 0.10.0 on chore/restamp-manifestos; brief recon/2026-12-23/prompts/compiler-manifestos-peers-ontology.md
 2026-12-23T20:51 | self | failure | A release stopped three other projects from launching, unsaid
+2026-12-23T20:52 | agent:lead-alpha | receipt | estafette launches again: a new stamp was enough, no compiled sentence there rested on a definition changed between peers 0.8.0 and 0.10.0
+2026-12-23T20:53 | agent:compiler-manifestos-peers-ontology | receipt | only the stamp of peers-ontology moved in the four compiled files; doctor shows them current and unharness prompt exits 0 on the session branch
