@@ -37,3 +37,8 @@
 2026-12-23T20:51 | self | failure | A release stopped three other projects from launching, unsaid
 2026-12-23T20:52 | agent:lead-alpha | receipt | estafette launches again: a new stamp was enough, no compiled sentence there rested on a definition changed between peers 0.8.0 and 0.10.0
 2026-12-23T20:53 | agent:compiler-manifestos-peers-ontology | receipt | only the stamp of peers-ontology moved in the four compiled files; doctor shows them current and unharness prompt exits 0 on the session branch
+2026-12-23T20:53 | self:claude-opus-5-6 | decision | main moved by fast-forward to 9e41db6, under the grant of 2026-12-22T23:47: two conventions, the restamp, and the records. Alternative: leave main at 8007454 until the next release
+2026-12-23T20:56 | agent:harbormaster | receipt | harbormaster launches again at its commit 0306548; the delegation-log move in agentic-delegation had made one axiom, two quotes, one tension, and one commitment there false
+2026-12-23T22:46 | agent:manifesto-steward | receipt | eleven fable writers run on login meta for about 25 minutes; the 7-day limit stood at 2 percent and the 5-hour one at 19 after the reset
+2026-12-23T23:14 | agent:manifesto-steward | receipt | manifesto and unharness 4.7.0 released, twelve manifestos rewritten; the shared folder holds 4.7.0, and unharness prompt exits 1 here for first-principles, kiss, and stop-yapping
+2026-12-23T23:15 | self:claude-opus-5-6 | delegation | a compiler rewrites the parts of .manifestos that rest on those three, on chore/recompile-manifestos-rewrites; brief recon/2026-12-23/prompts/compiler-manifestos-rewritten-manifestos.md
