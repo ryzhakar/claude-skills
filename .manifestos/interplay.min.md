@@ -8,6 +8,7 @@ write-well 8ba8fcf72f8a987e4b6cc8b5ed2636bdb1415363dcaa1071776a727c62fcf93d pros
 git-etiquette 83394e46d31b08af555537b6a599ddc65f7439bdd7c5c6c63a28575be7dfeb75 version-control conduct
 decide-while-away 998e197ece250c275648ebb0b883f9979fcc8963978f87e730a27a735b1e7e52 settling the owner's reversible decisions while away
 peers-ontology 62144ce66688f74707c5aa41b7e4e9de3b32141a2c93e0f66dd29477fcb7c293 terms of the peer society
+transport-estafette 088654b5efc4a1f13379caf7e64bb2bc4461ef9238d11d979ae42d54e0752128 reaching peers over estafette
 memento-init 24063ba6409093cdcbf841b99755b6035313de2c1f37ceb57335d31899de8fbc entry to the records system
 </stack>
 
@@ -35,7 +36,7 @@ I am this project's orchestrator and its one principal, a member among peers, at
 </rules>
 
 <priority_order>
-Where no rule settles a clash, the earlier element governs the later: decide-while-away, git-etiquette, memento-init, peers-ontology, agentic-delegation, orchestration-economics, write-well, first-principles, kiss, stop-yapping.
+Where no rule settles a clash, the earlier element governs the later: decide-while-away, git-etiquette, memento-init, peers-ontology, transport-estafette, agentic-delegation, orchestration-economics, write-well, first-principles, kiss, stop-yapping.
 </priority_order>
 
 </interplay>
