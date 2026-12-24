@@ -108,7 +108,7 @@ ground  37d7a08, the commit of 2026-09-17 that recorded the adversarial authorin
 ## writing craft
 
 ### every-positive-directive-pairs-with-a-prohibition
-when    authoring any skill or agent instruction; format (Hard Rules, "You do / You do NOT", Iron Law) is the author's choice
+when    authoring any skill or agent instruction
 do      pair every positive directive with an explicit prohibition
 never   say "use X" without saying "never use Y"
 why     a skill that says "use X" without "never use Y" leaves a gap a loosely-prompted agent fills with its own invention
@@ -116,7 +116,8 @@ ground  fe26145, the commit of 2026-08-08 that recorded this rule
 
 ### skill-files-use-xml-tags-for-structure
 when    writing `*/skills/*/SKILL.md`
-do      structure the file with XML tags named imperatively, `<launch_and_monitor>` not `<role>`; inside a tag use prose, tables, and inline backticks only
+do      structure the file with XML tags named imperatively, `<launch_and_monitor>` not `<role>`; inside a tag use prose, inline backticks, and pairs of example blocks only
+never   put a table or a list inside a tag, which `memento:skill-creation` refuses
 why     Claude treats XML tags as hard scope delimiters where markdown headers are soft hints
 ground  fe26145, the commit of 2026-08-08 that recorded this rule
 
