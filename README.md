@@ -7,7 +7,7 @@
 | Plugin | Description | Version | Components |
 |--------|-------------|---------|------------|
 | [agent-conduct](agent-conduct/) | Domain-free skills governing how an agent conducts itself while working,... | `1.11.1` | 6S |
-| [dev-cycle](dev-cycle/) | Development cycle orchestration: specify, plan, implement, review,... | `2.2.0` | 2S 4A |
+| [dev-cycle](dev-cycle/) | Development cycle orchestration: specify, plan, implement, review,... | `2.3.0` | 2S 4A |
 | [dev-cycle-lite](dev-cycle-lite/) | Cost-tiered development cycle over dev-cycle: an opus prescriber writes... | `1.0.0` | 2S 3A |
 | [dev-discipline](dev-discipline/) | Software engineering discipline skills, agent-agnostic: outermost-test-first... | `3.0.0` | 5S |
 | [instruction-eval](instruction-eval/) | Measure whether an LLM instruction changes model behavior. | `0.2.0` | 11S |
@@ -32,7 +32,7 @@ Domain-free skills governing how an agent conducts itself while working, indepen
 - **[office-hours](agent-conduct/skills/office-hours/SKILL.md)** — Hold an office-hours round: one event in which the owner answers the questions the agent queued. "office hours", "questioning round", or...
 - **[work-silently](agent-conduct/skills/work-silently/SKILL.md)** — Keep working while writing nothing to the conversation, ending every turn with an empty message, until the user says to stop. Use when...
 - **[write-well](agent-conduct/skills/write-well/SKILL.md)** — Write all prose by Strunk's rules of grammar, composition, and usage, and reread each draft against them, most serious fault first. Use...
-## [dev-cycle](dev-cycle/) `2.2.0`
+## [dev-cycle](dev-cycle/) `2.3.0`
 
 Development cycle orchestration: specify, plan, implement, review, integrate. A spec-capturer that interviews the owner, worktree-isolated implementers, and spec and code-quality reviewers.
 
