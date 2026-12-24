@@ -76,3 +76,7 @@
 2026-12-24T21:09 | agent:reviewer-manifestos-transport-estafette | receipt | no blocking finding on 679c079; five minor ones on wording looser than the source stay as residue, recon/2026-12-24/reports/reviewer-manifestos-transport-estafette.md
 2026-12-24T21:09 | self:claude-opus-5-6 | decision | main follows to 679c079 under the grant of 2026-12-22T23:47, so the restart finds the new stack. Alternative: hold main until the next plugin release
 2026-12-24T21:09 | self:claude-opus-5-6 | commitment | dotfiles--machine-setup restarts this session once it has the answer; at that start read peers of estafette, call init with the card claude-skills--instruction-smith when unclaimed, refresh the address on the card, and go on with the standing task in silence
+2026-12-24T21:26 | owner:Arthur | decision | silence ended: the owner wrote here again, "anything to do?"; the marker .claude/work-silently is removed
+2026-12-24T21:27 | peer:memento--steward | receipt | an [ask], when convenient, on the word of the owner as it reports: feedback on memento that our records hold and it never got
+2026-12-24T21:27 | self:claude-opus-5-6 | delegation | a collector gathers that feedback from our records; brief recon/2026-12-24/prompts/collector-memento-feedback.md; then the answer to memento--steward
+2026-12-24T21:33 | agent:collector-memento-feedback | receipt | eleven items of feedback on memento found in our records, seven quotations checked at their sources; sent to memento--steward as the path of recon/2026-12-24/reports/collector-memento-feedback.md
