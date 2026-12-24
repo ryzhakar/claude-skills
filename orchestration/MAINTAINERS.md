@@ -15,7 +15,7 @@ orchestration-economics     <-- sibling root: the cost of every act; model and e
 
 agentic-delegation is the parent; research-tree is a domain extension. orchestration-economics stands beside agentic-delegation, not under it: agentic-delegation and every domain extension read it whole before the session's first launch, continuation, or stop of an agent, and again after each compaction. This is not a flat collection of independent skills.
 
-**dev-orchestration moved to the dev-discipline plugin in v3.0.0 and became `dev-cycle` in the dev-cycle plugin on 2026-10-06.** It lives with its agents (spec-capturer, implementer, spec-reviewer, code-quality-reviewer). The cross-plugin prerequisite remains — dev-cycle gates on reading agentic-delegation and orchestration-economics first.
+**dev-orchestration moved to the dev-discipline plugin in v3.0.0 and became `dev-cycle` in the dev-cycle plugin on 2026-10-06.** It lives with its agents (spec-capturer, implementer, spec-reviewer, code-quality-reviewer). The cross-plugin prerequisite remains — dev-cycle gates on reading agentic-delegation and, through it, orchestration-economics first.
 
 ## The Hard Prerequisite Rule
 
@@ -23,7 +23,7 @@ Domain extensions MUST gate on the parent.
 
 When research-tree is loaded, the model MUST read agentic-delegation's and orchestration-economics's SKILL.md first. Not optional. Not "if available." A hard gate. The parent establishes the decomposition patterns, the prompt anatomy, the execution patterns, and the quality governance; orchestration-economics establishes the cost of every act and the choice of model and effort. Domain skills assume all of this is already internalized.
 
-Cross-plugin domain extensions (dev-cycle in the dev-cycle plugin) follow the same rule — they gate on reading agentic-delegation and orchestration-economics before proceeding. The gate is a content dependency, not a packaging dependency.
+Cross-plugin domain extensions (dev-cycle in the dev-cycle plugin) follow the same rule — they gate on reading agentic-delegation and, through it, orchestration-economics before proceeding. The gate is a content dependency, not a packaging dependency.
 
 ## Composition Principles
 
