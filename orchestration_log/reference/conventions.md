@@ -134,6 +134,13 @@ why     on 2026-12-22 some thirty such rules took dev-cycle from 7,518 to 9,146 
 ground  owner ruling, 2026-12-22: "let's introduce minimum changes to the old version, purely correctness", "token frugality"; orchestration_log/reference/architecture_log.md, the entry on dev-cycle 2.2.0
 except  a finding under which unreviewed or lost work passes unseen may earn one line without a run
 
+### skill-creation-outranks-ethos
+when    writing, condensing, or auditing any `*/skills/*/SKILL.md`, where `memento:skill-creation` and `ETHOS.md` or this file order different things
+do      follow `memento:skill-creation`, and list the conflict, both lines quoted, as a matter of its own
+never   settle such a conflict inside the work that met it, or excuse a breach of `memento:skill-creation` by `ETHOS.md`
+why     the owner ranks the skill-writing rules first and holds that the ethos may be outdated
+ground  owner ruling, 2026-12-24: "those are primary. the ethos could be outdated, behind those. separate thing to deal with. if there's conflict, that is."
+
 ## delegating agents
 
 ### guidance-is-authored-by-instruction-writer
