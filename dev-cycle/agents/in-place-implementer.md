@@ -1,12 +1,12 @@
 ---
-name: implementer-in-place
+name: in-place-implementer
 description: |
   Use this agent to replace an implementer idle past its prompt cache's life, in the worktree it left, on a brief that names that worktree and its branch. Never use it for a unit's first attempt, which the implementer agent takes. Example:
 
   <example>
   Context: The implementer of parse-amount has sat idle past its prompt cache's life, its worktree stands, and its quality report holds an open finding.
   user: "Fix the finding on parse-amount"
-  assistant: "I'll launch the implementer-in-place agent in that worktree as Implement parse-amount."
+  assistant: "I'll launch the in-place-implementer agent in that worktree as Implement parse-amount."
   </example>
 
 model: inherit

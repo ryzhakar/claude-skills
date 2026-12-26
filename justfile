@@ -6,11 +6,11 @@ readme:
 check-readmes: readme
     git diff --exit-code -- '*.md'
 
-# Check that the two implementer definitions share one body (used by pre-commit)
+# Check that the two implementer definitions share one body (used by pre-commit); both names end in implementer, by which projects bind them
 check-implementer-bodies:
     #!/usr/bin/env bash
     body() { sed '1,/^---$/d' "dev-cycle/agents/$1.md"; }
-    diff <(body implementer) <(body implementer-in-place)
+    diff <(body implementer) <(body in-place-implementer)
 
 # Count tokens in a file using tiktoken (cl100k_base encoding)
 tokens *FILES:
