@@ -6,6 +6,12 @@ readme:
 check-readmes: readme
     git diff --exit-code -- '*.md'
 
+# Check that the two implementer definitions share one body (used by pre-commit)
+check-implementer-bodies:
+    #!/usr/bin/env bash
+    body() { sed '1,/^---$/d' "dev-cycle/agents/$1.md"; }
+    diff <(body implementer) <(body implementer-in-place)
+
 # Count tokens in a file using tiktoken (cl100k_base encoding)
 tokens *FILES:
     uv run --with tiktoken python3 -c "import tiktoken,sys; enc=tiktoken.get_encoding('cl100k_base'); [print(f'{len(enc.encode(open(f).read())):>6}  {f}') for f in sys.argv[1:]]" {{FILES}}
