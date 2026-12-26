@@ -42,6 +42,21 @@ assistant: "I'll launch the code-quality-reviewer agent to review the changes."
 
 ---
 
+### [implementer-in-place](agents/implementer-in-place.md)
+
+Use this agent to replace an implementer idle past its prompt cache's life, in the worktree it left, on a brief that names that worktree and its branch. Never use it for a unit's first attempt, which the implementer agent takes. Example:
+
+<example>
+Context: The implementer of parse-amount has sat idle past its prompt cache's life, its worktree stands, and its quality report holds an open finding.
+user: "Fix the finding on parse-amount"
+assistant: "I'll launch the implementer-in-place agent in that worktree as Implement parse-amount."
+</example>
+
+
+**Model:** `inherit` · **Tools:** Read, Write, Edit, Bash, Grep, Glob, Skill
+
+---
+
 ### [implementer](agents/implementer.md)
 
 Use this agent to implement one unit from an implementation plan, carry out a well-specified coding task, or run a TDD cycle on a defined unit of work, inside its own git worktree. Examples:

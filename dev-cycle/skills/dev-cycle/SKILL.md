@@ -34,7 +34,7 @@ Set the plan's path to `plans/${slug}.md`, `${slug}` being the task's slug — o
 
 Set each prompt file's path to `prompts/${agent}-${unit}.md`; never another.
 
-Set `${agent}` to the launched agent's name for a defined agent — `spec-capturer`, `implementer`, `spec-reviewer`, `code-quality-reviewer` — or, for any other launch, to one noun you give its work; never to another name.
+Set `${agent}` to the launched agent's name for a defined agent — `spec-capturer`, `implementer`, `implementer-in-place`, `spec-reviewer`, `code-quality-reviewer` — or, for any other launch, to one noun you give its work; never to another name.
 
 Set `${unit}` to the slug of the scope the launch covers, such as a unit (one independently testable part of the work) or a sweep (the fix of the deferred list's findings), or to the task's `${slug}` for a whole-task launch; never to another name.
 
@@ -50,9 +50,9 @@ Set the deferred list's path to `deferred.md`; never another.
 
 Set the status file's path to `dev-status.md`; never another.
 
-Launch every agent but the four defined ones through the `Agent` tool with no agent definition; never with one.
+Launch every agent but the five defined ones through the `Agent` tool with no agent definition; never with one.
 
-Set the report path of every other agent — all but `spec-capturer` and `implementer`, which report in their final messages, and the two reviewers, which report in their verdict and report files — to `reports/${agent}-${unit}.md`; never another.
+Set the report path of every other agent — all but `spec-capturer`, `implementer`, and `implementer-in-place`, which report in their final messages, and the two reviewers, which report in their verdict and report files — to `reports/${agent}-${unit}.md`; never another.
 
 Have each report there end, after its `Left behind` section, with `Result: PASS` where every step is done and every check holds, or `Result: FAIL` where one does not, and the units it names, or its scope's slug where it names none; never with another last line.
 
@@ -176,15 +176,15 @@ Write in section 5, the output path, that the implementer's report is its final 
 
 Add, for a caller — a unit calling code another unit, its callee, provides — the callee's reviewed head — the head `derive-the-shas-from-git` gave the callee's passing spec review; never an unreviewed head.
 
-Add, for a launch replacing a lapsed implementer — one idle past its TTL, the span its stored context survives unused — the unit's existing branch from the status file; never omit it.
+Add, for a launch replacing a lapsed implementer — one idle past its TTL, the span its stored context survives unused — the lines `Worktree: <absolute path>`, from its report, and `Branch: <name>`, from the status file, and a fresh evidence path in place of the one in the unit's prompt file; never omit one of the three.
 
-Launch `implementer` in the background; never in the foreground.
+Launch `implementer`, or `implementer-in-place` for a launch replacing a lapsed implementer, in the background; never in the foreground.
 
 Pass its prompt file's text as the launch text; never another text.
 
 Launch it with the model and effort its launch line names; never on a variant written for another launch.
 
-Rely on its own frontmatter for the worktree; never create, enter, or name a worktree for it.
+Rely on `implementer`'s own frontmatter for its worktree; never create or enter a worktree yourself, or name one for `implementer`.
 
 Route each open unit's next step within its agents' TTL; never leave one waiting past it without writing in the status file why and what the cold start — the whole context taken in again — costs.
 
@@ -224,11 +224,9 @@ Continue the implementer with the instruction to end with its report when the `S
 
 Continue the same implementer, when its approach is sound and it is warm — its last step within its TTL — through `SendMessage` with the changes alone: the path of the file holding the findings, the fix scope (the findings to fix), the sentence `do not alter code that passed review`, the changed gates, and, for a fix a re-review follows or a caller rebase (replaying the caller's branch onto the integration branch, compiling each replayed commit, and gating the rebased head), a fresh evidence path; never resend the requirements it already holds.
 
-Launch an agent, before replacing a lapsed implementer, to retire its worktree — move its evidence files to the same paths in the project root, then remove the worktree with `git worktree remove <path>` as one plain command; never launch the replacement before that removal.
+Launch from files `implementer-in-place`, given the unit's prompt file and the path of the file holding the findings, or a fresh delta reviewer — one re-reviewing the delta, the range from the head last reviewed to the new head — once the old agent's TTL has lapsed and `orchestration-economics` counts that launch cheaper than the continuation's cold start; never continue a lapsed agent without that count.
 
-Launch from files a fresh implementer, given the unit's prompt file and the path of the file holding the findings, or a fresh delta reviewer — one re-reviewing the delta, the range from the head last reviewed to the new head — once the old agent's TTL has lapsed and `orchestration-economics` counts that launch cheaper than the continuation's cold start; never continue a lapsed agent without that count.
-
-Launch that implementer onto the unit's existing branch, for a caller rebase too; never rebuild the unit from the base.
+Launch `implementer-in-place` into the lapsed implementer's worktree, on the unit's existing branch, for a caller rebase too; never rebuild the unit from the base.
 
 Launch an agent to recreate, with `git worktree add <path> <branch>` from the project root, a worktree whose reported path is gone; never review or continue its unit before.
 
@@ -400,7 +398,7 @@ Launch an agent, after the heavy gate passes at the integrated head, to classify
 
 Continue the owning unit's implementer to delete each `tautological` test and write each `missing` one; never leave either standing.
 
-Launch an agent to retire each unit's worktree, as `route-on-status` defines, after the test classification and every integration check have passed; never retire one while a continuation of its implementer may follow.
+Launch an agent to retire each unit's worktree — move its evidence files to the same paths in the project root, then remove the worktree with `git worktree remove <path>` as one plain command — after the test classification and every integration check have passed; never retire one while a continuation of its implementer may follow.
 
 Delete, once every worktree is removed, each branch Claude Code created that an implementer lists under `Left behind:` with `git branch -d <branch>` as one plain command; never run `git branch -D`.
 
