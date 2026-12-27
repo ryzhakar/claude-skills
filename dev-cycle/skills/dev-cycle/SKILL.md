@@ -116,7 +116,7 @@ Append to the delegation log the launch line `agentic-delegation` fixes, with al
 
 Cut dependencies between units while decomposing — give shared code its own unit launched first, or let two units duplicate it and have the integration agent, which merges units, dedupe it; never leave a dependency a cut could remove.
 
-Assign each unit, in the plan, its requirements — the spec's sentences it implements — and its gates — the commands, each with the exact output it requires, running times and test counts aside, that prove the unit done; never omit either.
+Assign each unit, in the plan, its requirements — the spec's sentences it implements, any that says `every`, `all`, or `no` naming the list or command that decides it — and its gates — the commands, each with the exact output it requires, running times and test counts aside, that prove the unit done; never omit either.
 
 Leave interface names and signatures out of the plan; never fix one there.
 
