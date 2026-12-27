@@ -206,15 +206,7 @@ Treat a report whose `Branch:` line names no branch `git branch --list` shows as
 <route-on-status>
 Route the implementer's report on its `Status:` line alone; never on another line but the `Rebase:` line `integrate-on-pass` routes.
 
-Launch an agent on `DONE_WITH_CONCERNS` to classify each concern as correctness — the code may be wrong, scope — the unit touched more or less than its requirements, or observation — a fact needing no change; never classify one yourself.
-
-Continue the implementer for a correctness or scope concern; never launch the spec review while one stands.
-
-Route `DONE` to the spec review; never to another step.
-
-Launch the spec review when every concern is an observation; never continue the implementer for observations alone.
-
-Launch that review on the notification that ends the implementer's run; never hold it for a later turn.
+Launch the spec review on the notification of `DONE` or `DONE_WITH_CONCERNS`; never elsewhere or later.
 
 Continue the implementer on `NEEDS_CONTEXT` with the missing files and facts, fetched by a launched agent, and the missing decision, taken by you, or from the user when the spec leaves it open; never without them.
 
@@ -256,7 +248,7 @@ Let that weighing choose the variant of the unit's next fresh launch; never let 
 
 Return a unit to `launch-the-spec-review`, for a spec re-review, after a continuation that changes product behavior or a requirement's proof; never leave such a change without one.
 
-Treat a continuation as a structure-only fix — one changing neither behavior nor a requirement's proof — when every finding it fixes carries `[structural]`; never judge it from the code.
+Treat a continuation as a structure-only fix — one changing neither behavior nor a requirement's proof — when every finding it fixes carries `[structural]` and its report reads `DONE`; never judge it from the code.
 
 Send the delta of a structure-only fix to `code-quality-reviewer` alone; never rerun the spec review for it.
 
@@ -282,7 +274,7 @@ Launch the spec and quality re-reviews in one turn after a fix, made on a qualit
 
 Send every re-review the delta alone; never the whole range `BASE..new HEAD` again.
 
-Continue a reviewer for a re-review with the delta, the new evidence path, a verdict or report path with a fresh timestamp, and, for `spec-reviewer`, the sentence `re-review the delta and confirm the passing criteria still hold`, or, for `code-quality-reviewer`, the spec verdict path; never with another item.
+Continue a reviewer for a re-review with the delta, the new evidence path, a verdict or report path with a fresh timestamp, and, for `spec-reviewer`, the implementer's new report and the sentence `re-review the delta and confirm the passing criteria still hold`, or, for `code-quality-reviewer`, the spec verdict path; never with another item.
 
 Launch a fresh delta reviewer with all seven items, the head last reviewed as `spec-reviewer`'s base SHA and the delta as `code-quality-reviewer`'s range; never with fewer.
 </launch-the-spec-review>
@@ -292,7 +284,7 @@ Launch `code-quality-reviewer` after a spec review ending `Verdict: PASS`; never
 
 Read in its report the `Ready to merge:` line and the kind label of each finding heading; never the findings' bodies.
 
-Write in the status file your judgement of each reading (a sense a requirement admits) under `Risks for the lead` in every verdict and report; never leave one unjudged.
+Write in the status file your judgement of each reading (a sense a requirement admits) and each concern under `Risks for the lead` in every verdict and report; never leave one unjudged.
 
 Continue the implementer on `Ready to merge: No` with the quality report's path, naming as the fix scope the `[product]`, `[evidence]`, and `[structural]` findings and every `Critical` one; never inline the findings.
 
@@ -314,11 +306,11 @@ Continue the caller's implementer, once its callee is integrated, with the calle
 
 Hold a caller's integration until its callee is integrated and the caller rebase is gated; never integrate a caller before its callee.
 
-Route a caller rebase's report, once its `Status:` reads `DONE`, on its `Rebase:` line; never on another.
+Route a caller rebase reported `DONE` or `DONE_WITH_CONCERNS` on that status and its `Rebase:` line; never on another line.
 
-Require of a clean rebase, `Rebase: clean`, the gates at the new head alone; never review it again before the fast-forward, the move of the integration branch to that head with no merge commit.
+Require of a clean rebase, `DONE` with `Rebase: clean`, the gates at the new head alone; never review it again before the fast-forward, the move of the integration branch to that head with no merge commit.
 
-Send a rebase with conflict resolution, `Rebase: conflicts resolved: <files>`, to the spec and quality re-reviews in one turn, their delta the resolved lines — the range from the integration branch's head to the rebased head, limited to those files; never fast-forward it before both pass.
+Send a rebase with concerns or conflict resolution, `Rebase: conflicts resolved: <files>`, to the spec and quality re-reviews in one turn, their delta the range from the integration branch's head to the rebased head, limited to those files and the files a concern names; never fast-forward it before both pass.
 
 Launch the integration agent to fast-forward the integration branch to a rebased caller; never join the two with a merge commit.
 </integrate-on-pass>
@@ -368,13 +360,13 @@ Sweep it at each capability boundary, through one implementer launch on the capa
 
 Copy the listed findings into the sweep's prompt file as its requirements; never name the list there.
 
-Launch `spec-reviewer` on the sweep, once its implementer reports `Status: DONE` with its evidence path, with `sweep` in place of the requirements, to check the sweep's evidence file alone; never send it the swept findings as requirements.
+Launch `spec-reviewer` on a sweep reported `DONE` or `DONE_WITH_CONCERNS`, with `sweep` in place of the requirements, to check the evidence file and the concerns alone; never send it the swept findings as requirements.
 
 Launch `code-quality-reviewer` on the sweep in the same turn, with `sweep` in place of the spec verdict path; never hold it for the spec verdict.
 
 Take the suite passing at the sweep's head as the quality review's precondition; never borrow a standing spec PASS for a sweep.
 
-Gate the sweep's merge on the spec verdict on its evidence file; never on the quality review alone.
+Gate the sweep's merge on that spec verdict; never on the quality review alone.
 
 Integrate the sweep as `integrate-the-units` prescribes; never unreviewed.
 

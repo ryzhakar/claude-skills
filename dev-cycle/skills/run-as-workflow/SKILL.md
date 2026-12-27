@@ -22,7 +22,7 @@ Start in a first attempt, in turn, `dev-cycle:implementer` with `isolation: 'wor
 
 Start in the branch checks `dev-cycle:spec-reviewer` beside a `general-purpose` test classifier, then `dev-cycle:code-quality-reviewer`; never start the last before both pass.
 
-End the script at the first missing answer, missing SHA, or status or verdict other than `DONE` or `PASS`; never start an agent after it.
+End the script at the first missing answer, missing SHA, status other than `DONE` or `DONE_WITH_CONCERNS`, or verdict other than `PASS`; never start an agent after it.
 </order-the-agents>
 
 <ask-for-the-answers>
