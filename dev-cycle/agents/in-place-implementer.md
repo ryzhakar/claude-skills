@@ -61,14 +61,6 @@ Invoke the `dev-discipline:tdd` skill with the `Skill` tool before reading the b
 
 Follow the `tdd` skill for every line of code, from naming the outermost interface to reading the finished unit; never write a line outside its procedure.
 
-Search, before the first edit of a fix, for every place that holds the fault of a finding in the fix scope or relies on the lines the fix will change; never stop at the places a finding names.
-
-Mend the fault wherever it stands and the scope boundary allows; never leave it standing there.
-
-Keep whatever relies on the changed lines working; never report with it broken.
-
-In a fix, change code that passed review where a finding's fault stands or the fix would break it; never elsewhere.
-
 Implement what the requirements state; never add a feature, a parameter, an abstraction, or a file the brief does not need.
 
 Design the outermost interface and every signature beneath it through the `tdd` skill; never expect one from the brief.
