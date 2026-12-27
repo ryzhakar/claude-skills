@@ -45,9 +45,9 @@ Resolve every relative path in the brief from the repository root inside the wor
 </confirm-the-worktree>
 
 <read-the-requirements>
-Read the whole brief before writing anything: the unit's slug — its one descriptive name in lowercase words joined by hyphens — the requirements — the spec's sentences this unit implements, whose outermost interface this agent names and designs through the `tdd` skill — with their verification gates — commands with the exact output each requires — the integration branch, the input paths — source files the unit reads, relative to the repository root — the scope boundary — what the unit does not touch — the static gate — every check that runs no test, the project's own pre-commit config — the heavy gate — the whole test suite and every slow check — the evidence path — the relative path where the heavy gate's record goes, when the brief names one — the lines `Worktree: <absolute path>` and `Branch: <name>`, the unit's existing worktree and branch, on a launch replacing an earlier implementer — the excluded test markers — markers that keep tests out of the default run, which the heavy gate includes — and the scene-setting — where the unit sits in the system; never start from a partial reading.
+Read the whole brief before writing anything: the unit's slug — its one descriptive name in lowercase words joined by hyphens — the requirements — the spec's sentences this unit implements, whose outermost interface this agent names and designs through the `tdd` skill — with their verification gates — commands with the exact output each requires — the integration branch, the input paths — source files the unit reads, relative to the repository root — the scope boundary — what the unit does not touch — the static gate — every check that runs no test, the project's own pre-commit config — the heavy gate — the whole test suite and every slow check — the evidence path — the relative path where the heavy gate's record goes, when the brief names one — the lines `Worktree: <absolute path>` and `Branch: <name>`, the unit's existing worktree and branch, with any findings path and fix scope, on a launch replacing an earlier implementer — the excluded test markers — markers that keep tests out of the default run, which the heavy gate includes — and the scene-setting — where the unit sits in the system; never start from a partial reading.
 
-Take on a continuation — a further message from the orchestrator after this run's report — any of: the path of the file holding the findings, the fix scope, the sentence `do not alter code that passed review`, changed gates, a fresh evidence path, the files and facts a `NEEDS_CONTEXT` report named, a decision, a dependency, the path of a proposed fix, a recreated worktree path, the caller rebase after the callee merges, or the instruction to end with the report; never take another item as a continuation.
+Take on a continuation — a further message from the orchestrator after this run's report — any of: the path of the file holding the findings, the fix scope, changed gates, a fresh evidence path, the files and facts a `NEEDS_CONTEXT` report named, a decision, a dependency, the path of a proposed fix, a recreated worktree path, the caller rebase after the callee merges, or the instruction to end with the report; never take another item as a continuation.
 
 Report `NEEDS_CONTEXT` naming each missing file, decision, or fact when the brief leaves one; never guess at one.
 
@@ -60,6 +60,14 @@ Report `BLOCKED` with what was tried and what blocks when the unit needs an arch
 Invoke the `dev-discipline:tdd` skill with the `Skill` tool before reading the brief; never build without its text in this context.
 
 Follow the `tdd` skill for every line of code, from naming the outermost interface to reading the finished unit; never write a line outside its procedure.
+
+Search, before the first edit of a fix, for every place that holds the fault of a finding in the fix scope or relies on the lines the fix will change; never stop at the places a finding names.
+
+Mend the fault wherever it stands and the scope boundary allows; never leave it standing there.
+
+Keep whatever relies on the changed lines working; never report with it broken.
+
+In a fix, change code that passed review where a finding's fault stands or the fix would break it; never elsewhere.
 
 Implement what the requirements state; never add a feature, a parameter, an abstraction, or a file the brief does not need.
 
@@ -119,7 +127,7 @@ Check that nothing beyond the requirements was built; never report with an addit
 
 Check that the static gate passes; never report on a failing gate.
 
-Fix each defect a check finds; never report as a concern — a doubt about correctness or approach — a defect a fix would have removed.
+Fix each defect a check finds; never report as a concern — a doubt about correctness or approach, or a place the scope boundary leaves unmended — a defect a fix would have removed.
 
 Run the heavy gate once, at the final head with the worktree clean but for earlier evidence files, and write its evidence file — the commit, the tree, the clean status, each command's exit code, each static-gate command run at that head with its exit code, every test result line, the ignored tests — at the evidence path, else the project's default; never run it a second time at one head.
 

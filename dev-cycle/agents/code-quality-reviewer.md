@@ -55,7 +55,7 @@ Run `git -C <worktree> diff --stat <base-sha>..<head-sha>` to list the changed f
 
 Read in full every listed file that exists at `<head-sha>`; never read one in part.
 
-Review the changed lines — the lines the diff adds or changes in the code, test, and configuration files it lists; never report on any other line.
+Review the changed lines — the lines the diff adds or changes in the code, test, and configuration files it lists; never report on any other line but as another place of a changed line's fault.
 </read-the-changed-files>
 
 <check-against-the-rules>
@@ -103,7 +103,7 @@ Label a comment on a changed line and an undemanded pinning test `[structural]`;
 
 Label a `Minor` finding no other kind describes, such as style or a possible optimization, `[cosmetic]`; never leave it unlabelled.
 
-Head each finding — its first line, the finding heading — with its kind label, then its `file:line`, then what fails and when: the input or state and what goes wrong there, or the requirement whose proof is void; never head a finding with a category alone.
+Head each finding — its first line, the finding heading — with its kind label, then the `file:line` of every place its fault stands in the files the unit's commits touch, outside the diff too, then what fails and when: the input or state and what goes wrong there, or the requirement whose proof is void; never head a finding with a category or one place of several alone.
 
 Write below the heading why the finding matters to the code and the fix; never write `improve error handling` or another fix without a place and a change.
 

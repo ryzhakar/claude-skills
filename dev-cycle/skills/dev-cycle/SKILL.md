@@ -222,9 +222,9 @@ Launch a diagnosis agent on `BLOCKED` to judge the work and the prompt and end w
 
 Continue the implementer with the instruction to end with its report when the `Status:` line is missing or holds another value; never route such a report.
 
-Continue the same implementer, when its approach is sound and it is warm — its last step within its TTL — through `SendMessage` with the changes alone: the path of the file holding the findings, the fix scope (the findings to fix), the sentence `do not alter code that passed review`, the changed gates, and, for a fix a re-review follows or a caller rebase (replaying the caller's branch onto the integration branch, compiling each replayed commit, and gating the rebased head), a fresh evidence path; never resend the requirements it already holds.
+Continue the same implementer, when its approach is sound and it is warm — its last step within its TTL — through `SendMessage` with the changes alone: the path of the file holding the findings, the fix scope (the findings to fix), the changed gates, and, for a fix a re-review follows or a caller rebase (replaying the caller's branch onto the integration branch, compiling each replayed commit, and gating the rebased head), a fresh evidence path; never resend the requirements it already holds.
 
-Launch from files `in-place-implementer`, given the unit's prompt file and the path of the file holding the findings, or a fresh delta reviewer — one re-reviewing the delta, the range from the head last reviewed to the new head — once the old agent's TTL has lapsed and `orchestration-economics` counts that launch cheaper than the continuation's cold start; never continue a lapsed agent without that count.
+Launch from files `in-place-implementer`, given the unit's prompt file, the path of the file holding the findings, and the fix scope, or a fresh delta reviewer — one re-reviewing the delta, the range from the head last reviewed to the new head — once the old agent's TTL has lapsed and `orchestration-economics` counts that launch cheaper than the continuation's cold start; never continue a lapsed agent without that count.
 
 Launch `in-place-implementer` into the lapsed implementer's worktree, on the unit's existing branch, for a caller rebase too; never rebuild the unit from the base.
 

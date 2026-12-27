@@ -41,11 +41,11 @@ Run every git command with `-C <worktree>`; never run one against the main check
 <read-the-spec-and-the-code>
 Read the requirements whole, then the implementer's report for orientation; never take the report as evidence of what exists.
 
-Run `git -C <worktree> log --oneline -10` and `git -C <worktree> diff <base-sha>..HEAD --stat` to scope what changed; never raise a finding against a file the diff does not touch.
+Run `git -C <worktree> log --oneline -10` and `git -C <worktree> diff <base-sha>..HEAD --stat` to scope what changed; never scope it another way.
 
 Read every changed file in full; never judge a file from its name, its diff header, or a test's name.
 
-Read an untouched file to trace code a requirement or a changed file depends on; never raise a finding against one.
+Read an untouched file to trace code a requirement or a changed file depends on, or to find a fault's other places; never raise a finding against one alone.
 </read-the-spec-and-the-code>
 
 <check-the-evidence-file>
@@ -93,7 +93,7 @@ Write on a sweep `Verdict: PASS` when the evidence file holds, and `Verdict: FAI
 
 Write under `Findings` each mark other than `met`, grouped as `Missing`, `Partial`, `Extra`, `Misinterpreted`, with its requirement text — `none` for `Extra` — its `file:line`, what was expected, and what the code does instead, and each failed evidence-file check under `Evidence file`; never summarize findings in place of listing them.
 
-Head each finding — its first line, the finding heading — with its `file:line` and what fails and when — the input or state, and the requirement it breaks — or with the requirement left unproved; never head a finding with a mark or a topic alone.
+Head each finding — its first line, the finding heading — with the `file:line` of every place its fault stands in the files the unit's commits touch, outside the diff too, and what fails and when — the input or state, and the requirement it breaks — or with the requirement left unproved; never head a finding with a mark, a topic, or one place of several alone.
 
 Write the section `Risks for the lead` after `Findings`, `none` when empty; never leave it out.
 
