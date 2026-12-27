@@ -204,13 +204,13 @@ Treat a report whose `Branch:` line names no branch `git branch --list` shows as
 </derive-the-shas-from-git>
 
 <route-on-status>
-Route the implementer's report on its `Status:` line alone; never on another line but the `Rebase:` line `integrate-on-pass` routes.
+Route the implementer's report on its `Status:` line alone; never on another line but the `Rebase:` line `integrate-on-pass` routes and a `BLOCKED` report's cause.
 
 Launch the spec review on the notification of `DONE` or `DONE_WITH_CONCERNS`; never elsewhere or later.
 
 Continue the implementer on `NEEDS_CONTEXT` with the missing files and facts, fetched by a launched agent, and the missing decision, taken by you, or from the user when the spec leaves it open; never without them.
 
-Launch a diagnosis agent on `BLOCKED` to judge the work and the prompt and end with one of six causes — a wrong approach, a missing dependency, insufficient reasoning, a unit too large, a plan defect, or an unknown cause; never diagnose yourself.
+Launch a diagnosis agent on `BLOCKED`, unless git or your records prove the cause it names, to judge the work and the prompt and end with one of six causes — a wrong approach, a missing dependency (faulty code outside the unit included), insufficient reasoning, a unit too large, a plan defect, or an unknown cause; never diagnose yourself, or act on the report's word alone.
 
 Continue the implementer with the instruction to end with its report when the `Status:` line is missing or holds another value; never route such a report.
 
@@ -226,7 +226,7 @@ Continue the implementer with the recreated path; never launch fresh for a missi
 
 Launch a fresh implementer when the scope changes so far that prior work is void, or a cause below calls for one; never continue an agent through a change `SendMessage` cannot carry.
 
-Answer each diagnosed cause by its own sentence below; never by another's change, or with unchanged inputs.
+Answer each cause at once by its own sentence below or, where it has none, by launching an agent to clear it without changing code or losing uncommitted work, and then continuing the same implementer; never by another cause's change, or with unchanged inputs.
 
 On a wrong approach, launch fresh with a corrected prompt; never with the old one.
 
