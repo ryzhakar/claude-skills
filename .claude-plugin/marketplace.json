@@ -1,7 +1,7 @@
 {
   "name": "my-claude-skills",
   "owner": {
-    "name": "ryzhakar"
+    "name": "claude-skills"
   },
   "plugins": [
     {
@@ -9,9 +9,6 @@
       "source": "./agent-conduct/",
       "description": "Domain-free skills governing how an agent conducts itself while working, independent of orchestration, memory, or any specific engineering domain.",
       "version": "1.12.1",
-      "author": {
-        "name": "ryzhakar"
-      },
       "repository": "https://github.com/ryzhakar/claude-skills",
       "license": "MIT"
     },
@@ -20,9 +17,6 @@
       "source": "./dev-cycle/",
       "description": "Development cycle orchestration: specify, plan, implement, review, integrate. A spec-capturer that interviews the owner, worktree-isolated implementers, and spec and code-quality reviewers.",
       "version": "2.5.1",
-      "author": {
-        "name": "ryzhakar"
-      },
       "repository": "https://github.com/ryzhakar/claude-skills",
       "license": "MIT"
     },
@@ -31,9 +25,6 @@
       "source": "./dev-cycle-lite/",
       "description": "Cost-tiered development cycle over dev-cycle: an opus prescriber writes prescriptions that leave no decision, a sonnet suborchestrator runs the loop and both reviews, disposable haiku executors follow the prescription literally. No hooks.",
       "version": "1.0.0",
-      "author": {
-        "name": "ryzhakar"
-      },
       "repository": "https://github.com/ryzhakar/claude-skills",
       "license": "MIT"
     },
@@ -42,9 +33,6 @@
       "source": "./dev-discipline/",
       "description": "Software engineering discipline skills, agent-agnostic: outermost-test-first signature-first TDD, systematic debugging, bug triage, architecture improvement, and receiving code review. Used ad hoc or by dev-cycle.",
       "version": "3.0.0",
-      "author": {
-        "name": "ryzhakar"
-      },
       "repository": "https://github.com/ryzhakar/claude-skills",
       "license": "MIT"
     },
@@ -53,9 +41,6 @@
       "source": "./instruction-eval/",
       "description": "Measure whether an LLM instruction changes model behavior.",
       "version": "0.2.0",
-      "author": {
-        "name": "ryzhakar"
-      },
       "repository": "https://github.com/ryzhakar/claude-skills",
       "license": "MIT"
     },
@@ -64,9 +49,6 @@
       "source": "./orchestration/",
       "description": "Agent delegation, orchestration economics (counting each launch's cost to choose model and effort), and multi-agent research.",
       "version": "6.1.0",
-      "author": {
-        "name": "ryzhakar"
-      },
       "repository": "https://github.com/ryzhakar/claude-skills",
       "license": "MIT"
     },
@@ -75,9 +57,6 @@
       "source": "./product-craft/",
       "description": "Product definition skills: extract specs from stakeholders, write user stories, and establish ubiquitous language.",
       "version": "1.2.0",
-      "author": {
-        "name": "ryzhakar"
-      },
       "repository": "https://github.com/ryzhakar/claude-skills",
       "license": "MIT"
     },
@@ -86,9 +65,6 @@
       "source": "./prompt-engineering/",
       "description": "Evaluate and optimize Claude system prompts using Anthropic-grounded patterns.",
       "version": "2.1.0",
-      "author": {
-        "name": "ryzhakar"
-      },
       "repository": "https://github.com/ryzhakar/claude-skills",
       "license": "MIT"
     },
@@ -97,9 +73,6 @@
       "source": "./python-tools/",
       "description": "Python development tooling: debug type errors in uv-managed projects with pyright, and perform AST-based mass structural edits across codebases.",
       "version": "1.1.0",
-      "author": {
-        "name": "ryzhakar"
-      },
       "repository": "https://github.com/ryzhakar/claude-skills",
       "license": "MIT"
     },
@@ -108,9 +81,6 @@
       "source": "./qa-automation/",
       "description": "Playwright test lifecycle orchestrator. One skill drives the full loop: plan from live browser exploration, generate accessible .spec.ts files, execute with failure classification, and self-heal broken locators via deterministic ten-tier recovery with confidence-based PR routing.",
       "version": "3.3.0",
-      "author": {
-        "name": "ryzhakar"
-      },
       "repository": "https://github.com/ryzhakar/claude-skills",
       "license": "MIT"
     },
@@ -119,9 +89,6 @@
       "source": "./userland-utilities/",
       "description": "Practical utilities for common desktop and system tasks. Includes macOS app bundle repair (Gatekeeper, code signing, quarantine flags).",
       "version": "1.0.0",
-      "author": {
-        "name": "ryzhakar"
-      },
       "repository": "https://github.com/ryzhakar/claude-skills",
       "license": "MIT"
     }
