@@ -14,7 +14,7 @@ Before ending a turn that leaves a run pending, set the agent's own next wake, a
 
 ### [decide-while-away](skills/decide-while-away/SKILL.md)
 
-Settle the owner's decisions while the owner is away: decide each reversible choice, write it beside its single closest alternative, act on it, and leave each choice that cannot be undone unsolved in a queue. Use when a step needs a decision that is the owner's to make and the owner has not given it, while the owner is away, outside a round of questions; never at any other moment.
+Settle each decision while the person who decides on its matter is away: decide each reversible choice, write it beside its single closest alternative, act on it, and leave each choice that cannot be undone unsolved in a queue. Use when a step needs a decision that belongs to the person and they have not given it, while they are away, outside a round of questions; never at any other moment.
 
 
 ---
@@ -28,7 +28,7 @@ Commit, push, and integrate with git: revertible commits, ten-word subjects, zer
 
 ### [office-hours](skills/office-hours/SKILL.md)
 
-Hold an office-hours round: one event in which the owner answers the questions the agent queued. "office hours", "questioning round", or an agent about to ask whether the owner is present for a round; never a one-off question mid-task.
+Hold an office-hours round: one event in which the user answers the questions the agent queued. "office hours", "questioning round", or an agent about to ask whether the user is present for a round; never a one-off question mid-task.
 
 
 ---

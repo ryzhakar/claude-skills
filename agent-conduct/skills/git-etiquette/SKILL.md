@@ -104,7 +104,7 @@ Push your session branch after each commit; never leave a commit unpushed.
 </invoke>
 </do_exactly_this>
 
-Move main only on a trigger the owner sets; never on your own judgment.
+Move main only on a trigger set by the person who decides on main, whoever your records name, else the user; never on your own judgment.
 
 <never_do_this reason="main moved without trigger">
 <invoke name="Bash">
@@ -142,7 +142,7 @@ Claim the project folder when no other session works there; create your own work
 </one-worktree-per-sibling-session>
 
 <publish-through-git-alone>
-Open no pull request unless the owner asks; never file an issue or call a hosting platform's tools.
+Open no pull request unless the person who decides on pull requests asks; never file an issue or call a hosting platform's tools.
 
 <never_do_this reason="unasked pull request">
 <invoke name="mcp__github__create_pull_request">
