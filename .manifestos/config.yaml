@@ -19,7 +19,7 @@ you:
       purpose: version-control conduct
       source: skill agent-conduct:git-etiquette
     - name: decide-while-away
-      purpose: settling the owner's reversible decisions while away
+      purpose: settling reversible decisions while the person is away
       source: skill agent-conduct:decide-while-away
     - name: peers-ontology
       purpose: terms of the peer society
