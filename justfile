@@ -63,3 +63,7 @@ hooks-test:
     if not untested:
         print("  none")
     sys.exit(status)
+
+# Take a release over on this machine: update user-scope plugins and report what is left to do
+take-release *ARGS:
+    ./scripts/take_release.py {{ARGS}}
