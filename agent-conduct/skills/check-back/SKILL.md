@@ -17,6 +17,8 @@ Nothing of the agent executes between turns, and a turn starts on a trigger alon
 A hung agent or command sends no notification, and an external wait sends none at all.
 
 The check-back Stop hook — a script Claude Code runs as each turn ends — continues the turn once while a teammate or background agent producing output, or a background command or workflow still running, has no wake set.
+
+Count a recurring cron — a prompt `CronCreate` fires again and again — as a wake when that prompt opens with `[check-back]`; never count any other recurring cron as one.
 </follow-before-the-turn-ends>
 
 <set-one-wake-before-ending-the-turn>

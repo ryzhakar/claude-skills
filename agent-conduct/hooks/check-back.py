@@ -25,6 +25,8 @@ PRODUCING_WINDOW_SECONDS = 120
 OUTPUT_SIZES_SUFFIX = ".output-sizes"
 DEFAULT_TASKS_ROOT_PARENT = "/tmp"
 WAKE_TASK_TYPE = "monitor"
+CHECK_BACK_TAG = "[check-back]"
+PROMPT_PADDING = " "
 LABELS = {"shell": "the background command", "subagent": "the background agent", WAKE_TASK_TYPE:"the Monitor watch"}
 
 
@@ -197,6 +199,12 @@ def is_wake(task):
     return task.get("type") == WAKE_TASK_TYPE
 
 
+def is_wake_cron(cron):
+    """Tell whether the cron is a wake: any one-shot, or a recurring one whose prompt opens with the check-back tag."""
+    prompt = str(cron.get("prompt") or "").lstrip(PROMPT_PADDING)
+    return not cron.get("recurring") or prompt.startswith(CHECK_BACK_TAG)
+
+
 def prune(directory):
     cutoff = time.time() - STATE_TTL_SECONDS
     for path in directory.glob("*"):
@@ -237,7 +245,7 @@ def stop(data, tasks_root, now):
         return
     watches = [t for t in awaited if is_wake(t)]
     pending = [t for t in awaited if not is_wake(t)]
-    if not pending or crons or watches:
+    if not pending or any(map(is_wake_cron, crons)) or watches:
         return
 
     reason = (

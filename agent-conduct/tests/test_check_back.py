@@ -21,6 +21,7 @@ STALE_AGE_SECONDS = 3600
 FUTURE_AGE_SECONDS = -STALE_AGE_SECONDS
 TEAMMATE_COUNT_AT_REAL_SCALE = 500
 SCALE_TIME_BUDGET_SECONDS = 2.0
+STANDING_PROMPT = "peers wake: end this turn with no output"
 RUNNING_WORKFLOW = {
     "id": "wh35j53cr",
     "type": "workflow",
@@ -102,6 +103,10 @@ def task(task_id, task_type, status=None):
     if status is not None:
         entry["status"] = status
     return entry
+
+
+def recurring_cron(prompt):
+    return {"id": "c1", "schedule": "22,52 * * * *", "recurring": True, "prompt": prompt}
 
 
 def test_running_shell_is_pending(tmp_path):
@@ -245,6 +250,31 @@ def test_monitor_is_a_wake(tmp_path):
 
 def test_cron_is_a_wake(tmp_path):
     assert run_stop(tmp_path, [task("s1", "shell", "running")], crons=[{"id": "c1"}]) == ""
+
+
+def test_recurring_cron_that_is_not_a_check_back_leaves_the_turn_continuing(tmp_path):
+    reason = run_stop(tmp_path, [task("s1", "shell", "running")], crons=[recurring_cron(STANDING_PROMPT)])
+    assert "task s1" in reason
+
+
+def test_recurring_check_back_cron_is_a_wake(tmp_path):
+    crons = [recurring_cron("[check-back] task s1: work s1")]
+    assert run_stop(tmp_path, [task("s1", "shell", "running")], crons=crons) == ""
+
+
+def test_recurring_check_back_cron_with_leading_spaces_is_a_wake(tmp_path):
+    crons = [recurring_cron("  [check-back] task s1: work s1")]
+    assert run_stop(tmp_path, [task("s1", "shell", "running")], crons=crons) == ""
+
+
+def test_recurring_cron_naming_check_back_after_its_opening_leaves_the_turn_continuing(tmp_path):
+    crons = [recurring_cron("peers wake: not a [check-back]")]
+    assert "task s1" in run_stop(tmp_path, [task("s1", "shell", "running")], crons=crons)
+
+
+def test_one_shot_cron_without_a_check_back_opening_is_a_wake(tmp_path):
+    one_shot = {"id": "c1", "schedule": "47 14 28 12 *", "recurring": False, "prompt": "look at the build"}
+    assert run_stop(tmp_path, [task("s1", "shell", "running")], crons=[one_shot]) == ""
 
 
 def test_running_workflow_with_no_wake_continues_the_turn(tmp_path):
