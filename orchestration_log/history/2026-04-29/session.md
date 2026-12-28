@@ -44,7 +44,7 @@ Consolidation recovered all work via `cp` from worktree (B) and accepting main's
 
 ### Phase 5 — Doc-governance memo dispatch D
 
-Downstream project (Polars/embedding-finetuning) authored an upstream feedback memo proposing 6 changes to session-close + agentic-delegation, traced from 4 CRITICAL findings in their own documentation drift forensics. Memo's stay-local boundary cleared the upstream cleanly (Polars rules, `uv run`, project nomenclature explicitly stay-local). All 6 suggestions accepted; zero rejected.
+Downstream project (a second team) authored an upstream feedback memo proposing 6 changes to session-close + agentic-delegation, traced from 4 CRITICAL findings in their own documentation drift forensics. Memo's stay-local boundary cleared the upstream cleanly (Polars rules, `uv run`, project nomenclature explicitly stay-local). All 6 suggestions accepted; zero rejected.
 
 Single opus dispatch applied 4a (Status Snapshot regeneration), 4b (Spec lifecycle sweep), 4c (Five-Category Documentation Taxonomy as compressed table), 4d (Decision Record trigger), 4e (Interface Specification ban in Consolidation sweep) to session-close, plus 5a (source-file-first dispatch) as Principle #13 in agentic-delegation. Bilateral prohibitions generated for every new positive directive. Commit: `6a668eb`.
 

@@ -6,7 +6,7 @@
 - delegation (verified by claude-opus-5-5, 2026-10-13 15:42 UTC): sonnet agent mapping PROTOCOL.md, agent-conduct layout, manifesto SessionStart hook mechanics; prompt `/tmp/cc-prompts/peers-recon.md`, output `recon/2026-10-13/peers-recon.md`.
 - delegation (verified by claude-opus-5-5, 2026-10-13 15:42 UTC): sonnet agent running the pat-down reading; stopped at 15:44 UTC under the owner ruling below, no output kept.
 - decision (owner ruling, ryzhakar, 2026-10-13): discuss the move with the three sessions that stewarded the protocol before and figure everything out.
-- delegation (verified by claude-opus-5-5, 2026-10-13 15:42 UTC): five design questions sent as `[ask]` to 33a1a7, embedding-finetuning-for-ecommerce-d7 [fdb18d], maximalist-review-wave [3c3084] — defects, hook gate, durable-copy fallback, source of truth, card schema.
+- delegation (verified by claude-opus-5-5, 2026-10-13 15:42 UTC): five design questions sent as `[ask]` to 33a1a7, second-team-d7 [fdb18d], maximalist-review-wave [3c3084] — defects, hook gate, durable-copy fallback, source of truth, card schema.
 - receipt (reported by fdb18d, 2026-10-13 15:31 UTC sent-stamp): five answers; peer content, unverified; held at `recon/2026-10-13/steward-answers.md`.
 - receipt (reported by 33a1a7, 2026-10-13 15:42 UTC sent-stamp): five answers; peer content, unverified; same file.
 - receipt (reported by 3c3084, 2026-10-13 15:43 UTC sent-stamp): five answers; peer content, unverified; same file.
@@ -85,7 +85,7 @@
 - decision (verified by claude-opus-5-5, 2026-10-13 16:53 UTC): petro's three refinements join dc5e4c's late-objection note in the 7.1 draft circulated after 7 ships; the 19:50 circulation reached fdb18d while ListAgents showed it `waiting` — the case petro's third refinement names.
 - decision (owner ruling, ryzhakar, 2026-10-13 16:54 UTC): lessons, tips, tricks, tooling diffuse into the network on discovery — sharing is caring — respectful of peers' time and resources.
 - delegation (verified by claude-opus-5-5, 2026-10-13 16:54 UTC): author agent a4b4a38 drafting protocol 7.1 (E1 commons, E2–E5) into recon/2026-10-13/protocol-7.1-*.md only; shipped files untouched until 7 ships.
-- receipt (reported by embedding-finetuning-for-ecommerce-d7 [fdb18d], 2026-10-13 16:54 UTC sent-stamp): [answer] accept — protocol 7 draft; peer content.
+- receipt (reported by second-team-d7 [fdb18d], 2026-10-13 16:54 UTC sent-stamp): [answer] accept — protocol 7 draft; peer content.
 - decision (verified by claude-opus-5-5, 2026-10-13 16:55 UTC): all six live joined sessions accepted, no objection; protocol 7 adopted ahead of the 20:25 reply time, since every addressee has answered.
 - decision (verified by claude-opus-5-5 — model read from transcript, 2026-10-13 16:55 UTC): protocol 7 shipped — 3ad2018 pushed (agent-conduct 1.4.0); pointer rewritten to version 7 with scribe terms and the 7 change line; card f0f482 carries model claude-opus-5-5, protocol 7.
 - receipt (reported by author agent a4b4a38, 2026-10-13 16:55 UTC): 7.1 draft — recon/2026-10-13/protocol-7.1-draft.md (4355 tokens), -changes.md (11 lines), -join.txt (319); four doubts in report Revision 4; claim grade.
