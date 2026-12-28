@@ -8,7 +8,7 @@
 |--------|-------------|---------|------------|
 | [agent-conduct](agent-conduct/) | Domain-free skills governing how an agent conducts itself while working,... | `1.13.0` | 6S |
 | [dev-cycle](dev-cycle/) | Development cycle orchestration: specify, plan, implement, review,... | `2.5.2` | 2S 5A |
-| [dev-cycle-lite](dev-cycle-lite/) | Cost-tiered development cycle over dev-cycle: an opus prescriber writes... | `1.0.0` | 2S 3A |
+| [dev-cycle-lite](dev-cycle-lite/) | Cost-tiered development cycle over dev-cycle: an opus prescriber writes... | `1.0.1` | 2S 3A |
 | [dev-discipline](dev-discipline/) | Software engineering discipline skills, agent-agnostic: outermost-test-first... | `3.0.0` | 5S |
 | [instruction-eval](instruction-eval/) | Measure whether an LLM instruction changes model behavior. | `0.2.0` | 11S |
 | [orchestration](orchestration/) | Agent delegation, orchestration economics (counting each launch's cost to... | `6.2.0` | 4S |
@@ -48,7 +48,7 @@ Development cycle orchestration: specify, plan, implement, review, integrate. A 
 - **[spec-capturer](dev-cycle/agents/spec-capturer.md)** (`inherit`) — Interview the user through the AskUserQuestion tool, by the spec-chef skill's protocol, and turn a request into one...
 - **[spec-reviewer](dev-cycle/agents/spec-reviewer.md)** (`inherit`) — Verify that an implementation in a worktree matches its specification and write a verdict file reading PASS or FAIL....
 
-## [dev-cycle-lite](dev-cycle-lite/) `1.0.0`
+## [dev-cycle-lite](dev-cycle-lite/) `1.0.1`
 
 Cost-tiered development cycle over dev-cycle: an opus prescriber writes prescriptions that leave no decision, a sonnet suborchestrator runs the loop and both reviews, disposable haiku executors follow the prescription literally. No hooks.
 

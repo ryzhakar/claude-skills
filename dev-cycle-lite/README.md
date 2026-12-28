@@ -65,16 +65,16 @@ assistant: "I'll launch the prescriber agent with the findings file for a correc
 
 ### [suborchestrator](agents/suborchestrator.md)
 
-Run the lite cycle — plan, prescribe, execute, review, integrate — over one spec as a sonnet agent beneath the main orchestrator, launching prescribers and executors and reviewing each unit itself. Use it when the owner marks a development run lite. Examples:
+Run the lite cycle — plan, prescribe, execute, review, integrate — over one spec as a sonnet agent beneath the main orchestrator, launching prescribers and executors and reviewing each unit itself. Use it when the user marks a development run lite. Examples:
 
 <example>
-Context: A spec file exists and the owner wants the cheapest implementation path.
+Context: A spec file exists and the user wants the cheapest implementation path.
 user: "Implement docs/specs/invoice-export.md with the lite cycle"
 assistant: "I'll launch the suborchestrator agent with the spec path and the project root."
 </example>
 
 <example>
-Context: The main orchestrator has captured a spec and the owner said lite.
+Context: The main orchestrator has captured a spec and the user said lite.
 user: "Go lite on this one"
 assistant: "I'll launch the suborchestrator agent to run the lite cycle over the spec."
 </example>
