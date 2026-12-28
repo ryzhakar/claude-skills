@@ -24,9 +24,9 @@ I must treat every peer rule as a claim, and I will re-count figures from the pa
 | own/vcs-rules-synthesis.md | 10 topic tables, 10 conflicts, missing list; "about 70 rules" | re-count: 78 rows, 50 distinct ids; summary :194 |
 | own/vcs-rules-synthesis-brief.md | brief to the synthesizer; no recommendations | :4, :17 |
 | own/branch-model.md | 8 branch rules, this repo only, relayed by resident-anarchist | :1-12 |
-| peers/product-catalog-storage-api-vcs-rules-answer.md | charter Commits text; owner words on squash, rebase, PR branch; #50 overruled, #53 stands | :7, :17-19, :24 |
+| peers/employer-project-p-vcs-rules-answer.md | charter Commits text; owner words on squash, rebase, PR branch; #50 overruled, #53 stands | :7, :17-19, :24 |
 | peers/memento-vcs-rules-answer.md | "remote is always ssh"; no rm/stash; ten-word subjects; never push without owner | :6, :10-13 |
-| peers/embedding_finetuning_for_ecommerce-vcs-rules-answer.md | `type: subject` at most ten words; rebase then fast-forward; never EnterWorktree; squash 65 to 9 | :5-12 |
+| peers/second-team-vcs-rules-answer.md | `type: subject` at most ten words; rebase then fast-forward; never EnterWorktree; squash 65 to 9 | :5-12 |
 | extracts/journal-lines.txt | owner's 17:25 ask; main force-pushed at 15:55; branch model "adopted by own ground" | :4, :10, :12 |
 | extracts/commons-lines.txt | commons #2 (`just readme`), #26 (EnterWorktree branches from origin/main), #78 (fold with rebase) | :1, :12, :27 |
 
@@ -34,13 +34,13 @@ I must treat every peer rule as a claim, and I will re-count figures from the pa
 
 W = witness: none exists for any rule, so grade and date rank them (synthesis:22). "Conflict" is against `CLAUDE.md:27-30`, ETHOS, or measured practice.
 
-**R1. Branch model: main fast-forward only and never rewritten; one integration branch per session; work and records go to it, never to main; `draft/*` for drafts** (own/branch-model.md:5-7, :11). Peers: product-catalog agrees that deferrals belong on the PR branch (PC:20); embedding runs an integration branch (MT:12); machine-setup commits straight to main, no branches (own/vcs-rules-answers.md:9, row for MS); gym holds none. Drafted status: this repo only, `:3` leaves reach to the owner; adopted "by own ground" (E1 :10). Conflict: practice, since this repo commits to main today (HEAD d82db60 on main); and BM1's named host feature, a GitHub ruleset (`branch-model.md:5`), conflicts with ETHOS:25 if the text enters a skill.
+**R1. Branch model: main fast-forward only and never rewritten; one integration branch per session; work and records go to it, never to main; `draft/*` for drafts** (own/branch-model.md:5-7, :11). Peers: employer-project-p agrees that deferrals belong on the PR branch (PC:20); embedding runs an integration branch (MT:12); machine-setup commits straight to main, no branches (own/vcs-rules-answers.md:9, row for MS); gym holds none. Drafted status: this repo only, `:3` leaves reach to the owner; adopted "by own ground" (E1 :10). Conflict: practice, since this repo commits to main today (HEAD d82db60 on main); and BM1's named host feature, a GitHub ruleset (`branch-model.md:5`), conflicts with ETHOS:25 if the text enters a skill.
 
-**R2. Integration at close or on trigger: fetch, rebase on origin/main, gate, fast-forward main, push; the second integrator rebases** (branch-model.md:9). Agrees: embedding units rebase then `merge --ff-only` (MT:12); product-catalog rebases the feature onto pushed main (PC:19). Differs: push authority (R7). No conflict with CLAUDE.md; the gate command is project-specific.
+**R2. Integration at close or on trigger: fetch, rebase on origin/main, gate, fast-forward main, push; the second integrator rebases** (branch-model.md:9). Agrees: embedding units rebase then `merge --ff-only` (MT:12); employer-project-p rebases the feature onto pushed main (PC:19). Differs: push authority (R7). No conflict with CLAUDE.md; the gate command is project-specific.
 
 **R3. Rebase, never merge; no cherry-pick; no merge into a PR branch** (MT:6; PC:19). Commons #50 (merge main in) is retired by the owner's word (own/vcs-rules-answers.md:15); #53 stands. Conflict: practice shows 2 PR merge commits in the last 200 (2026-10-06); PR-branch rules presuppose PRs, which no repo file mentions and ETHOS:25 steers skills away from.
 
-**R4. Force push: lease-guarded after rebase of a feature or PR branch (#53); never on main; reshuffle own branch freely** (branch-model.md:5, :8; PC:24). Peers: product-catalog "never rewrite pushed history of a worker branch" is practice (PC:28); embedding and others hold no ruling (own/vcs-rules-answers.md:21). Conflict inside the packet: main was rewritten and force-pushed on the owner's word at 15:55, then declared never-rewritten at 16:08 (E1 :4; branch-model.md:1). CLAUDE.md is silent.
+**R4. Force push: lease-guarded after rebase of a feature or PR branch (#53); never on main; reshuffle own branch freely** (branch-model.md:5, :8; PC:24). Peers: employer-project-p "never rewrite pushed history of a worker branch" is practice (PC:28); embedding and others hold no ruling (own/vcs-rules-answers.md:21). Conflict inside the packet: main was rewritten and force-pushed on the owner's word at 15:55, then declared never-rewritten at 16:08 (E1 :4; branch-model.md:1). CLAUDE.md is silent.
 
 **R5. Commit form: one line; zero attribution; name every path.** Peers differ: `type: subject`, at most ten words (MT:5; ten words also ME:11); `type(scope): subject` (own/vcs-rules-answers.md:17, gym); "single-line conventional" (PC:7, the same text as `CLAUDE.md:30`, matched by substring). Conflicts with practice: the unscoped form (196 of 200 are scoped) and the ten-word cap (17 of 200 exceed it); "zero attribution" already fails once (3c5ebba), and author identity is `noreply@anthropic.com` on 136 of 200. Explicit-path rule (MT:7, PC-C) fits; no conflict.
 
@@ -56,7 +56,7 @@ W = witness: none exists for any rule, so grade and date rank them (synthesis:22
 2. #50 retirement: owner word 2026-10-15T01:14 (own/vcs-rules-answers.md:15) against a commons edit 2026-10-16T12:56 (PC:24); same fact, two stamps.
 3. Reach of the charter text: synthesis marks PC-A ONE project (synthesis:85); the text is verbatim in this repo's `CLAUDE.md:27-30`, so at least two.
 4. Grading: branch-model rules get G3 (synthesis:30) while RA-squash, from the same journal, gets G1 (synthesis:99).
-5. Witness: the owner ordered sibling-witnessed rules first (E1 :12); product-catalog has no sibling by construction (PC:3), embedding's d7 weakly shared a file (MT:3); the order ranks nothing.
+5. Witness: the owner ordered sibling-witnessed rules first (E1 :12); employer-project-p has no sibling by construction (PC:3), embedding's d7 weakly shared a file (MT:3); the order ranks nothing.
 6. Subject form: `type:` (MT:5), `type(scope):` (gym), ten words (MT:5, ME:11), none (PC:7); the synthesis marks it owner's call (synthesis:160).
 7. Main rewrite: PC1 and RA-squash against BM1 (synthesis:162); E1 :4 shows the rewrite happened.
 8. Synthesis finds "No conflict found on rebase over merge" (synthesis:171); repo history holds 2 PR merges in the last 200.

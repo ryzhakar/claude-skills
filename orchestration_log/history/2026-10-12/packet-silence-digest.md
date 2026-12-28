@@ -82,7 +82,7 @@ Old (SKILL:43) `through a call that waits for it to finish or a notification sen
 3. "Twelve calls" in the scribe's own answer (O6:56) against 24 strict and 13 in one window (O6:62, :83).
 4. Top trigger: nudge (P5:48, P11:50) against O6, where 1 of 8 model-text turns follows a nudge and 3 follow owner messages (O6:39-41).
 5. No owner-message trigger recorded (P5:47) against O6:39.
-6. Matchtuner audit reads 0 breaches 10-13 to 10-16 (P11:15); its correction records about ten text turns after 15:47 (O2:13).
+6. second-team audit reads 0 breaches 10-13 to 10-16 (P11:15); its correction records about ten text turns after 15:47 (O2:13).
 7. d7 190 padding calls (P11:44) against 40 `true`-class calls in the whole project tree (P13:7); definitions differ; the d7-to-session map is unchecked (O11:9).
 8. Gym record counts 22 and 28 against script 25 and 37 (P5:41).
 9. "Owner orders held" (O2:13) against P11:69, where two owner orders failed or were substituted by padding.
@@ -109,5 +109,5 @@ Old (SKILL:43) `through a call that waits for it to finish or a notification sen
 2. What does a wake with nothing new write? (a) Nothing: no line, commit, message, card edit. (b) One line, batched into the next real commit. Pick (a): you named the lines a failure (E1, journal line 53); liveness shows in the card.
 3. How may a wait end? (a) Notification only. (b) Notification or Monitor; no sleep, no poll. (c) As today. Pick (b): Monitor is a notification source and check-back uses it.
 4. When silence and check-back collide, which wins? (a) Silence: look only after a wake or notice fires. (b) Check-back. Pick (a): 24 of 91 calls in one session were such checks.
-5. Fix by text only, or add a mechanical gate? (a) Text pairs above. (b) Also a hook, once the platform is shown to allow it. Pick (b): written fixes failed in gym, matchtuner, product-catalog (O3:23).
+5. Fix by text only, or add a mechanical gate? (a) Text pairs above. (b) Also a hook, once the platform is shown to allow it. Pick (b): written fixes failed in gym, second-team, employer-project-p (O3:23).
 6. Wake prompts live in the peers heartbeat skill and in project crons, outside this plugin. Send the finding to that steward? (a) Yes. (b) No, this plugin only. Pick (a): FM 5 cannot close here.

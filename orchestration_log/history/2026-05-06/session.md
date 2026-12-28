@@ -12,7 +12,7 @@
 
 ### Narrative
 
-Session opened with ARRIVE protocol + constitutional binding (stop-yapping, first-principles, agentic-delegation). User directed: read 6+ downstream feedback files from `competera/embedding_finetuning_for_ecommerce/docs/orchestration_log/` — all converging on the same idea: documentation that describes code state decays instantly; documentation that describes decisions survives.
+Session opened with ARRIVE protocol + constitutional binding (stop-yapping, first-principles, agentic-delegation). User directed: read 6+ downstream feedback files from `<second-team>/docs/orchestration_log/` — all converging on the same idea: documentation that describes code state decays instantly; documentation that describes decisions survives.
 
 Dispatched explore agent to locate feedback files (found 13 candidates). Read all core files directly: orchestration_protocol_extract (2026-04-09), doc-governance memo (2026-04-27), drift_forensics (2026-04-27), coherency_verdict (2026-04-27), skills_upstream_recon (2026-04-27), plugin_upstream_feedback (2026-05-06), plugin_upstream_feedback (2026-05-07).
 

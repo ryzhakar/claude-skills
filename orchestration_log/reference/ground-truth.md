@@ -27,4 +27,4 @@ A change lands after an agent that did not produce it verifies it against the sp
 - Claude Code platform documentation at `code.claude.com/docs`, and the built-in `claude-code-guide` agent, which the owner directs sessions to use freely.
 - The `plugin-dev:*` skills and agents, which the owner directs sessions to prefer over reinvented patterns.
 - The constitution repository `ryzhakar/LLM_MANIFESTOS`. First Principles and Strunk SPR v3 are the default stack for research and writing agents; per-domain elements are added by task.
-- Field reports from the downstream consumer `competera/embedding_finetuning_for_ecommerce`, which observes how the shipped plugins behave inside a working project.
+- Field reports from the downstream consumer `<second-team>`, which observes how the shipped plugins behave inside a working project.

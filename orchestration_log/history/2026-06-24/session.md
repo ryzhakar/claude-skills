@@ -64,7 +64,7 @@ Remaining work in this session: session close (LEAVE protocol) if desired. Dev-o
 
 ### Narrative
 
-Phase 9 (downstream feedback): Scouted feedback files in `~/competera/embedding_finetuning_for_ecommerce/`. Found 5 undelivered upstream feedback memos. Three target agentic-delegation directly: SendMessage agent reuse paradigm, Workflow orchestration offload, and manifesto hook path bug.
+Phase 9 (downstream feedback): Scouted feedback files in `<second-team>/`. Found 5 undelivered upstream feedback memos. Three target agentic-delegation directly: SendMessage agent reuse paradigm, Workflow orchestration offload, and manifesto hook path bug.
 
 Phase 10 (SendMessage ripple — agentic-delegation): Opus agent traced every ripple of SendMessage continuation against the just-rewritten skill. Found 4 CONTRADICTIONs and 11 INCOMPLETEs. Applied minimal integration: 6 additions (~445 tokens). Key changes: SendMessage + TaskStop in permitted tools, agent reuse as happy path for follow-ups, scoped correction via SendMessage vs fundamental failure via fresh launch, safety-net cron extended to continuations.
 

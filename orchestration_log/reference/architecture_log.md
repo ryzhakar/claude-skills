@@ -258,7 +258,7 @@ FROM → TO:     every ruling logged to one append-only `decisions.md` ledger, r
                session by the ARRIVE hook and the orchestration skills → core-shape changes recorded
                here alone; every other ruling is written directly into the file its rule, fact, or
                intention belongs to, in the turn it is made
-WHY:           mirrors the restructuring already proven in `embedding_finetuning_for_ecommerce`;
+WHY:           mirrors the restructuring already proven in `second-team`;
                `decisions.md`'s mixed content — style, process, and governance calls already stated
                with their own rationale in `ETHOS.md`, `CLAUDE.md`, and `conventions.md` — added no
                signal this file's narrower admission test needed

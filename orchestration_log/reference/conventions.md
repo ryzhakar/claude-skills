@@ -31,7 +31,7 @@ ground  5bab4e2, the commit of 2026-09-18 that recorded the atomic-commit scope-
 
 ### plugin-update-names-its-stale-projects
 when    a new plugin version goes into the shared folder `~/.claude-shared/plugins`, by your hand or another's
-do      run `uvx unharness@latest prompt` in every project under `~/pp`, `~/competera`, and `~` that has `.manifestos/interplay.md`, and tell each project's live member, in the same turn, which skills made its files stale; recompile this repository's own files first
+do      run `uvx unharness@latest prompt` in every project under `~/pp`, `~`, and the employer's folder that has `.manifestos/interplay.md`, and tell each project's live member, in the same turn, which skills made its files stale; recompile this repository's own files first
 never   end a release on this repository's own files alone
 why     every login shares that folder, and `unharness` refuses to launch a project whose compiled files are stale
 ground  orchestration_log/history/2026-12-22/failures-standby.md, "A release stopped three other projects from launching, unsaid"
