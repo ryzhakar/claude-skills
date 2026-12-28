@@ -1,6 +1,6 @@
 # dev-cycle
 
-Development cycle orchestration: specify, plan, implement, review, integrate. A spec-capturer that interviews the owner, worktree-isolated implementers, and spec and code-quality reviewers.
+Development cycle orchestration: specify, plan, implement, review, integrate. A spec-capturer that interviews the user, worktree-isolated implementers, and spec and code-quality reviewers.
 
 `orchestration` `lifecycle` `specification` `planning` `code-review` `worktree` 
 ## Skills
@@ -86,10 +86,10 @@ assistant: "I'll launch the in-place-implementer agent in that worktree as Imple
 
 ### [spec-capturer](agents/spec-capturer.md)
 
-Interview the owner through the AskUserQuestion tool, by the spec-chef skill's protocol, and turn a request into one specification file. Use it at the start of a development cycle before any plan exists, or when a request leaves product decisions implicit. Examples:
+Interview the user through the AskUserQuestion tool, by the spec-chef skill's protocol, and turn a request into one specification file. Use it at the start of a development cycle before any plan exists, or when a request leaves product decisions implicit. Examples:
 
 <example>
-Context: The owner asks for a feature in two sentences and no spec exists.
+Context: The user asks for a feature in two sentences and no spec exists.
 user: "Build invoice export for the billing module"
 assistant: "I'll launch the spec-capturer agent to interview you and write the spec first."
 </example>

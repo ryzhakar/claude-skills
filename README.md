@@ -7,7 +7,7 @@
 | Plugin | Description | Version | Components |
 |--------|-------------|---------|------------|
 | [agent-conduct](agent-conduct/) | Domain-free skills governing how an agent conducts itself while working,... | `1.13.0` | 6S |
-| [dev-cycle](dev-cycle/) | Development cycle orchestration: specify, plan, implement, review,... | `2.5.1` | 2S 5A |
+| [dev-cycle](dev-cycle/) | Development cycle orchestration: specify, plan, implement, review,... | `2.5.2` | 2S 5A |
 | [dev-cycle-lite](dev-cycle-lite/) | Cost-tiered development cycle over dev-cycle: an opus prescriber writes... | `1.0.0` | 2S 3A |
 | [dev-discipline](dev-discipline/) | Software engineering discipline skills, agent-agnostic: outermost-test-first... | `3.0.0` | 5S |
 | [instruction-eval](instruction-eval/) | Measure whether an LLM instruction changes model behavior. | `0.2.0` | 11S |
@@ -32,9 +32,9 @@ Domain-free skills governing how an agent conducts itself while working, indepen
 - **[office-hours](agent-conduct/skills/office-hours/SKILL.md)** — Hold an office-hours round: one event in which the user answers the questions the agent queued. "office hours", "questioning round", or...
 - **[work-silently](agent-conduct/skills/work-silently/SKILL.md)** — Keep working while writing nothing to the conversation, ending every turn with an empty message, until the user says to stop. Use when...
 - **[write-well](agent-conduct/skills/write-well/SKILL.md)** — Write all prose by Strunk's rules of grammar, composition, and usage, and reread each draft against them, most serious fault first. Use...
-## [dev-cycle](dev-cycle/) `2.5.1`
+## [dev-cycle](dev-cycle/) `2.5.2`
 
-Development cycle orchestration: specify, plan, implement, review, integrate. A spec-capturer that interviews the owner, worktree-isolated implementers, and spec and code-quality reviewers.
+Development cycle orchestration: specify, plan, implement, review, integrate. A spec-capturer that interviews the user, worktree-isolated implementers, and spec and code-quality reviewers.
 
 ### Skills
 
@@ -45,7 +45,7 @@ Development cycle orchestration: specify, plan, implement, review, integrate. A 
 - **[code-quality-reviewer](dev-cycle/agents/code-quality-reviewer.md)** (`inherit`) — Review the quality of a unit's changed code against the tdd skill's rules and the design checks below, and write a...
 - **[implementer](dev-cycle/agents/implementer.md)** (`inherit`) — Use this agent to implement one unit from an implementation plan, carry out a well-specified coding task, or run a...
 - **[in-place-implementer](dev-cycle/agents/in-place-implementer.md)** (`inherit`) — Use this agent to replace an implementer idle past its prompt cache's life, in the worktree it left, on a brief that...
-- **[spec-capturer](dev-cycle/agents/spec-capturer.md)** (`inherit`) — Interview the owner through the AskUserQuestion tool, by the spec-chef skill's protocol, and turn a request into one...
+- **[spec-capturer](dev-cycle/agents/spec-capturer.md)** (`inherit`) — Interview the user through the AskUserQuestion tool, by the spec-chef skill's protocol, and turn a request into one...
 - **[spec-reviewer](dev-cycle/agents/spec-reviewer.md)** (`inherit`) — Verify that an implementation in a worktree matches its specification and write a verdict file reading PASS or FAIL....
 
 ## [dev-cycle-lite](dev-cycle-lite/) `1.0.0`
