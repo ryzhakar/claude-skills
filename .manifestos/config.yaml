@@ -26,7 +26,7 @@ you:
       source: skill peers:ontology
     - name: transport-estafette
       purpose: reaching peers over estafette
-      source: skill transport-estafette:transport
+      source: skill estafette:transport
     - name: memento-init
       purpose: entry to the records system
       source: skill memento:init
