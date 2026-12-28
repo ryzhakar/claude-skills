@@ -1,6 +1,6 @@
 {
   "name": "prompt-engineering",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Evaluate and optimize Claude system prompts using Anthropic-grounded patterns.",
   "repository": "https://github.com/ryzhakar/claude-skills",
   "license": "MIT",

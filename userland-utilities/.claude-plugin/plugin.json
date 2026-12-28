@@ -1,6 +1,6 @@
 {
   "name": "userland-utilities",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Practical utilities for common desktop and system tasks. Includes macOS app bundle repair (Gatekeeper, code signing, quarantine flags).",
   "repository": "https://github.com/ryzhakar/claude-skills",
   "license": "MIT",

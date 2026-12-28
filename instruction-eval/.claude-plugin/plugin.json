@@ -1,6 +1,6 @@
 {
   "name": "instruction-eval",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Measure whether an LLM instruction changes model behavior.",
   "repository": "https://github.com/ryzhakar/claude-skills",
   "license": "MIT",

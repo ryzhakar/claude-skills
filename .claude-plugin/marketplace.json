@@ -32,7 +32,7 @@
       "name": "dev-discipline",
       "source": "./dev-discipline/",
       "description": "Software engineering discipline skills, agent-agnostic: outermost-test-first signature-first TDD, systematic debugging, bug triage, architecture improvement, and receiving code review. Used ad hoc or by dev-cycle.",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "repository": "https://github.com/ryzhakar/claude-skills",
       "license": "MIT"
     },
@@ -40,7 +40,7 @@
       "name": "instruction-eval",
       "source": "./instruction-eval/",
       "description": "Measure whether an LLM instruction changes model behavior.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "repository": "https://github.com/ryzhakar/claude-skills",
       "license": "MIT"
     },
@@ -56,7 +56,7 @@
       "name": "product-craft",
       "source": "./product-craft/",
       "description": "Product definition skills: extract specs from stakeholders, write user stories, and establish ubiquitous language.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "repository": "https://github.com/ryzhakar/claude-skills",
       "license": "MIT"
     },
@@ -64,7 +64,7 @@
       "name": "prompt-engineering",
       "source": "./prompt-engineering/",
       "description": "Evaluate and optimize Claude system prompts using Anthropic-grounded patterns.",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "repository": "https://github.com/ryzhakar/claude-skills",
       "license": "MIT"
     },
@@ -72,7 +72,7 @@
       "name": "python-tools",
       "source": "./python-tools/",
       "description": "Python development tooling: debug type errors in uv-managed projects with pyright, and perform AST-based mass structural edits across codebases.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "repository": "https://github.com/ryzhakar/claude-skills",
       "license": "MIT"
     },
@@ -80,7 +80,7 @@
       "name": "qa-automation",
       "source": "./qa-automation/",
       "description": "Playwright test lifecycle orchestrator. One skill drives the full loop: plan from live browser exploration, generate accessible .spec.ts files, execute with failure classification, and self-heal broken locators via deterministic ten-tier recovery with confidence-based PR routing.",
-      "version": "3.3.0",
+      "version": "3.3.1",
       "repository": "https://github.com/ryzhakar/claude-skills",
       "license": "MIT"
     },
@@ -88,7 +88,7 @@
       "name": "userland-utilities",
       "source": "./userland-utilities/",
       "description": "Practical utilities for common desktop and system tasks. Includes macOS app bundle repair (Gatekeeper, code signing, quarantine flags).",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "repository": "https://github.com/ryzhakar/claude-skills",
       "license": "MIT"
     }

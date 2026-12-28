@@ -9,14 +9,14 @@
 | [agent-conduct](agent-conduct/) | Domain-free skills governing how an agent conducts itself while working,... | `1.13.0` | 6S |
 | [dev-cycle](dev-cycle/) | Development cycle orchestration: specify, plan, implement, review,... | `2.5.2` | 2S 5A |
 | [dev-cycle-lite](dev-cycle-lite/) | Cost-tiered development cycle over dev-cycle: an opus prescriber writes... | `1.0.1` | 2S 3A |
-| [dev-discipline](dev-discipline/) | Software engineering discipline skills, agent-agnostic: outermost-test-first... | `3.0.0` | 5S |
-| [instruction-eval](instruction-eval/) | Measure whether an LLM instruction changes model behavior. | `0.2.0` | 11S |
+| [dev-discipline](dev-discipline/) | Software engineering discipline skills, agent-agnostic: outermost-test-first... | `3.0.1` | 5S |
+| [instruction-eval](instruction-eval/) | Measure whether an LLM instruction changes model behavior. | `0.2.1` | 11S |
 | [orchestration](orchestration/) | Agent delegation, orchestration economics (counting each launch's cost to... | `6.2.0` | 4S |
-| [product-craft](product-craft/) | Product definition skills: extract specs from stakeholders, write user... | `1.2.0` | 2S |
-| [prompt-engineering](prompt-engineering/) | Evaluate and optimize Claude system prompts using Anthropic-grounded patterns. | `2.1.0` | 0S 2A |
-| [python-tools](python-tools/) | Python development tooling: debug type errors in uv-managed projects with... | `1.1.0` | 2S |
-| [qa-automation](qa-automation/) | Playwright test lifecycle orchestrator. One skill drives the full loop: plan... | `3.3.0` | 1S 4A |
-| [userland-utilities](userland-utilities/) | Practical utilities for common desktop and system tasks. Includes macOS app... | `1.0.0` | 1S |
+| [product-craft](product-craft/) | Product definition skills: extract specs from stakeholders, write user... | `1.2.1` | 2S |
+| [prompt-engineering](prompt-engineering/) | Evaluate and optimize Claude system prompts using Anthropic-grounded patterns. | `2.1.1` | 0S 2A |
+| [python-tools](python-tools/) | Python development tooling: debug type errors in uv-managed projects with... | `1.1.1` | 2S |
+| [qa-automation](qa-automation/) | Playwright test lifecycle orchestrator. One skill drives the full loop: plan... | `3.3.1` | 1S 4A |
+| [userland-utilities](userland-utilities/) | Practical utilities for common desktop and system tasks. Includes macOS app... | `1.0.1` | 1S |
 
 ---
 
@@ -62,7 +62,7 @@ Cost-tiered development cycle over dev-cycle: an opus prescriber writes prescrip
 - **[prescriber](dev-cycle-lite/agents/prescriber.md)** (`opus`) — Write a prescription — an implementation plan leaving the executor no decision, no option, and no signature — for...
 - **[suborchestrator](dev-cycle-lite/agents/suborchestrator.md)** (`sonnet`) — Run the lite cycle — plan, prescribe, execute, review, integrate — over one spec as a sonnet agent beneath the main...
 
-## [dev-discipline](dev-discipline/) `3.0.0`
+## [dev-discipline](dev-discipline/) `3.0.1`
 
 Software engineering discipline skills, agent-agnostic: outermost-test-first signature-first TDD, systematic debugging, bug triage, architecture improvement, and receiving code review. Used ad hoc or by dev-cycle.
 
@@ -74,7 +74,7 @@ Software engineering discipline skills, agent-agnostic: outermost-test-first sig
   Scripts: [`find-polluter.sh`](dev-discipline/skills/systematic-debugging/scripts/find-polluter.sh)
 - **[tdd](dev-discipline/skills/tdd/SKILL.md)** — Build code by writing one failing test through the surface its callers use before any code, designing the functions beneath that surface...
 - **[triage-issue](dev-discipline/skills/triage-issue/SKILL.md)** — Diagnose a reported bug to its root cause and write an issue document carrying a test-first fix plan, without fixing the code. "triage...
-## [instruction-eval](instruction-eval/) `0.2.0`
+## [instruction-eval](instruction-eval/) `0.2.1`
 
 Measure whether an LLM instruction changes model behavior.
 
@@ -102,7 +102,7 @@ Agent delegation, orchestration economics (counting each launch's cost to choose
 - **[research-tree](orchestration/skills/research-tree/SKILL.md)** — Govern multi-agent research across any knowledge surface: technology ecosystems, market landscapes, academic fields, regulatory...
   Examples: [`awesome-leptos-session.md`](orchestration/skills/research-tree/examples/awesome-leptos-session.md)
 - **[run-workflow](orchestration/skills/run-workflow/SKILL.md)** — Run several agents as one `Workflow` script: write it, launch it, log it, correct it, and resume it. "run a workflow", "use a workflow",...
-## [product-craft](product-craft/) `1.2.0`
+## [product-craft](product-craft/) `1.2.1`
 
 Product definition skills: extract specs from stakeholders, write user stories, and establish ubiquitous language.
 
@@ -110,7 +110,7 @@ Product definition skills: extract specs from stakeholders, write user stories, 
 
 - **[spec-chef](product-craft/skills/spec-chef/SKILL.md)** — Extracts implicit product decisions from stakeholders into durable artifacts through systematic gap detection and constrained...
 - **[user-story-chef](product-craft/skills/user-story-chef/SKILL.md)** — Writes user stories as value negotiation units, not template-filling exercises. Triggers: writing user stories, acceptance criteria,...
-## [prompt-engineering](prompt-engineering/) `2.1.0`
+## [prompt-engineering](prompt-engineering/) `2.1.1`
 
 Evaluate and optimize Claude system prompts using Anthropic-grounded patterns.
 
@@ -119,7 +119,7 @@ Evaluate and optimize Claude system prompts using Anthropic-grounded patterns.
 - **[prompt-eval](prompt-engineering/agents/prompt-eval.md)** (`sonnet`) — Evaluate a Claude system prompt against a structured rubric. Use when asked to "evaluate a prompt", "review a system...
 - **[prompt-optimize](prompt-engineering/agents/prompt-optimize.md)** (`sonnet`) — Optimize a Claude system prompt by applying improvement patterns. Use when asked to "improve this prompt", "optimize...
 
-## [python-tools](python-tools/) `1.1.0`
+## [python-tools](python-tools/) `1.1.1`
 
 Python development tooling: debug type errors in uv-managed projects with pyright, and perform AST-based mass structural edits across codebases.
 
@@ -129,7 +129,7 @@ Python development tooling: debug type errors in uv-managed projects with pyrigh
   Scripts: [`template_transformer.py`](python-tools/skills/python-ast-mass-edit/scripts/template_transformer.py)
 - **[uv-pyright-debug](python-tools/skills/uv-pyright-debug/SKILL.md)** — Debug type errors in uv-managed Python projects by accessing true pyright diagnostics. Use when IDE shows type errors but standalone...
   Scripts: [`analyze_errors.py`](python-tools/skills/uv-pyright-debug/scripts/analyze_errors.py), [`line_index_errors.py`](python-tools/skills/uv-pyright-debug/scripts/line_index_errors.py)
-## [qa-automation](qa-automation/) `3.3.0`
+## [qa-automation](qa-automation/) `3.3.1`
 
 Playwright test lifecycle orchestrator. One skill drives the full loop: plan from live browser exploration, generate accessible .spec.ts files, execute with failure classification, and self-heal broken locators via deterministic ten-tier recovery with confidence-based PR routing.
 
@@ -143,7 +143,7 @@ Playwright test lifecycle orchestrator. One skill drives the full loop: plan fro
 - **[healer-agent](qa-automation/agents/healer-agent.md)** (`sonnet`) — Use this agent to repair broken Playwright locators using the deterministic ten-tier algorithm. Computes...
 - **[planner-agent](qa-automation/agents/planner-agent.md)** (`opus`) — Use this agent when the user needs to explore a live web application to plan Playwright tests. Produces test plans,...
 
-## [userland-utilities](userland-utilities/) `1.0.0`
+## [userland-utilities](userland-utilities/) `1.0.1`
 
 Practical utilities for common desktop and system tasks. Includes macOS app bundle repair (Gatekeeper, code signing, quarantine flags).
 
