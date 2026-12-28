@@ -30,11 +30,18 @@ never   bundle scopes into one commit
 ground  5bab4e2, the commit of 2026-09-18 that recorded the atomic-commit scope-splitting rule
 
 ### plugin-update-names-its-stale-projects
-when    a new plugin version goes into the shared folder `~/.claude-shared/plugins`, by your hand or another's
-do      run `uvx unharness@latest prompt` in every project under `~/pp`, `~`, and the employer's folder that has `.manifestos/interplay.md`, and tell each project's live member, in the same turn, which skills made its files stale; recompile this repository's own files first
-never   end a release on this repository's own files alone
+when    a new plugin version goes into the plugins folder a machine's logins share, by your hand or another's
+do      run `just take-release` with every folder that holds projects there, or, for a plugin that is not ours, `uvx unharness@latest doctor` in each project that has `.manifestos/`, and tell each project's live member, in the same turn, which texts went stale; mend this repository's own files first
+never   end a release on this repository's own files alone, or look with `unharness prompt` alone, which passes over the texts of subagents
 why     every login shares that folder, and `unharness` refuses to launch a project whose compiled files are stale
 ground  orchestration_log/history/2026-12-22/failures-standby.md, "A release stopped three other projects from launching, unsaid"
+
+### release-goes-in-this-order
+when    a change to a plugin is checked and ready for `main`
+do      raise the version in the commit of its change; run `just readme`, `just check-readmes`, and `just hooks-test`; fast-forward `main`; bring `orchestration_log/reference/capabilities.md` to it; tag the head of `main` `v` and the date, with `-2` and on for a second one that day; install the tag into an empty login folder once; have `just take-release` run on each machine that lives on it; tell every member in one message what changed and what a start text has to mend
+never   move a tag, or change a file of a plugin, its manifest included, under the version it had
+why     a place that names a tag gets the same plugins a month later, and an installed copy takes no change that keeps its version
+ground  orchestration_log/history/2026-12-22/events-standby.md, the lines of 2026-12-28, 20:21 and 22:34
 
 ## code
 
