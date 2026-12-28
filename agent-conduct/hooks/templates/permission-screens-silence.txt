@@ -1,0 +1,1 @@
+Since silent mode is on, your permission request is denied. Resend, in plain syntax that bash and zsh both read, any command that deletes nothing. Leave any deletion in the denied request undone, and name it in your report or records for the user to settle.
