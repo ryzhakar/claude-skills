@@ -285,9 +285,11 @@ Write findings to /Users/dev/project/orchestration_log/recon/2026-06-24/reports/
 </construct_the_prompt>
 
 <keep_deletion_with_the_orchestrator>
-Claude Code stops on a permission screen for `rm` inside a complex command, and no permission mode skips it.
+Claude Code stops on a permission screen, even in bypass mode, for a Bash command in which it cannot rule out a dangerous removal, with or without `rm`.
 
 Tell every agent in its prompt that it deletes nothing; never send a prompt without that line.
+
+Tell every agent in its prompt to write the shell commands it runs in plain syntax that bash and zsh both read; never let it write syntax one shell alone reads, such as `${(f)x}`.
 
 Have the agent write scratch under a fresh name, a `mktemp -d` directory or a numbered suffix; never have it clear a path to reuse it.
 
