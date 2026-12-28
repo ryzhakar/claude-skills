@@ -43,7 +43,7 @@ Renaming a skill (e.g., `qa-run` to `qa-orchestration`) requires more than updat
 1. Rename the skill directory under `skills/`.
 2. Update the `name:` field in the skill's `SKILL.md` frontmatter.
 3. Bump the version in `plugin.json` and run `generate.py` (see checklist above).
-4. **After pushing:** consumers must delete old version cache directories manually. Claude Code caches each version independently under `~/.claude-shared/plugins/cache/<marketplace>/<plugin>/<version>/` and `~/.claude-competera/plugins/cache/<marketplace>/<plugin>/<version>/`. The old version's cache retains the old skill name and will shadow the new one until removed.
+4. **After pushing:** consumers must delete old version cache directories manually. Claude Code caches each version independently under `~/.claude-shared/plugins/cache/<marketplace>/<plugin>/<version>/` and `~/.claude-<login>/plugins/cache/<marketplace>/<plugin>/<version>/`. The old version's cache retains the old skill name and will shadow the new one until removed.
 
 **Known behavior (2026-04-08):** after renaming `qa-run` to `qa-orchestration` in v2.1.0, the skill continued to appear as `qa-run` in Claude Code sessions. Root cause: stale v2.0.0 cache directories containing `skills/qa-run/` were still present alongside the correct v2.1.0 cache. Deleting the old cache directories resolved the issue. Claude Code does not automatically purge old version caches when a new version is installed.
 
