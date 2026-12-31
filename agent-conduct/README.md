@@ -14,7 +14,7 @@ Before ending a turn that leaves a run pending, set the agent's own next wake, a
 
 ### [decide-while-away](skills/decide-while-away/SKILL.md)
 
-Settle each decision while the person who decides on its matter is away: decide each reversible choice, write it beside its single closest alternative, act on it, and leave each choice that cannot be undone unsolved in a queue. Use when a step needs a decision that belongs to the person and they have not given it, while they are away, outside a round of questions; never at any other moment.
+Settle each decision while the person who decides on its matter is away: decide each reversible choice, write it beside its single closest alternative, act on it, and leave each choice that cannot be undone unsolved in a queue. Use when a step needs a decision that belongs to the person and they have not given it, or an order of theirs has lost its reason, while they are away, outside a round of questions; never at any other moment.
 
 
 ---
