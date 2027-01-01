@@ -6,7 +6,7 @@
 
 | Plugin | Description | Version | Components |
 |--------|-------------|---------|------------|
-| [agent-conduct](agent-conduct/) | Domain-free skills governing how an agent conducts itself while working,... | `1.13.3` | 6S |
+| [agent-conduct](agent-conduct/) | Domain-free skills governing how an agent conducts itself while working,... | `1.13.4` | 6S |
 | [dev-cycle](dev-cycle/) | Development cycle orchestration: specify, plan, implement, review,... | `2.5.2` | 2S 5A |
 | [dev-cycle-lite](dev-cycle-lite/) | Cost-tiered development cycle over dev-cycle: an opus prescriber writes... | `1.0.1` | 2S 3A |
 | [dev-discipline](dev-discipline/) | Software engineering discipline skills, agent-agnostic: outermost-test-first... | `3.0.1` | 5S |
@@ -20,7 +20,7 @@
 
 ---
 
-## [agent-conduct](agent-conduct/) `1.13.3`
+## [agent-conduct](agent-conduct/) `1.13.4`
 
 Domain-free skills governing how an agent conducts itself while working, independent of orchestration, memory, or any specific engineering domain.
 

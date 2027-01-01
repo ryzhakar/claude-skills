@@ -35,7 +35,7 @@ hooks-test:
             for group in groups:
                 for hook in group.get("hooks", []):
                     command = hook.get("command", "")
-                    found = re.search(r"\$\{CLAUDE_PLUGIN_ROOT\}/(\S+)", command)
+                    found = re.search(r"\$\{CLAUDE_PLUGIN_ROOT\}\"?/(\S+)", command)
                     script = found.group(1) if found else command
                     name = Path(script).name
                     rows.append((plugin.name, event, script, name in corpus))

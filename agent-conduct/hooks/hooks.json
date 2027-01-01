@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/permission-screens.py",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/hooks/permission-screens.py",
             "timeout": 10
           }
         ]
@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/office-hours.py",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/hooks/office-hours.py",
             "timeout": 10
           }
         ]
@@ -30,7 +30,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}\"/hooks/session-start.sh",
             "timeout": 10
           }
         ]
@@ -40,7 +40,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/check-back.py resume",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/hooks/check-back.py resume",
             "timeout": 10
           }
         ]
@@ -51,7 +51,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/check-back.py stop",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/hooks/check-back.py stop",
             "timeout": 10
           }
         ]
