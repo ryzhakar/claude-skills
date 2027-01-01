@@ -104,7 +104,7 @@ Correct each figure that the split contradicts; never keep a figure a reading co
 <study-the-demonstrations>
 Read every figure in the examples below as a reading of its date; never count an act's cost from one once the project holds a count of its own.
 
-Attribute the prices, capabilities, appetites, dollars an attempt, and speeds of these examples to Anthropic's price list and to Artificial Analysis's run of each variant on Terminal-Bench 4.0, both fetched on 2026-11-12; never quote one of them without that source and date.
+Attribute the prices of these examples to Anthropic's price list, the capabilities to Artificial Analysis's run of each variant on Terminal-Bench 4.1, the appetites and dollars an attempt to its run of the nine suites of its Intelligence Index 5.1.1, and the speeds to its speed test, all fetched on 2027-01-01; never quote one of them without that source and date, and never take a work unit counted from two of these runs for a measured one.
 
 Attribute the limit weights to SemiAnalysis's reading, published on 2026-10-05, and the agents' figures to one project under Claude Code on 2026-11-12; never quote one of them without that source and date.
 
@@ -117,27 +117,27 @@ The task is hard; opus runs at max.
 </never_do_this>
 
 <do_exactly_this>
-At low, high, and max, opus has a capability of 0.313, 0.566, and 0.596, an appetite of 37,782, 100,178, and 252,948 tokens, a cost of 2.08, 5.12, and 13.11 dollars an attempt, and a generation time of 5.9, 15.8, and 36.5 minutes. As max adds 0.030 to high for 2.6 times the dollars and 2.3 times the minutes, opus runs at high. From high to max fable gains nothing for 2.3 times the dollars, and sonnet gains 0.197 for 5.8 times.
+At low, high, and max, opus has a capability of 0.646, 0.677, and 0.737, an appetite of 30,932, 44,804, and 199,718 tokens, a cost of 1.44, 2.20, and 11.54 dollars an attempt, and a generation time of 4.4, 6.4, and 27.3 minutes. As high adds 0.031 to low for 1.5 times the dollars and 1.4 times the minutes, and max adds 0.060 to high for 5.2 and 4.3 times, opus runs at low where the check is cheap. From high to max fable gains 0.020 for 3.0 times the dollars, sonnet 0.055 for 5.6 times, and haiku 0.116 for 2.7 times.
 </do_exactly_this>
 
-Expect one capability to be on offer twice, from a cheap model at a high effort and from a strong model at a low one, the first lighter on the limit and the second quicker; never rank the lineup by model alone.
+Expect one capability to be on offer several times, from different models at different efforts, at costs and generation times that lie far apart; never rank the lineup by model alone.
 
 <never_do_this reason="lineup ranked by model">
-The task is middling; sonnet, the middle model, runs at low.
+The task is hard; fable, the dearest model, runs at max.
 </never_do_this>
 
 <do_exactly_this>
-Near a capability of 0.32 the lineup offers haiku at max, 0.328 for 0.65 dollars and 22.6 minutes of generation, and opus at low, 0.313 for 2.08 dollars and 5.9 minutes; sonnet at low gives 0.207 for 1.28 dollars. Haiku at max runs when the limit binds, and opus at low when wall time binds. Higher up, sonnet at max gives 0.636 for 12.65 dollars and 43.7 minutes where fable at low gives 0.545 for 4.34 dollars and 9.1 minutes: 2.9 times the dollars and 4.8 times the minutes buy 0.091.
+Near a capability of 0.63 the lineup offers opus at low, 0.646 for 1.44 dollars and 4.4 minutes of generation, sonnet at max, 0.626 for 7.96 dollars and 22.5 minutes, and fable at max, 0.621 for 32.67 dollars and 51.7 minutes. Opus at low runs, whichever resource binds. Lower down, sonnet at low gives 0.460 for 0.56 dollars and 2.8 minutes where haiku at max gives 0.343 for 2.28 dollars and 18.4 minutes.
 </do_exactly_this>
 
 Expect capability to be worth more as the check and the rework grow dearer; never compare variants by the cost of one attempt.
 
 <never_do_this reason="one attempt compared, check and rework left out">
-Sonnet at high costs 2.19 dollars an attempt and opus at high 5.12; sonnet runs.
+Sonnet at low costs 0.56 dollars an attempt and opus at low 1.44; sonnet runs.
 </never_do_this>
 
 <do_exactly_this>
-Sonnet at high has a capability of 0.439 and opus at high 0.566. Where a test suite is the check and spends no tokens, a work unit costs `2.19 ÷ 0.439 = 4.99` dollars on sonnet and `5.12 ÷ 0.566 = 9.05` on opus, and sonnet runs. Where the check is a review at 6 dollars and each failed attempt brings 5 dollars of rework, opus runs: a work unit costs `(2.19 + 6 + 0.561 × 5) ÷ 0.439 = 25.05` on sonnet and `(5.12 + 6 + 0.434 × 5) ÷ 0.566 = 23.48` on opus.
+Sonnet at low has a capability of 0.460 and opus at low 0.646. Where a test suite is the check and spends no tokens, a work unit costs `0.56 ÷ 0.460 = 1.22` dollars on sonnet and `1.44 ÷ 0.646 = 2.23` on opus, and sonnet runs. Where the check is a review at 6 dollars and each failed attempt brings 5 dollars of rework, opus runs: a work unit costs `(0.56 + 6 + 0.540 × 5) ÷ 0.460 = 20.13` dollars on sonnet and `(1.44 + 6 + 0.354 × 5) ÷ 0.646 = 14.26` on opus.
 </do_exactly_this>
 
 Expect carry to grow as the square of an agent's steps; never count a long life as a short one repeated.
