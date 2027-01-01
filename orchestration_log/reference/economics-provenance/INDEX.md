@@ -12,6 +12,8 @@ B = `orchestration_log/recon/2026-11-13/extract/orchestration-economics/orchestr
 | B/derive/demonstration_figures.out.txt | derive/demonstration_figures.out.txt | its output |
 | B/derive/check_pairs_against_raw.py | derive/check_pairs_against_raw.py | pairs vs raw page check |
 | B/derive/usage-checkpoints.jsonl | derive/usage-checkpoints.jsonl | usage readings |
+| none, made 2027-01-01 | derive/lineup_table.py, derive/lineup-2027-01-01.txt | the lineup drawn from Artificial Analysis's model pages, and its table |
+| none, made 2027-01-01 | derive/lineup_figures.py, derive/lineup-figures-2027-01-01.txt | figures of the lineup examples, and its output |
 | B/research/reports/research-token-prices.md | research/reports/research-token-prices.md | price research |
 | B/research/reports/research-subagent-cache-lifetime.md | research/reports/research-subagent-cache-lifetime.md | TTL research |
 | B/research/reports/research-usage-introspection.md | research/reports/research-usage-introspection.md | usage-window research |

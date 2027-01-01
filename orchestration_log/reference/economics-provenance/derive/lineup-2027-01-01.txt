@@ -1,0 +1,20 @@
+Claude Fable 5.2 (High, Default Fallback)        tb41 0.601 speed 106.8 ii$ 11.00 iitok 121622 iisec 1139 tb41$ 4.490
+Claude Fable 5.2 (Low, Default Fallback)         tb41 0.545 speed 103.9 ii$ 3.74 iitok 45778 iisec 440 tb41$ 1.447
+Claude Fable 5.2 (Max, Default Fallback)         tb41 0.621 speed 107.5 ii$ 32.67 iitok 333702 iisec 3103 tb41$ 10.635
+Claude Fable 5.2 (Medium, Default Fallback)      tb41 0.556 speed 104.7 ii$ 4.57 iitok 54738 iisec 523 tb41$ 1.628
+Claude Fable 5.2 (Xhigh, Default Fallback)       tb41 0.621 speed 108.5 ii$ 18.22 iitok 198303 iisec 1828 tb41$ 6.937
+Claude Haiku 5.5 (High)                          tb41 0.227 speed 232.4 ii$ 0.84 iitok 109428 iisec 471 tb41$ 0.480
+Claude Haiku 5.5 (Low)                           tb41 0.126 speed 223.3 ii$ 0.18 iitok 39825 iisec 178 tb41$ 0.137
+Claude Haiku 5.5 (Max)                           tb41 0.343 speed 255.2 ii$ 2.28 iitok 281270 iisec 1102 tb41$ 0.978
+Claude Haiku 5.5 (Medium)                        tb41 0.152 speed 224.7 ii$ 0.46 iitok 70193 iisec 312 tb41$ 0.255
+Claude Haiku 5.5 (Xhigh)                         tb41 0.288 speed 241.1 ii$ 1.33 iitok 164089 iisec 681 tb41$ 0.687
+Claude Opus 5.6 (High, Default Fallback)         tb41 0.677 speed 116.9 ii$ 2.20 iitok 44804 iisec 383 tb41$ 0.689
+Claude Opus 5.6 (Low, Default Fallback)          tb41 0.646 speed 116.3 ii$ 1.44 iitok 30932 iisec 266 tb41$ 0.487
+Claude Opus 5.6 (Max, Default Fallback)          tb41 0.737 speed 122.1 ii$ 11.54 iitok 199718 iisec 1636 tb41$ 3.444
+Claude Opus 5.6 (Medium, Default Fallback)       tb41 0.662 speed 115.9 ii$ 1.62 iitok 34427 iisec 297 tb41$ 0.517
+Claude Opus 5.6 (Xhigh, Default Fallback)        tb41 0.687 speed 116.6 ii$ 3.48 iitok 68214 iisec 585 tb41$ 1.108
+Claude Sonnet 5.6 (High, Default Fallback)       tb41 0.571 speed 154.5 ii$ 1.42 iitok 56733 iisec 367 tb41$ 0.544
+Claude Sonnet 5.6 (Low, Default Fallback)        tb41 0.460 speed 148.6 ii$ 0.56 iitok 24620 iisec 166 tb41$ 0.244
+Claude Sonnet 5.6 (Max, Default Fallback)        tb41 0.626 speed 165.3 ii$ 7.96 iitok 223188 iisec 1351 tb41$ 2.406
+Claude Sonnet 5.6 (Medium, Default Fallback)     tb41 0.520 speed 153.5 ii$ 0.74 iitok 32059 iisec 209 tb41$ 0.334
+Claude Sonnet 5.6 (Xhigh, Default Fallback)      tb41 0.616 speed 158.3 ii$ 2.84 iitok 100345 iisec 634 tb41$ 0.935
