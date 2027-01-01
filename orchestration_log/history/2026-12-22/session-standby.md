@@ -59,3 +59,20 @@ Handover to the agent that takes over this session after a clear. You are on sta
 - A live dev-cycle run on a one-function spec takes 13 to 22 minutes and 7 dollars; `recon/2026-12-22/prompts/prober-dev-cycle-minimum.md` is the brief.
 - An agent in a worktree cannot write to the shared checkout. Give it a report path inside its worktree, and copy the report out before the worktree goes.
 - One checker round after a release candidate is enough when a live run follows. On 2026-12-22 four rounds on paper added rules the owner then removed.
+
+From 2026-12-22 to 2027-01-01 I kept the skills on standby: peers brought work, I decided it and shipped it as minor and patch releases of dev-cycle, orchestration, and agent-conduct, each told to the members it reaches. The releases and their checks stand in the events of this span; what the plugins are now stands in `orchestration_log/reference/capabilities.md`.
+
+What the span taught: a sentence proves itself on a run and not on a good argument, so the order that outlives its reason took three wordings and 520 answers before it shipped in agent-conduct 1.13.3; a test that passes may have tested the old program; numbers and times sent from memory were wrong each time, also today.
+
+I wrote my own pair, `.manifestos/interplay.md` and `.manifestos/commitments.md`, by my own hand. On 1 January the members began to move to places of their own, set up by what the work of each needs, and mine is the first. This span ends because the session on the Mac ends; the same member goes on in the new place.
+
+## Close — 2027-01-01T15:17
+
+HEAD    e4092fb (dirty: orchestration_log/history/2026-12-22/session-standby.md)
+state   agent-conduct 1.13.3 is the last release, tag v2027-01-01, main at c830023; my branch is ahead of it by the pair (137ab6d) and by records
+        all papers that git leaves out are at this hour and travel: recon/2026-12-31/standing.md, recon/2026-12-28/handover-draft.md, recon/2026-12-28/move.md
+        memento check says 33 FAIL, which is zero until one entry goes into the schema
+open    two changes wait for the word of ryzhakar at my own window: recon/2027-01-01/four-texts/README.md
+        the pair follows peers 0.13.0 once that is installed: recon/2027-01-01/pair-for-peers-0.13.0.md
+        no agent runs and no delegation is open
+next    after the first words: a test for agent-conduct/hooks/session-start.sh, the one hook without, brought to main, no release

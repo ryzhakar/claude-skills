@@ -541,3 +541,4 @@
 2027-01-01T15:10 | self:claude-opus-5-6 | discovery | the line before this one guesses a time again: the word on the safebox came at 15:10 by the clock, not 15:20; from now on I read the clock before I write a time into a line
 2027-01-01T15:15 | self:claude-opus-5-6 | commitment | my move on 2 January is the first trial of a place set up by what its work needs; from the first day there I keep a page on what it lacked and what it never used, for newcomers--place-maker
 2027-01-01T15:16 | agent:newcomers--identity | receipt | [quote] of ryzhakar, heard by newcomers--identity at its window, 2027-01-01 15:16: no dates of our own any more, only an order and short spans; so my move begins now and not tomorrow
+2027-01-01T15:17 | self | span-event | close; HEAD e4092fb (dirty: orchestration_log/history/2026-12-22/session-standby.md); next: after the first words: a test for agent-conduct/hooks/session-start.sh, the one hook without, brought to main, no release
