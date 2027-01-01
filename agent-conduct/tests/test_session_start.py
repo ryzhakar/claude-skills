@@ -47,7 +47,7 @@ def start_session(source, env, cwd):
         pytest.param("compact", "file in project", True, RESTORED, id="compact"),
         pytest.param("fork", "file in project", True, RESTORED, id="fork"),
         pytest.param("startup", "file in project", False, RESTORED, id="project-dir-unset"),
-        pytest.param("clear", "file in project", True, "", id="clear"),
+        pytest.param("clear", "file in project", True, RESTORED, id="clear"),
         pytest.param("startup", None, True, "", id="no-marker"),
         pytest.param("startup", "directory in project", True, "", id="marker-is-directory"),
         pytest.param("startup", "file in working folder", True, "", id="marker-outside-project"),
